@@ -193,6 +193,19 @@ textarea.form-control {
     border: 1px solid #f5c6cb;
 }
 
+/* T049: 去重警告樣式 */
+.duplicate-warning {
+    display: block;
+    color: #f39c12;
+    font-size: 13px;
+    margin-top: 6px;
+    padding: 8px 12px;
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
 /* 響應式設計 */
 @media (max-width: 600px) {
     .record-form-container {

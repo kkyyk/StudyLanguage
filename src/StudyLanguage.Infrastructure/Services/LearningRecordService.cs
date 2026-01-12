@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using StudyLanguage.Core.Entities;
 using StudyLanguage.Core.Interfaces;
+using StudyLanguage.Core.Enums;
 
 namespace StudyLanguage.Infrastructure.Services;
 
@@ -80,7 +81,20 @@ public class LearningRecordService : ILearningRecordService
 
     public async Task<bool> CheckDuplicateAsync(string content, int langType, Guid? excludeId = null)
     {
-        throw new NotImplementedException("T046: CheckDuplicateAsync not implemented yet");
+        _logger.LogInformation("檢查內容重複: Content={Content}, LangType={LangType}, ExcludeId={ExcludeId}",
+            content, langType, excludeId);
+
+        var existingRecord = await _repository.CheckDuplicateAsync(
+            content,
+            (LanguageType)langType,
+            excludeId);
+
+        var isDuplicate = existingRecord != null;
+
+        _logger.LogInformation("重複檢查結果: IsDuplicate={IsDuplicate}, ExistingRecordId={ExistingRecordId}",
+            isDuplicate, existingRecord?.Id);
+
+        return isDuplicate;
     }
 
     public async Task<IEnumerable<DateTime>> GetRecordDatesAsync()

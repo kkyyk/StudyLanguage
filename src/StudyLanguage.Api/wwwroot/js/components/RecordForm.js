@@ -13,7 +13,11 @@ const RecordForm = {
       },
       isSubmitting: false,
       submitError: null,
-      submitSuccess: false
+      submitSuccess: false,
+      // T048: 即時去重檢查狀態
+      isDuplicateChecking: false,
+      duplicateWarning: null,
+      existingRecordDate: null
     };
   },
   
@@ -61,6 +65,51 @@ const RecordForm = {
   },
   
   methods: {
+    // T048: 即時去重檢查
+    async checkDuplicate() {
+      const content = this.form.content.trim();
+      
+      // 如果內容為空，清除警告
+      if (content.length === 0) {
+        this.duplicateWarning = null;
+        this.existingRecordDate = null;
+        return;
+      }
+      
+      this.isDuplicateChecking = true;
+      
+      try {
+        const response = await fetch('/api/learningrecords/check-duplicate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            content: content,
+            langType: this.form.langType,
+            excludeId: null
+          })
+        });
+        
+        if (response.ok) {
+          const result = await response.json();
+          
+          if (result.isDuplicate) {
+            this.duplicateWarning = '此內容已存在';
+            this.existingRecordDate = result.existingRecordDate;
+          } else {
+            this.duplicateWarning = null;
+            this.existingRecordDate = null;
+          }
+        }
+      } catch (error) {
+        console.error('去重檢查失敗:', error);
+        // 檢查失敗不影響使用者繼續輸入
+      } finally {
+        this.isDuplicateChecking = false;
+      }
+    },
+    
     async submitForm() {
       if (!this.isFormValid || this.isSubmitting) {
         return;
@@ -114,6 +163,20 @@ const RecordForm = {
       this.form.content = '';
       this.form.posTag = null;
       this.form.note = '';
+      // T048: 清除去重警告
+      this.duplicateWarning = null;
+      this.existingRecordDate = null;
+    },
+    
+    // T048: 格式化日期顯示
+    formatDate(dateString) {
+      if (!dateString) return '';
+      const date = new Date(dateString);
+      return date.toLocaleDateString('zh-TW', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      });
     }
   },
   
@@ -191,6 +254,7 @@ const RecordForm = {
           <textarea 
             id="content" 
             v-model="form.content"
+            @blur="checkDuplicate"
             class="form-control"
             :class="{ 'input-error': contentExceedsLimit }"
             rows="3"
@@ -199,6 +263,13 @@ const RecordForm = {
           ></textarea>
           <small v-if="contentExceedsLimit" class="error-text">
             內容不得超過 500 個字元
+          </small>
+          <!-- T048: 去重警告訊息 -->
+          <small v-if="duplicateWarning" class="duplicate-warning">
+            ⚠️ {{ duplicateWarning }}
+            <span v-if="existingRecordDate">
+              （已於 {{ formatDate(existingRecordDate) }} 新增）
+            </span>
           </small>
         </div>
         

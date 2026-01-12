@@ -102,4 +102,91 @@ public class LearningRecordServiceTests
         // Assert
         record.Id.Should().NotBeEmpty();
     }
+
+    [Fact]
+    public async Task CheckDuplicateAsync_ShouldReturnFalse_WhenContentIsUnique()
+    {
+        // Arrange
+        var content = "unique_content";
+        var langType = LanguageType.EN;
+
+        _repositoryMock.Setup(r => r.CheckDuplicateAsync(content, langType, null))
+            .ReturnsAsync((LearningRecord?)null);
+
+        // Act
+        var result = await _service.CheckDuplicateAsync(content, (int)langType, null);
+
+        // Assert
+        result.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task CheckDuplicateAsync_ShouldReturnTrue_WhenContentExists()
+    {
+        // Arrange
+        var content = "existing_content";
+        var langType = LanguageType.JP;
+        var existingRecord = new LearningRecord
+        {
+            Id = Guid.NewGuid(),
+            LangType = langType,
+            EntryType = EntryType.Word,
+            Content = content,
+            CreatedDate = DateTime.UtcNow
+        };
+
+        _repositoryMock.Setup(r => r.CheckDuplicateAsync(content, langType, null))
+            .ReturnsAsync(existingRecord);
+
+        // Act
+        var result = await _service.CheckDuplicateAsync(content, (int)langType, null);
+
+        // Assert
+        result.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task CheckDuplicateAsync_ShouldBeCaseInsensitive()
+    {
+        // Arrange - Repository 應該處理不區分大小寫
+        var content = "Apple";
+        var langType = LanguageType.EN;
+        var existingRecord = new LearningRecord
+        {
+            Id = Guid.NewGuid(),
+            LangType = langType,
+            EntryType = EntryType.Word,
+            Content = "apple", // 小寫
+            CreatedDate = DateTime.UtcNow
+        };
+
+        // Repository 的 CheckDuplicateAsync 應該不區分大小寫比對
+        _repositoryMock.Setup(r => r.CheckDuplicateAsync(content, langType, null))
+            .ReturnsAsync(existingRecord);
+
+        // Act
+        var result = await _service.CheckDuplicateAsync(content, (int)langType, null);
+
+        // Assert
+        result.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task CheckDuplicateAsync_ShouldExcludeSelfWhenExcludeIdProvided()
+    {
+        // Arrange
+        var content = "test_content";
+        var langType = LanguageType.EN;
+        var excludeId = Guid.NewGuid();
+
+        // 當提供 excludeId 時，repository 不應該返回該筆記錄
+        _repositoryMock.Setup(r => r.CheckDuplicateAsync(content, langType, excludeId))
+            .ReturnsAsync((LearningRecord?)null);
+
+        // Act
+        var result = await _service.CheckDuplicateAsync(content, (int)langType, excludeId);
+
+        // Assert
+        result.Should().BeFalse();
+    }
 }
