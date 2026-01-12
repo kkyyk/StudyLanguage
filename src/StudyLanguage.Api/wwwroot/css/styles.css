@@ -206,17 +206,393 @@ textarea.form-control {
     font-weight: 500;
 }
 
+/* ===== T072: US3 前端樣式 ===== */
+
+/* 頁籤導航 */
+.nav-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 0;
+}
+
+.nav-tab {
+    padding: 12px 24px;
+    background-color: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #7f8c8d;
+    transition: all 0.3s;
+}
+
+.nav-tab:hover {
+    color: #3498db;
+    background-color: #f8f9fa;
+}
+
+.nav-tab.active {
+    color: #3498db;
+    border-bottom-color: #3498db;
+    background-color: transparent;
+}
+
+/* 頁籤內容 */
+.tab-content {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 日期選擇器 */
+.date-picker {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.date-picker label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2c3e50;
+}
+
+.date-picker-selector {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.date-picker-selector select {
+    flex: 1;
+}
+
+.date-picker-loading,
+.date-picker-error,
+.date-picker-empty {
+    padding: 12px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.date-picker-loading {
+    background-color: #f0f0f0;
+    color: #7f8c8d;
+}
+
+.date-picker-error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.date-picker-empty {
+    background-color: #e7f3ff;
+    color: #0066cc;
+}
+
+/* 紀錄列表 */
+.record-list-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.record-list-loading,
+.record-list-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #7f8c8d;
+}
+
+.record-list-empty .text-muted {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.record-stats {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* 紀錄項目 */
+.record-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.record-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 16px;
+    transition: box-shadow 0.3s;
+}
+
+.record-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.record-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.record-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.lang-badge {
+    background-color: #3498db;
+    color: white;
+}
+
+.type-badge {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.pos-badge {
+    background-color: #9b59b6;
+    color: white;
+}
+
+.record-date {
+    margin-left: auto;
+    font-size: 12px;
+    color: #95a5a6;
+}
+
+.record-content {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.record-note {
+    color: #7f8c8d;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+}
+
+.record-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* 編輯模式 */
+.record-edit {
+    background-color: #f8f9fa;
+    padding: 16px;
+    border-radius: 6px;
+}
+
+.record-edit .form-group {
+    margin-bottom: 16px;
+}
+
+.record-edit .form-group:last-of-type {
+    margin-bottom: 0;
+}
+
+/* 小按鈕 */
+.btn-small {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: #c0392b;
+}
+
+/* Modal 對話框 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-dialog {
+    background-color: white;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #2c3e50;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #95a5a6;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.modal-close:hover {
+    background-color: #f0f0f0;
+    color: #2c3e50;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body p {
+    margin: 0;
+    line-height: 1.6;
+    color: #34495e;
+}
+
+.modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Modal 動畫 */
+.modal-enter-active,
+.modal-leave-active {
+    transition: opacity 0.3s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+    opacity: 0;
+}
+
+.modal-enter-active .modal-dialog,
+.modal-leave-active .modal-dialog {
+    transition: transform 0.3s ease;
+}
+
+.modal-enter-from .modal-dialog,
+.modal-leave-to .modal-dialog {
+    transform: translateY(-50px);
+}
+
 /* 響應式設計 */
 @media (max-width: 600px) {
-    .record-form-container {
-        padding: 20px;
+    .record-form-container,
+    .date-picker,
+    .record-list-container {
+        padding: 16px;
     }
     
-    .form-actions {
+    .form-actions,
+    .record-actions {
         flex-direction: column;
     }
     
-    .btn {
+    .btn,
+    .btn-small {
         width: 100%;
+    }
+    
+    .nav-tab {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+    
+    .record-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    
+    .record-date {
+        margin-left: 0;
+    }
+    
+    .date-picker-selector {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .modal-dialog {
+        margin: 10px;
+    }
+    
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 16px;
     }
 }

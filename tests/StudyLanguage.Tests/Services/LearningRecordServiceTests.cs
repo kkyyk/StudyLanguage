@@ -189,4 +189,92 @@ public class LearningRecordServiceTests
         // Assert
         result.Should().BeFalse();
     }
+
+    #region US4 - PosTag Validation Tests
+
+    [Fact]
+    public async Task CreateAsync_ShouldThrowException_WhenPhraseHasPosTag()
+    {
+        // Arrange - Phrase 類別不應該有詞性標籤
+        var record = new LearningRecord
+        {
+            LangType = LanguageType.EN,
+            EntryType = EntryType.Phrase,
+            Content = "How are you?",
+            PosTag = PartOfSpeech.Noun, // 錯誤：Phrase 不應該有 PosTag
+            Note = "常用問候語"
+        };
+
+        // Act & Assert
+        var act = () => _service.CreateAsync(record);
+        await act.Should().ThrowAsync<InvalidOperationException>()
+            .WithMessage("*Phrase*PosTag*null*");
+    }
+
+    [Fact]
+    public async Task CreateAsync_ShouldSucceed_WhenPhraseHasNullPosTag()
+    {
+        // Arrange - Phrase 類別的 PosTag 應該為 null
+        var record = new LearningRecord
+        {
+            LangType = LanguageType.EN,
+            EntryType = EntryType.Phrase,
+            Content = "How are you?",
+            PosTag = null, // 正確：Phrase 的 PosTag 為 null
+            Note = "常用問候語"
+        };
+
+        _repositoryMock.Setup(r => r.AddAsync(It.IsAny<LearningRecord>()))
+            .ReturnsAsync(record);
+
+        // Act
+        await _service.CreateAsync(record);
+
+        // Assert
+        _repositoryMock.Verify(r => r.AddAsync(It.IsAny<LearningRecord>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task CreateAsync_ShouldSucceed_WhenWordHasPosTag()
+    {
+        // Arrange - Word 類別應該可以有詞性標籤
+        var record = new LearningRecord
+        {
+            LangType = LanguageType.EN,
+            EntryType = EntryType.Word,
+            Content = "apple",
+            PosTag = PartOfSpeech.Noun, // 正確：Word 可以有 PosTag
+            Note = "水果"
+        };
+
+        _repositoryMock.Setup(r => r.AddAsync(It.IsAny<LearningRecord>()))
+            .ReturnsAsync(record);
+
+        // Act & Assert - 不應該拋出異常
+        var act = () => _service.CreateAsync(record);
+        await act.Should().NotThrowAsync();
+    }
+
+    [Fact]
+    public async Task CreateAsync_ShouldSucceed_WhenGrammarHasPosTag()
+    {
+        // Arrange - Grammar 類別應該可以有詞性標籤
+        var record = new LearningRecord
+        {
+            LangType = LanguageType.EN,
+            EntryType = EntryType.Grammar,
+            Content = "past tense",
+            PosTag = PartOfSpeech.Verb, // 正確：Grammar 可以有 PosTag
+            Note = "過去式"
+        };
+
+        _repositoryMock.Setup(r => r.AddAsync(It.IsAny<LearningRecord>()))
+            .ReturnsAsync(record);
+
+        // Act & Assert - 不應該拋出異常
+        var act = () => _service.CreateAsync(record);
+        await act.Should().NotThrowAsync();
+    }
+
+    #endregion
 }

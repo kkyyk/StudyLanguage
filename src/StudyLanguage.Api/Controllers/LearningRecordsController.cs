@@ -63,8 +63,22 @@ public class LearningRecordsController : ControllerBase
             Note = dto.Note ?? string.Empty
         };
 
-        // Create record
-        await _service.CreateAsync(record);
+        // Create record（包含 PosTag 驗證）
+        try
+        {
+            await _service.CreateAsync(record);
+        }
+        catch (InvalidOperationException ex)
+        {
+            // US4: PosTag 驗證失敗返回 400
+            _logger.LogWarning("PosTag 驗證失敗: {Message}", ex.Message);
+            return BadRequest(new
+            {
+                title = "驗證錯誤",
+                detail = ex.Message,
+                errors = new { PosTag = new[] { ex.Message } }
+            });
+        }
 
         // Map Entity to Response DTO
         var responseDto = new LearningRecordDto
@@ -204,7 +218,22 @@ public class LearningRecordsController : ControllerBase
         existingRecord.PosTag = dto.PosTag;
         existingRecord.Note = dto.Note ?? string.Empty;
 
-        await _service.UpdateAsync(existingRecord);
+        // 更新紀錄（包含 PosTag 驗證）
+        try
+        {
+            await _service.UpdateAsync(existingRecord);
+        }
+        catch (InvalidOperationException ex)
+        {
+            // US4: PosTag 驗證失敗返回 400
+            _logger.LogWarning("PosTag 驗證失敗: {Message}", ex.Message);
+            return BadRequest(new
+            {
+                title = "驗證錯誤",
+                detail = ex.Message,
+                errors = new { PosTag = new[] { ex.Message } }
+            });
+        }
 
         // 返回更新後的紀錄
         var responseDto = new LearningRecordDto

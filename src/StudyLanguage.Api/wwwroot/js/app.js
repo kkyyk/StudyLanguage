@@ -1,21 +1,49 @@
-// app.js - Vue.js 應用程式主檔案
-// T039: 整合 RecordForm 組件至主應用程式
+// app.js - Vue 3 應用程式主檔案
+// T071: 整合所有組件（NavTabs, RecordForm, RecordList, DatePicker, ConfirmDialog）
 
 const { createApp } = Vue;
 
 const app = createApp({
     data() {
         return {
-            appTitle: '📚 外文自主學習紀錄系統',
-            recordCount: 0
+            activeTab: 'add', // 'add' or 'history'
+            selectedDate: null
         };
     },
     
     methods: {
-        // 當紀錄新增成功時觸發
+        handleTabChange(newTab) {
+            this.activeTab = newTab;
+            
+            // 切換至歷史紀錄時載入列表
+            if (newTab === 'history') {
+                this.$refs.recordList?.loadRecords();
+            }
+        },
+        
+        handleDateSelected(date) {
+            this.selectedDate = date;
+        },
+        
         handleRecordCreated() {
-            this.recordCount++;
-            console.log('紀錄新增成功！總數:', this.recordCount);
+            // 新增成功後，如果在歷史紀錄頁籤，重新載入列表
+            if (this.activeTab === 'history') {
+                this.$refs.recordList?.loadRecords();
+            }
+            
+            // 重新載入日期選擇器
+            this.$refs.datePicker?.loadAvailableDates();
+        },
+        
+        handleRecordUpdated() {
+            // 更新成功後重新載入列表
+            this.$refs.recordList?.loadRecords();
+        },
+        
+        handleRecordDeleted() {
+            // 刪除成功後重新載入列表與日期選擇器
+            this.$refs.recordList?.loadRecords();
+            this.$refs.datePicker?.loadAvailableDates();
         }
     },
     
@@ -24,8 +52,12 @@ const app = createApp({
     }
 });
 
-// 註冊 RecordForm 組件
-app.component('record-form', RecordForm);
+// 註冊全域組件
+app.component('NavTabs', NavTabs);
+app.component('RecordForm', RecordForm);
+app.component('RecordList', RecordList);
+app.component('DatePicker', DatePicker);
+app.component('ConfirmDialog', ConfirmDialog);
 
 // 掛載應用程式到 #app 元素
 app.mount('#app');

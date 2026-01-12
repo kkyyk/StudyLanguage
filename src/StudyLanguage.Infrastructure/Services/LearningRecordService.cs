@@ -20,6 +20,9 @@ public class LearningRecordService : ILearningRecordService
 
     public async Task CreateAsync(LearningRecord record)
     {
+        // T075: US4 詞性驗證 - Phrase 類別不應該有詞性標籤
+        ValidatePosTag(record);
+
         // T040: 記錄操作日誌
         _logger.LogInformation(
             "開始建立學習紀錄 - 語言: {LangType}, 類型: {EntryType}, 內容長度: {ContentLength}",
@@ -81,6 +84,9 @@ public class LearningRecordService : ILearningRecordService
 
     public async Task UpdateAsync(LearningRecord record)
     {
+        // T076: US4 詞性驗證 - Phrase 類別不應該有詞性標籤
+        ValidatePosTag(record);
+
         _logger.LogInformation("開始更新學習紀錄: Id={Id}, Content={Content}",
             record.Id, record.Content);
 
@@ -138,5 +144,23 @@ public class LearningRecordService : ILearningRecordService
     {
         _logger.LogInformation("查詢所有有紀錄的日期");
         return await _repository.GetRecordDatesAsync();
+    }
+
+    /// <summary>
+    /// T075/T076: US4 詞性驗證
+    /// Phrase 類別不應該有詞性標籤（PosTag 必須為 null）
+    /// Word 和 Grammar 類別可以選擇性設定詞性標籤
+    /// </summary>
+    private void ValidatePosTag(LearningRecord record)
+    {
+        if (record.EntryType == EntryType.Phrase && record.PosTag.HasValue)
+        {
+            _logger.LogWarning(
+                "詞性驗證失敗 - Phrase 類別不應該有詞性標籤: EntryType={EntryType}, PosTag={PosTag}",
+                record.EntryType, record.PosTag);
+
+            throw new InvalidOperationException(
+                "當類別為 Phrase（片語）時，PosTag 必須為 null。片語不需要指定詞性。");
+        }
     }
 }

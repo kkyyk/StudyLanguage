@@ -157,12 +157,12 @@
 - [X] T064 [US3] 新增 PUT /api/learningrecords/{id} 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
 - [X] T065 [US3] 新增 DELETE /api/learningrecords/{id} 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
 - [X] T066 [US3] 新增 GET /api/learningrecords/dates 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
-- [ ] T067 [P] [US3] 建立 NavTabs.js Vue 組件（頁籤切換）in src/StudyLanguage.Api/wwwroot/js/components/NavTabs.js
-- [ ] T068 [P] [US3] 建立 RecordList.js Vue 組件（紀錄列表）in src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
-- [ ] T069 [P] [US3] 建立 DatePicker.js Vue 組件（日期選取器）in src/StudyLanguage.Api/wwwroot/js/components/DatePicker.js
-- [ ] T070 [P] [US3] 建立 ConfirmDialog.js Vue 組件（刪除確認對話框）in src/StudyLanguage.Api/wwwroot/js/components/ConfirmDialog.js
-- [ ] T071 [US3] 整合所有 US3 組件至 app.js in src/StudyLanguage.Api/wwwroot/js/app.js
-- [ ] T072 [US3] 更新 styles.css 新增列表與對話框樣式 in src/StudyLanguage.Api/wwwroot/css/styles.css
+- [X] T067 [P] [US3] 建立 NavTabs.js Vue 組件（頁籤切換）in src/StudyLanguage.Api/wwwroot/js/components/NavTabs.js
+- [X] T068 [P] [US3] 建立 RecordList.js Vue 組件（紀錄列表）in src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
+- [X] T069 [P] [US3] 建立 DatePicker.js Vue 組件（日期選取器）in src/StudyLanguage.Api/wwwroot/js/components/DatePicker.js
+- [X] T070 [P] [US3] 建立 ConfirmDialog.js Vue 組件（刪除確認對話框）in src/StudyLanguage.Api/wwwroot/js/components/ConfirmDialog.js
+- [X] T071 [US3] 整合所有 US3 組件至 app.js in src/StudyLanguage.Api/wwwroot/js/app.js
+- [X] T072 [US3] 更新 styles.css 新增列表與對話框樣式 in src/StudyLanguage.Api/wwwroot/css/styles.css
 
 **Checkpoint**: User Story 3 完成 - 可查看、編輯、刪除歷史紀錄
 
@@ -180,17 +180,17 @@
 
 ### Tests for User Story 4 (TDD)
 
-- [ ] T073 [P] [US4] 服務層測試：CreateAsync 詞性驗證（Phrase 時 PosTag 必須為 null）in tests/StudyLanguage.Tests/Services/LearningRecordServiceTests.cs
-- [ ] T074 [P] [US4] 合約測試：POST 詞性驗證錯誤回傳 400 in tests/StudyLanguage.Tests/Contract/PosTagValidationTests.cs
+- [X] T073 [P] [US4] 服務層測試：CreateAsync 詞性驗證（Phrase 時 PosTag 必須為 null）in tests/StudyLanguage.Tests/Services/LearningRecordServiceTests.cs
+- [X] T074 [P] [US4] 合約測試：POST 詞性驗證錯誤回傳 400 in tests/StudyLanguage.Tests/Contract/PosTagValidationTests.cs
 
 ### Implementation for User Story 4
 
-- [ ] T075 [US4] 新增詞性驗證邏輯至 LearningRecordService.CreateAsync in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
-- [ ] T076 [US4] 新增詞性驗證邏輯至 LearningRecordService.UpdateAsync in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
-- [ ] T077 [US4] 更新 RecordForm.js 新增條件式詞性選單 in src/StudyLanguage.Api/wwwroot/js/components/RecordForm.js
-- [ ] T078 [US4] 更新 RecordList.js 編輯模式支援詞性選擇 in src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
+- [X] T075 [US4] 新增詞性驗證邏輯至 LearningRecordService.CreateAsync in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [X] T076 [US4] 新增詞性驗證邏輯至 LearningRecordService.UpdateAsync in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [X] T077 [US4] 更新 RecordForm.js 新增條件式詞性選單 in src/StudyLanguage.Api/wwwroot/js/components/RecordForm.js
+- [X] T078 [US4] 更新 RecordList.js 編輯模式支援詞性選擇 in src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
 
-**Checkpoint**: User Story 4 完成 - 詞性標籤條件式顯示與驗證
+**Checkpoint**: User Story 4 完成 - 詞性標籤條件式顯示與驗證 ✅
 
 ---
 
@@ -198,14 +198,16 @@
 
 **Purpose**: 最終收尾與跨功能優化
 
-- [ ] T079 [P] 建立 Dockerfile（多階段建置）in docker/Dockerfile
-- [ ] T080 [P] 建立 docker-compose.yml（API + MSSQL）in docker/docker-compose.yml
-- [ ] T081 [P] 建立 .dockerignore in docker/.dockerignore
-- [ ] T082 [P] 新增 /health 健康檢查端點 in src/StudyLanguage.Api/Controllers/HealthController.cs
-- [ ] T083 [P] 設定 Swagger/OpenAPI 文件 in src/StudyLanguage.Api/Program.cs
-- [ ] T084 執行 quickstart.md 驗證所有功能 in specs/001-language-learning-records/quickstart.md
-- [ ] T085 程式碼審查與清理
-- [ ] T086 更新 README.md 專案文件 in README.md
+- [X] T079 [P] 建立 Dockerfile（多階段建置）in docker/Dockerfile
+- [X] T080 [P] 建立 docker-compose.yml（API + MSSQL）in docker/docker-compose.yml
+- [X] T081 [P] 建立 .dockerignore in docker/.dockerignore
+- [X] T082 [P] 新增 /health 健康檢查端點 in src/StudyLanguage.Api/Controllers/HealthController.cs
+- [X] T083 [P] 設定 Swagger/OpenAPI 文件 in src/StudyLanguage.Api/Program.cs
+- [X] T084 執行 quickstart.md 驗證所有功能 in specs/001-language-learning-records/quickstart.md
+- [X] T085 程式碼審查與清理
+- [X] T086 更新 README.md 專案文件 in README.md
+
+**Checkpoint**: Phase 7 完成 - 專案已準備好部署 ✅
 
 ---
 

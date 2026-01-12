@@ -11,17 +11,45 @@
 <body>
     <div id="app">
         <header>
-            <h1>{{ appTitle }}</h1>
+            <h1>📚 外文自主學習紀錄系統</h1>
         </header>
+        
         <main>
-            <!-- T039: 使用 RecordForm 組件 -->
-            <record-form @record-created="handleRecordCreated"></record-form>
+            <!-- T071: 頁籤切換 -->
+            <NavTabs 
+                :active-tab="activeTab"
+                @tab-change="handleTabChange"
+            />
+            
+            <!-- 新增紀錄頁面 -->
+            <div v-show="activeTab === 'add'" class="tab-content">
+                <RecordForm @record-created="handleRecordCreated" />
+            </div>
+            
+            <!-- 歷史紀錄頁面 -->
+            <div v-show="activeTab === 'history'" class="tab-content">
+                <DatePicker 
+                    ref="datePicker"
+                    :selected-date="selectedDate"
+                    @date-selected="handleDateSelected"
+                />
+                
+                <RecordList 
+                    ref="recordList"
+                    :selected-date="selectedDate"
+                    @record-updated="handleRecordUpdated"
+                    @record-deleted="handleRecordDeleted"
+                />
+            </div>
         </main>
     </div>
     
-    <!-- T037: 載入 RecordForm 組件 -->
+    <!-- T071: 載入所有組件 -->
+    <script src="/js/components/NavTabs.js"></script>
+    <script src="/js/components/ConfirmDialog.js"></script>
     <script src="/js/components/RecordForm.js"></script>
-    <!-- 載入主應用程式 -->
+    <script src="/js/components/DatePicker.js"></script>
+    <script src="/js/components/RecordList.js"></script>
     <script src="/js/app.js"></script>
 </body>
 </html>

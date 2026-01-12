@@ -44,7 +44,25 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new() { Title = "外文自主學習紀錄系統 API", Version = "v1" });
+    c.SwaggerDoc("v1", new() 
+    { 
+        Title = "外文自主學習紀錄系統 API", 
+        Version = "v1",
+        Description = "StudyLanguage - 外文學習紀錄管理 RESTful API",
+        Contact = new() 
+        { 
+            Name = "StudyLanguage", 
+            Email = "support@studylanguage.local" 
+        }
+    });
+    
+    // T083: 啟用 XML 註解（如果存在）
+    var xmlFilename = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFilename);
+    if (File.Exists(xmlPath))
+    {
+        c.IncludeXmlComments(xmlPath);
+    }
 });
 
 // ===== CORS 配置 =====
@@ -65,12 +83,13 @@ var app = builder.Build();
 // Serilog Request Logging
 app.UseSerilogRequestLogging();
 
-// Development 環境啟用 Swagger
-if (app.Environment.IsDevelopment())
+// T083: Swagger 在所有環境啟用（可透過環境變數控制）
+app.UseSwagger();
+app.UseSwaggerUI(c =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "StudyLanguage API v1");
+    c.RoutePrefix = "swagger"; // Swagger UI 位於 /swagger
+});
 
 // HTTPS Redirection
 app.UseHttpsRedirection();
