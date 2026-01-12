@@ -13,6 +13,10 @@
       "PackagePath": "staticwebassets\\js\\app.js"
     },
     {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\RecordForm.js",
+      "PackagePath": "staticwebassets\\js\\components\\RecordForm.js"
+    },
+    {
       "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.StudyLanguage.Api.Microsoft.AspNetCore.StaticWebAssets.props",
       "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
     },

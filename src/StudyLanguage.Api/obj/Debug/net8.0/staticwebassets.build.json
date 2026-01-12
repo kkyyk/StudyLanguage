@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "Sn2xJofMfx/tnywqKoU/6fS0ZDOOxig0BHkaR+q7k60=",
+  "Hash": "E/gj7ObW1OBlZI2CXlbho7nr/Ba67WsxWTaFIzV2xBk=",
   "Source": "StudyLanguage.Api",
   "BasePath": "_content/StudyLanguage.Api",
   "Mode": "Default",
@@ -72,6 +72,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\js\\app.js"
+    },
+    {
+      "Identity": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\RecordForm.js",
+      "SourceId": "StudyLanguage.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\",
+      "BasePath": "_content/StudyLanguage.Api",
+      "RelativePath": "js/components/RecordForm.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\components\\RecordForm.js"
     }
   ]
 }

@@ -87,10 +87,10 @@
 - [X] T034 [US1] 實作 LearningRecordService.CreateAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
 - [X] T035 [US1] 建立 LearningRecordsController 與 POST 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
 - [X] T036 [US1] 在 Program.cs 註冊服務相依性注入 in src/StudyLanguage.Api/Program.cs
-- [ ] T037 [P] [US1] 建立 RecordForm.js Vue 組件（表單 UI，含字元計數顯示與 500 字元上限驗證）in src/StudyLanguage.Api/wwwroot/js/components/RecordForm.js
-- [ ] T038 [P] [US1] 建立 styles.css 基礎樣式 in src/StudyLanguage.Api/wwwroot/css/styles.css
-- [ ] T039 [US1] 整合 RecordForm 組件至 app.js in src/StudyLanguage.Api/wwwroot/js/app.js
-- [ ] T040 [US1] 新增建立紀錄操作的 Serilog 日誌 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [X] T037 [P] [US1] 建立 RecordForm.js Vue 組件（表單 UI，含字元計數顯示與 500 字元上限驗證）in src/StudyLanguage.Api/wwwroot/js/components/RecordForm.js
+- [X] T038 [P] [US1] 建立 styles.css 基礎樣式 in src/StudyLanguage.Api/wwwroot/css/styles.css
+- [X] T039 [US1] 整合 RecordForm 組件至 app.js in src/StudyLanguage.Api/wwwroot/js/app.js
+- [X] T040 [US1] 新增建立紀錄操作的 Serilog 日誌 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
 
 **Checkpoint**: User Story 1 完成 - 可獨立新增學習紀錄
 

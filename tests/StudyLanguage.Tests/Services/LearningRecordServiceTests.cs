@@ -1,4 +1,5 @@
 using FluentAssertions;
+using Microsoft.Extensions.Logging;
 using Moq;
 using StudyLanguage.Core.Entities;
 using StudyLanguage.Core.Enums;
@@ -11,12 +12,14 @@ namespace StudyLanguage.Tests.Services;
 public class LearningRecordServiceTests
 {
     private readonly Mock<ILearningRecordRepository> _repositoryMock;
+    private readonly Mock<ILogger<LearningRecordService>> _loggerMock;
     private readonly LearningRecordService _service;
 
     public LearningRecordServiceTests()
     {
         _repositoryMock = new Mock<ILearningRecordRepository>();
-        _service = new LearningRecordService(_repositoryMock.Object);
+        _loggerMock = new Mock<ILogger<LearningRecordService>>();
+        _service = new LearningRecordService(_repositoryMock.Object, _loggerMock.Object);
     }
 
     [Fact]

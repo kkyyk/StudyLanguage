@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using StudyLanguage.Core.Entities;
 using StudyLanguage.Core.Interfaces;
 
@@ -6,27 +7,55 @@ namespace StudyLanguage.Infrastructure.Services;
 public class LearningRecordService : ILearningRecordService
 {
     private readonly ILearningRecordRepository _repository;
+    private readonly ILogger<LearningRecordService> _logger;
 
-    public LearningRecordService(ILearningRecordRepository repository)
+    public LearningRecordService(
+        ILearningRecordRepository repository,
+        ILogger<LearningRecordService> logger)
     {
         _repository = repository;
+        _logger = logger;
     }
 
     public async Task CreateAsync(LearningRecord record)
     {
-        // Generate ID if empty
-        if (record.Id == Guid.Empty)
+        // T040: 記錄操作日誌
+        _logger.LogInformation(
+            "開始建立學習紀錄 - 語言: {LangType}, 類型: {EntryType}, 內容長度: {ContentLength}",
+            record.LangType,
+            record.EntryType,
+            record.Content.Length);
+
+        try
         {
-            record.Id = Guid.NewGuid();
+            // 若 ID 為空，自動生成 GUID
+            if (record.Id == Guid.Empty)
+            {
+                record.Id = Guid.NewGuid();
+            }
+
+            // 設定時間戳記
+            var now = DateTime.UtcNow;
+            record.CreatedDate = now;
+            record.ModifiedDate = now;
+
+            // 儲存至資料庫
+            await _repository.AddAsync(record);
+
+            _logger.LogInformation(
+                "學習紀錄建立成功 - ID: {RecordId}, 內容: {Content}",
+                record.Id,
+                record.Content.Length > 50 ? record.Content.Substring(0, 50) + "..." : record.Content);
         }
-
-        // Set timestamps
-        var now = DateTime.UtcNow;
-        record.CreatedDate = now;
-        record.ModifiedDate = now;
-
-        // Save to repository
-        await _repository.AddAsync(record);
+        catch (Exception ex)
+        {
+            _logger.LogError(
+                ex,
+                "學習紀錄建立失敗 - 語言: {LangType}, 類型: {EntryType}",
+                record.LangType,
+                record.EntryType);
+            throw;
+        }
     }
 
     public async Task<LearningRecord?> GetByIdAsync(Guid id)
