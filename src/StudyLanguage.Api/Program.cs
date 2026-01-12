@@ -89,3 +89,6 @@ app.MapControllers();
 app.MapFallbackToFile("index.html");
 
 app.Run();
+
+// Make Program accessible to integration tests
+public partial class Program { }
