@@ -1,0 +1,462 @@
+openapi: 3.0.3
+info:
+  title: 外文自主學習紀錄系統 API
+  description: |
+    協助繁體中文使用者記錄英日語單字、片語及文法的 REST API。
+    提供即時去重檢查與歷程回溯功能。
+  version: 1.0.0
+  contact:
+    name: StudyLanguage API Support
+
+servers:
+  - url: /api
+    description: API Base Path
+
+tags:
+  - name: LearningRecords
+    description: 學習紀錄管理
+
+paths:
+  /learningrecords:
+    get:
+      tags:
+        - LearningRecords
+      summary: 取得學習紀錄列表
+      description: 支援依日期、語言類型、紀錄類別篩選
+      operationId: getLearningRecords
+      parameters:
+        - name: date
+          in: query
+          description: 篩選指定日期的紀錄 (YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+          example: "2026-01-12"
+        - name: langType
+          in: query
+          description: 篩選語言類型
+          schema:
+            $ref: '#/components/schemas/LanguageType'
+        - name: entryType
+          in: query
+          description: 篩選紀錄類別
+          schema:
+            $ref: '#/components/schemas/EntryType'
+      responses:
+        '200':
+          description: 成功取得紀錄列表
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LearningRecordDto'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    post:
+      tags:
+        - LearningRecords
+      summary: 新增學習紀錄
+      description: |
+        建立新的學習紀錄。系統會自動檢查重複內容。
+        - 同語言類型下，相同內容（不區分大小寫）不可重複
+        - 詞性標籤僅適用於單字和文法類別
+      operationId: createLearningRecord
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLearningRecordDto'
+      responses:
+        '201':
+          description: 紀錄建立成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningRecordDto'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '409':
+          description: 內容重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DuplicateError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /learningrecords/{id}:
+    get:
+      tags:
+        - LearningRecords
+      summary: 取得單筆學習紀錄
+      operationId: getLearningRecordById
+      parameters:
+        - $ref: '#/components/parameters/RecordId'
+      responses:
+        '200':
+          description: 成功取得紀錄
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningRecordDto'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    put:
+      tags:
+        - LearningRecords
+      summary: 更新學習紀錄
+      description: |
+        更新現有紀錄。系統會自動檢查重複內容（排除當前紀錄本身）。
+        更新時會自動更新 modifiedDate。
+      operationId: updateLearningRecord
+      parameters:
+        - $ref: '#/components/parameters/RecordId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateLearningRecordDto'
+      responses:
+        '200':
+          description: 紀錄更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningRecordDto'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: 內容與其他紀錄重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DuplicateError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+    delete:
+      tags:
+        - LearningRecords
+      summary: 刪除學習紀錄
+      description: 永久刪除紀錄，此操作不可復原
+      operationId: deleteLearningRecord
+      parameters:
+        - $ref: '#/components/parameters/RecordId'
+      responses:
+        '204':
+          description: 紀錄刪除成功
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /learningrecords/check-duplicate:
+    post:
+      tags:
+        - LearningRecords
+      summary: 檢查內容是否重複
+      description: |
+        即時去重檢查 API，用於前端 onBlur 事件。
+        在同語言類型下檢查內容是否已存在（不區分大小寫）。
+      operationId: checkDuplicate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DuplicateCheckRequestDto'
+      responses:
+        '200':
+          description: 檢查結果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DuplicateCheckResultDto'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /learningrecords/dates:
+    get:
+      tags:
+        - LearningRecords
+      summary: 取得有紀錄的日期列表
+      description: 回傳所有有學習紀錄的日期，用於前端日期選取器高亮顯示
+      operationId: getRecordDates
+      parameters:
+        - name: langType
+          in: query
+          description: 篩選語言類型
+          schema:
+            $ref: '#/components/schemas/LanguageType'
+      responses:
+        '200':
+          description: 日期列表
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  format: date
+                example: ["2026-01-10", "2026-01-11", "2026-01-12"]
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  parameters:
+    RecordId:
+      name: id
+      in: path
+      required: true
+      description: 學習紀錄的唯一識別碼
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    LanguageType:
+      type: string
+      enum: [EN, JP]
+      description: |
+        語言類型
+        - EN: 英語
+        - JP: 日語
+
+    EntryType:
+      type: string
+      enum: [Word, Phrase, Grammar]
+      description: |
+        紀錄類別
+        - Word: 單字
+        - Phrase: 片語
+        - Grammar: 文法
+
+    PartOfSpeech:
+      type: string
+      enum: [Noun, Verb, Adjective, Adverb]
+      nullable: true
+      description: |
+        詞性標籤（僅適用於單字和文法）
+        - Noun: n. 名詞
+        - Verb: v. 動詞
+        - Adjective: adj. 形容詞
+        - Adverb: adv. 副詞
+
+    LearningRecordDto:
+      type: object
+      required:
+        - id
+        - langType
+        - entryType
+        - content
+        - createdDate
+        - modifiedDate
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: 唯一識別碼
+        langType:
+          $ref: '#/components/schemas/LanguageType'
+        entryType:
+          $ref: '#/components/schemas/EntryType'
+        content:
+          type: string
+          maxLength: 500
+          description: 紀錄的主體內容
+          example: "apple"
+        posTag:
+          $ref: '#/components/schemas/PartOfSpeech'
+        note:
+          type: string
+          maxLength: 2000
+          nullable: true
+          description: 備註說明
+          example: "蘋果，常見水果"
+        createdDate:
+          type: string
+          format: date-time
+          description: 建立日期
+        modifiedDate:
+          type: string
+          format: date-time
+          description: 最後編輯時間
+
+    CreateLearningRecordDto:
+      type: object
+      required:
+        - langType
+        - entryType
+        - content
+      properties:
+        langType:
+          $ref: '#/components/schemas/LanguageType'
+        entryType:
+          $ref: '#/components/schemas/EntryType'
+        content:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: 紀錄的主體內容（不可為空）
+        posTag:
+          $ref: '#/components/schemas/PartOfSpeech'
+        note:
+          type: string
+          maxLength: 2000
+          nullable: true
+
+    UpdateLearningRecordDto:
+      type: object
+      required:
+        - langType
+        - entryType
+        - content
+      properties:
+        langType:
+          $ref: '#/components/schemas/LanguageType'
+        entryType:
+          $ref: '#/components/schemas/EntryType'
+        content:
+          type: string
+          minLength: 1
+          maxLength: 500
+        posTag:
+          $ref: '#/components/schemas/PartOfSpeech'
+        note:
+          type: string
+          maxLength: 2000
+          nullable: true
+
+    DuplicateCheckRequestDto:
+      type: object
+      required:
+        - langType
+        - content
+      properties:
+        langType:
+          $ref: '#/components/schemas/LanguageType'
+        content:
+          type: string
+          description: 要檢查的內容
+        excludeId:
+          type: string
+          format: uuid
+          nullable: true
+          description: 編輯時排除的紀錄 ID
+
+    DuplicateCheckResultDto:
+      type: object
+      required:
+        - isDuplicate
+      properties:
+        isDuplicate:
+          type: boolean
+          description: 是否為重複內容
+        originalDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: 原始紀錄的建立日期（若重複）
+        message:
+          type: string
+          nullable: true
+          description: 提示訊息
+          example: "此內容已於 2026-01-10 紀錄過"
+
+    DuplicateError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "https://tools.ietf.org/html/rfc7231#section-6.5.8"
+        title:
+          type: string
+          example: "內容重複"
+        status:
+          type: integer
+          example: 409
+        detail:
+          type: string
+          example: "此內容已於 2026-01-10 紀錄過"
+        originalDate:
+          type: string
+          format: date-time
+
+    ValidationError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "https://tools.ietf.org/html/rfc7231#section-6.5.1"
+        title:
+          type: string
+          example: "驗證失敗"
+        status:
+          type: integer
+          example: 400
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          example:
+            content: ["內容不可為空"]
+
+    InternalError:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "https://tools.ietf.org/html/rfc7231#section-6.6.1"
+        title:
+          type: string
+          example: "伺服器錯誤"
+        status:
+          type: integer
+          example: 500
+        traceId:
+          type: string
+          description: 錯誤追蹤 ID
+
+  responses:
+    NotFound:
+      description: 找不到指定的資源
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              type:
+                type: string
+              title:
+                type: string
+                example: "找不到資源"
+              status:
+                type: integer
+                example: 404
+
+    ValidationError:
+      description: 請求驗證失敗
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+
+    InternalError:
+      description: 伺服器內部錯誤
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/InternalError'

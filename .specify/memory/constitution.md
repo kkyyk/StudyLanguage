@@ -1,50 +1,160 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+================================================================================
+SYNC IMPACT REPORT
+================================================================================
+Version change: N/A → 1.0.0 (Initial adoption)
+
+Added Principles:
+  - I. Clarity Over Cleverness
+  - II. Test-Driven Development (TDD)
+  - III. Structured Observability
+  - IV. Minimum Viable Complexity
+  - V. Library-First Architecture
+  - VI. Intent-Driven Development
+  - VII. Clean Architecture (KISS)
+
+Added Sections:
+  - Quality Gates (new section)
+  - Development Workflow (new section)
+
+Templates Status:
+  ✅ plan-template.md - Constitution Check section exists, compatible
+  ✅ spec-template.md - User stories structure compatible
+  ✅ tasks-template.md - Test-first workflow compatible
+
+Deferred Items: None
+================================================================================
+-->
+
+# StudyLanguage Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Clarity Over Cleverness
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All code MUST prioritize readability and clarity over clever optimizations or abstractions.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- Code MUST be understandable by a developer unfamiliar with the codebase within 5 minutes
+- Variable, function, and class names MUST clearly express their purpose and intent
+- Complex logic MUST include explanatory comments; simple code SHOULD be self-documenting
+- Premature optimization is PROHIBITED; optimize only when profiling proves necessity
+- Abstractions MUST simplify understanding, not obscure intent
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: Code is read far more often than it is written. Clarity reduces onboarding time, debugging effort, and maintenance burden.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Test-Driven Development (TDD) — NON-NEGOTIABLE
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+All new features MUST follow the TDD cycle: Red → Green → Refactor.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Tests MUST be written BEFORE implementation code
+- Tests MUST fail initially (Red phase) to prove they test the right behavior
+- Implementation MUST be minimal to pass tests (Green phase)
+- Refactoring MUST occur only after tests pass; tests MUST remain green
+- No feature branch may merge without passing test coverage for new functionality
+- Contract tests MUST exist for all public APIs and service boundaries
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rationale**: TDD ensures every line of code has a reason to exist, prevents regression, and produces inherently testable designs.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Structured Observability
+
+Every service MUST emit structured logs and traceable metrics.
+
+- All log entries MUST use structured format (JSON) with consistent fields: timestamp, level, correlation_id, service, message
+- Every request MUST carry a correlation/trace ID propagated across service boundaries
+- Metrics MUST be exposed for: latency (p50, p95, p99), error rates, throughput, and resource utilization
+- Error logs MUST include stack traces, input context (sanitized), and recovery suggestions
+- Observability code MUST NOT be an afterthought; it is part of the definition of done
+
+**Rationale**: Production debugging without observability is guesswork. Structured data enables automated alerting, dashboards, and root cause analysis.
+
+### IV. Minimum Viable Complexity
+
+If a simpler approach works, adopt it first.
+
+- Solutions MUST start with the simplest viable implementation
+- Additional complexity MUST be justified with documented evidence (performance data, user requirements, technical constraints)
+- YAGNI (You Aren't Gonna Need It): Do NOT implement features "just in case"
+- Dependencies MUST be minimized; each external library requires justification
+- Configuration SHOULD use sensible defaults; only expose options users actually need
+
+**Rationale**: Complexity is the enemy of reliability. Every layer of abstraction is a potential failure point and cognitive overhead.
+
+### V. Library-First Architecture
+
+Every feature MUST start as a self-contained, independently testable module or library.
+
+- Features MUST be designed as libraries first, then integrated into applications
+- Libraries MUST have zero knowledge of their host application (no upward dependencies)
+- Each library MUST include: clear public API, comprehensive tests, usage documentation
+- Libraries MUST be independently versioned and releasable
+- Inter-library dependencies MUST form a directed acyclic graph (no circular dependencies)
+
+**Rationale**: Library-first forces separation of concerns, enables parallel development, and produces reusable, testable components.
+
+### VI. Intent-Driven Development
+
+Every line of code MUST trace back to a documented user or business intent.
+
+- All implementations MUST reference a user story, requirement, or business objective
+- Code without traceable intent is technical debt and MUST be flagged for review
+- Commit messages MUST reference the intent being addressed (e.g., "Implements US-001: User login")
+- Dead code and unused features MUST be removed promptly
+- Speculative features without clear intent are PROHIBITED
+
+**Rationale**: Code that doesn't serve a purpose wastes resources and clutters the codebase. Traceability enables impact analysis and prioritization.
+
+### VII. Clean Architecture (KISS)
+
+Architecture MUST follow clean architecture principles with simplicity as the guiding constraint.
+
+- Dependencies MUST point inward: external frameworks → interfaces → use cases → entities
+- Business logic MUST be independent of UI, database, and external services
+- Layers MUST communicate through well-defined interfaces, not concrete implementations
+- The simplest architecture that meets requirements MUST be chosen
+- Architectural decisions MUST be documented with rationale in ADRs (Architecture Decision Records)
+
+**Rationale**: Clean architecture enables technology changes without business logic rewrites. KISS ensures architecture serves the product, not the other way around.
+
+## Quality Gates
+
+Code MUST pass all quality gates before merge:
+
+- **Test Coverage**: New code MUST have tests; coverage MUST NOT decrease
+- **Lint & Format**: All code MUST pass linting and formatting checks (automated)
+- **Observability Check**: New services/endpoints MUST include logging and metrics
+- **Complexity Review**: New abstractions MUST include justification comments
+- **Intent Traceability**: PRs MUST reference the user story or requirement being addressed
+- **Documentation**: Public APIs MUST have updated documentation
+
+## Development Workflow
+
+1. **Specification**: Define user stories with acceptance criteria (spec.md)
+2. **Planning**: Create implementation plan with constitution compliance check (plan.md)
+3. **Test First**: Write failing tests based on acceptance criteria
+4. **Implement**: Write minimal code to pass tests
+5. **Refactor**: Improve design while keeping tests green
+6. **Review**: Verify all quality gates and constitution compliance
+7. **Merge**: Only after all checks pass
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution supersedes all other development practices and conventions.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+- All code reviews MUST verify constitution compliance
+- Violations MUST be documented and remediated before merge
+- Complexity beyond simple solutions MUST include written justification
+- Constitution amendments require: documented proposal, team review, version increment, migration plan for existing code
+
+**Amendment Process**:
+1. Propose change with rationale in a pull request to this document
+2. Team review with minimum 48-hour comment period
+3. Unanimous consent for principle changes; majority for clarifications
+4. Update version following semantic versioning rules
+5. Document migration requirements for existing code if applicable
+
+**Versioning Policy**:
+- MAJOR: Principle removal or backward-incompatible redefinition
+- MINOR: New principle or material expansion of existing guidance
+- PATCH: Clarification, wording improvements, typo fixes
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-12 | **Last Amended**: 2026-01-12
