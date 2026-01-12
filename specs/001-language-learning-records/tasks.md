@@ -75,18 +75,18 @@
 
 > **NOTE: 先寫測試，確保測試 FAIL，再進行實作**
 
-- [ ] T028 [P] [US1] 合約測試：POST /api/learningrecords 回傳 201 in tests/StudyLanguage.Tests/Contract/LearningRecordsCreateTests.cs
-- [ ] T029 [P] [US1] 合約測試：POST 驗證錯誤回傳 400 in tests/StudyLanguage.Tests/Contract/LearningRecordsCreateTests.cs
-- [ ] T030 [P] [US1] 服務層測試：CreateAsync 正確儲存紀錄 in tests/StudyLanguage.Tests/Services/LearningRecordServiceTests.cs
+- [X] T028 [P] [US1] 合約測試：POST /api/learningrecords 回傳 201 in tests/StudyLanguage.Tests/Contract/LearningRecordsCreateTests.cs
+- [X] T029 [P] [US1] 合約測試：POST 驗證錯誤回傳 400 in tests/StudyLanguage.Tests/Contract/LearningRecordsCreateTests.cs
+- [X] T030 [P] [US1] 服務層測試：CreateAsync 正確儲存紀錄 in tests/StudyLanguage.Tests/Services/LearningRecordServiceTests.cs
 
 ### Implementation for User Story 1
 
-- [ ] T031 [US1] 建立 CreateLearningRecordDto 請求 DTO in src/StudyLanguage.Api/DTOs/CreateLearningRecordDto.cs
-- [ ] T032 [US1] 建立 LearningRecordDto 回應 DTO in src/StudyLanguage.Api/DTOs/LearningRecordDto.cs
-- [ ] T033 [US1] 建立 ILearningRecordService 介面 in src/StudyLanguage.Core/Interfaces/ILearningRecordService.cs
-- [ ] T034 [US1] 實作 LearningRecordService.CreateAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
-- [ ] T035 [US1] 建立 LearningRecordsController 與 POST 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
-- [ ] T036 [US1] 在 Program.cs 註冊服務相依性注入 in src/StudyLanguage.Api/Program.cs
+- [X] T031 [US1] 建立 CreateLearningRecordDto 請求 DTO in src/StudyLanguage.Api/DTOs/CreateLearningRecordDto.cs
+- [X] T032 [US1] 建立 LearningRecordDto 回應 DTO in src/StudyLanguage.Api/DTOs/LearningRecordDto.cs
+- [X] T033 [US1] 建立 ILearningRecordService 介面 in src/StudyLanguage.Core/Interfaces/ILearningRecordService.cs
+- [X] T034 [US1] 實作 LearningRecordService.CreateAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [X] T035 [US1] 建立 LearningRecordsController 與 POST 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [X] T036 [US1] 在 Program.cs 註冊服務相依性注入 in src/StudyLanguage.Api/Program.cs
 - [ ] T037 [P] [US1] 建立 RecordForm.js Vue 組件（表單 UI，含字元計數顯示與 500 字元上限驗證）in src/StudyLanguage.Api/wwwroot/js/components/RecordForm.js
 - [ ] T038 [P] [US1] 建立 styles.css 基礎樣式 in src/StudyLanguage.Api/wwwroot/css/styles.css
 - [ ] T039 [US1] 整合 RecordForm 組件至 app.js in src/StudyLanguage.Api/wwwroot/js/app.js
