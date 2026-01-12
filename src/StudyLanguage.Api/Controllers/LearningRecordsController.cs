@@ -86,13 +86,161 @@ public class LearningRecordsController : ControllerBase
     }
 
     /// <summary>
-    /// 取得單筆學習紀錄（暫時未實作，供 CreatedAtAction 使用）
+    /// 取得學習紀錄列表
+    /// </summary>
+    [HttpGet]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public async Task<ActionResult<IEnumerable<LearningRecordDto>>> GetLearningRecords(
+        [FromQuery] DateTime? date = null)
+    {
+        _logger.LogInformation("查詢學習紀錄列表: Date={Date}", date?.ToString("yyyy-MM-dd") ?? "All");
+
+        var records = await _service.GetAllAsync(date);
+
+        var recordDtos = records.Select(r => new LearningRecordDto
+        {
+            Id = r.Id,
+            LangType = r.LangType,
+            EntryType = r.EntryType,
+            Content = r.Content,
+            PosTag = r.PosTag,
+            Note = r.Note,
+            CreatedDate = r.CreatedDate,
+            ModifiedDate = r.ModifiedDate
+        });
+
+        return Ok(recordDtos);
+    }
+
+    /// <summary>
+    /// 取得單筆學習紀錄
     /// </summary>
     [HttpGet("{id}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<LearningRecordDto>> GetLearningRecord(Guid id)
     {
-        // TODO: T063 implementation
-        return NotFound();
+        _logger.LogInformation("查詢單筆學習紀錄: Id={Id}", id);
+
+        var record = await _service.GetByIdAsync(id);
+
+        if (record == null)
+        {
+            return NotFound();
+        }
+
+        var recordDto = new LearningRecordDto
+        {
+            Id = record.Id,
+            LangType = record.LangType,
+            EntryType = record.EntryType,
+            Content = record.Content,
+            PosTag = record.PosTag,
+            Note = record.Note,
+            CreatedDate = record.CreatedDate,
+            ModifiedDate = record.ModifiedDate
+        };
+
+        return Ok(recordDto);
+    }
+
+    /// <summary>
+    /// 取得所有有紀錄的日期
+    /// </summary>
+    [HttpGet("dates")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public async Task<ActionResult<IEnumerable<DateTime>>> GetRecordDates()
+    {
+        _logger.LogInformation("查詢所有有紀錄的日期");
+
+        var dates = await _service.GetRecordDatesAsync();
+        return Ok(dates);
+    }
+
+    /// <summary>
+    /// 更新學習紀錄
+    /// </summary>
+    [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<LearningRecordDto>> UpdateLearningRecord(
+        Guid id,
+        [FromBody] UpdateLearningRecordDto dto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        // 檢查紀錄是否存在
+        var existingRecord = await _service.GetByIdAsync(id);
+        if (existingRecord == null)
+        {
+            return NotFound();
+        }
+
+        // 檢查內容是否與其他紀錄重複（排除自己）
+        var isDuplicate = await _service.CheckDuplicateAsync(
+            dto.Content,
+            (int)dto.LangType,
+            id); // excludeId = 當前紀錄ID
+
+        if (isDuplicate)
+        {
+            _logger.LogWarning("嘗試更新為重複內容: Id={Id}, Content={Content}", id, dto.Content);
+            return Conflict(new
+            {
+                title = "內容重複",
+                detail = "此內容已存在於其他紀錄中"
+            });
+        }
+
+        // 更新紀錄屬性
+        existingRecord.LangType = dto.LangType;
+        existingRecord.EntryType = dto.EntryType;
+        existingRecord.Content = dto.Content;
+        existingRecord.PosTag = dto.PosTag;
+        existingRecord.Note = dto.Note ?? string.Empty;
+
+        await _service.UpdateAsync(existingRecord);
+
+        // 返回更新後的紀錄
+        var responseDto = new LearningRecordDto
+        {
+            Id = existingRecord.Id,
+            LangType = existingRecord.LangType,
+            EntryType = existingRecord.EntryType,
+            Content = existingRecord.Content,
+            PosTag = existingRecord.PosTag,
+            Note = existingRecord.Note,
+            CreatedDate = existingRecord.CreatedDate,
+            ModifiedDate = existingRecord.ModifiedDate
+        };
+
+        return Ok(responseDto);
+    }
+
+    /// <summary>
+    /// 刪除學習紀錄
+    /// </summary>
+    [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteLearningRecord(Guid id)
+    {
+        _logger.LogInformation("刪除學習紀錄請求: Id={Id}", id);
+
+        // 檢查紀錄是否存在
+        var existingRecord = await _service.GetByIdAsync(id);
+        if (existingRecord == null)
+        {
+            return NotFound();
+        }
+
+        await _service.DeleteAsync(id);
+        return NoContent();
     }
 
     /// <summary>

@@ -61,22 +61,59 @@ public class LearningRecordService : ILearningRecordService
 
     public async Task<LearningRecord?> GetByIdAsync(Guid id)
     {
-        throw new NotImplementedException("T058: GetByIdAsync not implemented yet");
+        _logger.LogInformation("查詢學習紀錄: Id={Id}", id);
+        return await _repository.GetByIdAsync(id);
     }
 
     public async Task<IEnumerable<LearningRecord>> GetAllAsync(DateTime? date = null)
     {
-        throw new NotImplementedException("T057: GetAllAsync not implemented yet");
+        if (date.HasValue)
+        {
+            _logger.LogInformation("查詢指定日期的學習紀錄: Date={Date}", date.Value.ToString("yyyy-MM-dd"));
+        }
+        else
+        {
+            _logger.LogInformation("查詢所有學習紀錄");
+        }
+        
+        return await _repository.GetAllAsync(date);
     }
 
     public async Task UpdateAsync(LearningRecord record)
     {
-        throw new NotImplementedException("T059: UpdateAsync not implemented yet");
+        _logger.LogInformation("開始更新學習紀錄: Id={Id}, Content={Content}",
+            record.Id, record.Content);
+
+        try
+        {
+            // 更新時間戳
+            record.ModifiedDate = DateTime.UtcNow;
+            
+            await _repository.UpdateAsync(record);
+            
+            _logger.LogInformation("學習紀錄更新成功: Id={Id}", record.Id);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "學習紀錄更新失敗: Id={Id}", record.Id);
+            throw;
+        }
     }
 
     public async Task DeleteAsync(Guid id)
     {
-        throw new NotImplementedException("T060: DeleteAsync not implemented yet");
+        _logger.LogInformation("開始刪除學習紀錄: Id={Id}", id);
+
+        try
+        {
+            await _repository.DeleteAsync(id);
+            _logger.LogInformation("學習紀錄刪除成功: Id={Id}", id);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "學習紀錄刪除失敗: Id={Id}", id);
+            throw;
+        }
     }
 
     public async Task<bool> CheckDuplicateAsync(string content, int langType, Guid? excludeId = null)
@@ -99,6 +136,7 @@ public class LearningRecordService : ILearningRecordService
 
     public async Task<IEnumerable<DateTime>> GetRecordDatesAsync()
     {
-        throw new NotImplementedException("T061: GetRecordDatesAsync not implemented yet");
+        _logger.LogInformation("查詢所有有紀錄的日期");
+        return await _repository.GetRecordDatesAsync();
     }
 }

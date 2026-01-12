@@ -108,19 +108,19 @@
 
 ### Tests for User Story 2 (TDD)
 
-- [ ] T041 [P] [US2] 合約測試：POST /api/learningrecords/check-duplicate 回傳 isDuplicate in tests/StudyLanguage.Tests/Contract/DuplicateCheckTests.cs
-- [ ] T042 [P] [US2] 合約測試：check-duplicate 使用 excludeId 排除自身 in tests/StudyLanguage.Tests/Contract/DuplicateCheckTests.cs
-- [ ] T043 [P] [US2] 服務層測試：CheckDuplicateAsync 不區分大小寫比對 in tests/StudyLanguage.Tests/Services/LearningRecordServiceTests.cs
+- [X] T041 [P] [US2] 合約測試：POST /api/learningrecords/check-duplicate 回傳 isDuplicate in tests/StudyLanguage.Tests/Contract/DuplicateCheckTests.cs
+- [X] T042 [P] [US2] 合約測試：check-duplicate 使用 excludeId 排除自身 in tests/StudyLanguage.Tests/Contract/DuplicateCheckTests.cs
+- [X] T043 [P] [US2] 服務層測試：CheckDuplicateAsync 不區分大小寫比對 in tests/StudyLanguage.Tests/Services/LearningRecordServiceTests.cs
 
 ### Implementation for User Story 2
 
-- [ ] T044 [US2] 建立 DuplicateCheckRequestDto 請求 DTO in src/StudyLanguage.Api/DTOs/DuplicateCheckRequestDto.cs
-- [ ] T045 [US2] 建立 DuplicateCheckResultDto 回應 DTO in src/StudyLanguage.Api/DTOs/DuplicateCheckResultDto.cs
-- [ ] T046 [US2] 實作 LearningRecordService.CheckDuplicateAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
-- [ ] T047 [US2] 新增 POST /api/learningrecords/check-duplicate 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
-- [ ] T048 [US2] 更新 RecordForm.js 新增 onBlur 去重檢查邏輯 in src/StudyLanguage.Api/wwwroot/js/components/RecordForm.js
-- [ ] T049 [US2] 更新 styles.css 新增重複警告樣式 in src/StudyLanguage.Api/wwwroot/css/styles.css
-- [ ] T050 [US2] 更新 POST /api/learningrecords 新增時檢查重複回傳 409 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [X] T044 [US2] 建立 DuplicateCheckRequestDto 請求 DTO in src/StudyLanguage.Api/DTOs/DuplicateCheckRequestDto.cs
+- [X] T045 [US2] 建立 DuplicateCheckResultDto 回應 DTO in src/StudyLanguage.Api/DTOs/DuplicateCheckResultDto.cs
+- [X] T046 [US2] 實作 LearningRecordService.CheckDuplicateAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [X] T047 [US2] 新增 POST /api/learningrecords/check-duplicate 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [X] T048 [US2] 更新 RecordForm.js 新增 onBlur 去重檢查邏輯 in src/StudyLanguage.Api/wwwroot/js/components/RecordForm.js
+- [X] [US2] 更新 styles.css 新增重複警告樣式 in src/StudyLanguage.Api/wwwroot/css/styles.css
+- [X] T050 [US2] 更新 POST /api/learningrecords 新增時檢查重複回傳 409 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
 
 **Checkpoint**: User Story 2 完成 - 新增時可即時檢查重複
 
