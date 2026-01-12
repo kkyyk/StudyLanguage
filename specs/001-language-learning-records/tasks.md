@@ -138,25 +138,25 @@
 
 ### Tests for User Story 3 (TDD)
 
-- [ ] T051 [P] [US3] 合約測試：GET /api/learningrecords?date= 篩選功能 in tests/StudyLanguage.Tests/Contract/LearningRecordsListTests.cs
-- [ ] T052 [P] [US3] 合約測試：GET /api/learningrecords/dates 回傳日期列表 in tests/StudyLanguage.Tests/Contract/LearningRecordsListTests.cs
-- [ ] T053 [P] [US3] 合約測試：GET /api/learningrecords/{id} 取得單筆 in tests/StudyLanguage.Tests/Contract/LearningRecordsListTests.cs
-- [ ] T054 [P] [US3] 合約測試：PUT /api/learningrecords/{id} 更新紀錄 in tests/StudyLanguage.Tests/Contract/LearningRecordsUpdateTests.cs
-- [ ] T055 [P] [US3] 合約測試：DELETE /api/learningrecords/{id} 刪除紀錄 in tests/StudyLanguage.Tests/Contract/LearningRecordsDeleteTests.cs
+- [X] T051 [P] [US3] 合約測試：GET /api/learningrecords?date= 篩選功能 in tests/StudyLanguage.Tests/Contract/LearningRecordsListTests.cs
+- [X] T052 [P] [US3] 合約測試：GET /api/learningrecords/dates 回傳日期列表 in tests/StudyLanguage.Tests/Contract/LearningRecordsListTests.cs
+- [X] T053 [P] [US3] 合約測試：GET /api/learningrecords/{id} 取得單筆 in tests/StudyLanguage.Tests/Contract/LearningRecordsListTests.cs
+- [X] T054 [P] [US3] 合約測試：PUT /api/learningrecords/{id} 更新紀錄 in tests/StudyLanguage.Tests/Contract/LearningRecordsUpdateTests.cs
+- [X] T055 [P] [US3] 合約測試：DELETE /api/learningrecords/{id} 刪除紀錄 in tests/StudyLanguage.Tests/Contract/LearningRecordsDeleteTests.cs
 
 ### Implementation for User Story 3
 
-- [ ] T056 [US3] 建立 UpdateLearningRecordDto 請求 DTO in src/StudyLanguage.Api/DTOs/UpdateLearningRecordDto.cs
-- [ ] T057 [US3] 實作 LearningRecordService.GetAllAsync 方法（含篩選）in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
-- [ ] T058 [US3] 實作 LearningRecordService.GetByIdAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
-- [ ] T059 [US3] 實作 LearningRecordService.UpdateAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
-- [ ] T060 [US3] 實作 LearningRecordService.DeleteAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
-- [ ] T061 [US3] 實作 LearningRecordService.GetRecordDatesAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
-- [ ] T062 [US3] 新增 GET /api/learningrecords 端點（含查詢參數）in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
-- [ ] T063 [US3] 新增 GET /api/learningrecords/{id} 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
-- [ ] T064 [US3] 新增 PUT /api/learningrecords/{id} 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
-- [ ] T065 [US3] 新增 DELETE /api/learningrecords/{id} 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
-- [ ] T066 [US3] 新增 GET /api/learningrecords/dates 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [X] T056 [US3] 建立 UpdateLearningRecordDto 請求 DTO in src/StudyLanguage.Api/DTOs/UpdateLearningRecordDto.cs
+- [X] T057 [US3] 實作 LearningRecordService.GetAllAsync 方法（含篩選）in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [X] T058 [US3] 實作 LearningRecordService.GetByIdAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [X] T059 [US3] 實作 LearningRecordService.UpdateAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [X] T060 [US3] 實作 LearningRecordService.DeleteAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [X] T061 [US3] 實作 LearningRecordService.GetRecordDatesAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [X] T062 [US3] 新增 GET /api/learningrecords 端點（含查詢參數）in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [X] T063 [US3] 新增 GET /api/learningrecords/{id} 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [X] T064 [US3] 新增 PUT /api/learningrecords/{id} 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [X] T065 [US3] 新增 DELETE /api/learningrecords/{id} 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [X] T066 [US3] 新增 GET /api/learningrecords/dates 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
 - [ ] T067 [P] [US3] 建立 NavTabs.js Vue 組件（頁籤切換）in src/StudyLanguage.Api/wwwroot/js/components/NavTabs.js
 - [ ] T068 [P] [US3] 建立 RecordList.js Vue 組件（紀錄列表）in src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
 - [ ] T069 [P] [US3] 建立 DatePicker.js Vue 組件（日期選取器）in src/StudyLanguage.Api/wwwroot/js/components/DatePicker.js
