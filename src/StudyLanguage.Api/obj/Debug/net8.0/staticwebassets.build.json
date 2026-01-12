@@ -1,0 +1,77 @@
+{
+  "Version": 1,
+  "Hash": "Sn2xJofMfx/tnywqKoU/6fS0ZDOOxig0BHkaR+q7k60=",
+  "Source": "StudyLanguage.Api",
+  "BasePath": "_content/StudyLanguage.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "StudyLanguage.Api\\wwwroot",
+      "Source": "StudyLanguage.Api",
+      "ContentRoot": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\",
+      "BasePath": "_content/StudyLanguage.Api",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\css\\styles.css",
+      "SourceId": "StudyLanguage.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\",
+      "BasePath": "_content/StudyLanguage.Api",
+      "RelativePath": "css/styles.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\styles.css"
+    },
+    {
+      "Identity": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\index.html",
+      "SourceId": "StudyLanguage.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\",
+      "BasePath": "_content/StudyLanguage.Api",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    },
+    {
+      "Identity": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\app.js",
+      "SourceId": "StudyLanguage.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\",
+      "BasePath": "_content/StudyLanguage.Api",
+      "RelativePath": "js/app.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\app.js"
+    }
+  ]
+}

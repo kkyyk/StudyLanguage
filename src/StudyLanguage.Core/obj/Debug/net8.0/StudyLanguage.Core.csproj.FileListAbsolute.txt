@@ -1,0 +1,11 @@
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\bin\Debug\net8.0\StudyLanguage.Core.deps.json
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\bin\Debug\net8.0\StudyLanguage.Core.dll
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\bin\Debug\net8.0\StudyLanguage.Core.pdb
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\obj\Debug\net8.0\StudyLanguage.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\obj\Debug\net8.0\StudyLanguage.Core.AssemblyInfoInputs.cache
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\obj\Debug\net8.0\StudyLanguage.Core.AssemblyInfo.cs
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\obj\Debug\net8.0\StudyLanguage.Core.csproj.CoreCompileInputs.cache
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\obj\Debug\net8.0\StudyLanguage.Core.dll
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\obj\Debug\net8.0\refint\StudyLanguage.Core.dll
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\obj\Debug\net8.0\StudyLanguage.Core.pdb
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Core\obj\Debug\net8.0\ref\StudyLanguage.Core.dll

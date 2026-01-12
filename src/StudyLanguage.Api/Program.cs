@@ -1,44 +1,91 @@
+using Microsoft.EntityFrameworkCore;
+using Serilog;
+using Serilog.Enrichers.CorrelationId;
+using StudyLanguage.Core.Interfaces;
+using StudyLanguage.Infrastructure.Data;
+using StudyLanguage.Infrastructure.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+// ===== Serilog 配置 =====
+builder.Host.UseSerilog((context, services, configuration) =>
+{
+    configuration
+        .ReadFrom.Configuration(context.Configuration)
+        .Enrich.FromLogContext()
+        .Enrich.WithCorrelationId()
+        .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj} {Properties:j}{NewLine}{Exception}");
+});
+
+// ===== 資料庫配置 =====
+var databaseProvider = builder.Configuration.GetValue<string>("DatabaseProvider");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+if (databaseProvider == "SqlServer")
+{
+    builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseSqlServer(connectionString));
+}
+else
+{
+    builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseSqlite(connectionString));
+}
+
+// ===== 服務註冊 =====
+builder.Services.AddScoped<ILearningRecordRepository, LearningRecordRepository>();
+
+// ===== API 控制器 =====
+builder.Services.AddControllers();
+
+// ===== Swagger/OpenAPI =====
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new() { Title = "外文自主學習紀錄系統 API", Version = "v1" });
+});
+
+// ===== CORS 配置 =====
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// ===== Middleware 管線 =====
+
+// Serilog Request Logging
+app.UseSerilogRequestLogging();
+
+// Development 環境啟用 Swagger
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
+// HTTPS Redirection
 app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+// 靜態檔案服務
+app.UseStaticFiles();
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast")
-.WithOpenApi();
+// CORS
+app.UseCors();
+
+// Authorization
+app.UseAuthorization();
+
+// API Controllers
+app.MapControllers();
+
+// 預設頁面
+app.MapFallbackToFile("index.html");
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
