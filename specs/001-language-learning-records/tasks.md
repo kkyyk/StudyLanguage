@@ -55,6 +55,7 @@
 - [ ] T025 [P] 建立前端 index.html 主頁面結構 in src/StudyLanguage.Api/wwwroot/index.html
 - [ ] T026 [P] 建立 Vue.js CDN 基礎應用程式 in src/StudyLanguage.Api/wwwroot/js/app.js
 - [ ] T027 設定 ASP.NET Core 靜態檔案與預設頁面 in src/StudyLanguage.Api/Program.cs
+- [ ] T027a [P] 驗證全形標點符號正確儲存與顯示 in tests/StudyLanguage.Tests/Integration/FullWidthCharacterTests.cs
 
 **Checkpoint**: 基礎建設完成 - 可開始 User Story 實作
 
@@ -86,7 +87,7 @@
 - [ ] T034 [US1] 實作 LearningRecordService.CreateAsync 方法 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
 - [ ] T035 [US1] 建立 LearningRecordsController 與 POST 端點 in src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
 - [ ] T036 [US1] 在 Program.cs 註冊服務相依性注入 in src/StudyLanguage.Api/Program.cs
-- [ ] T037 [P] [US1] 建立 RecordForm.js Vue 組件（表單 UI）in src/StudyLanguage.Api/wwwroot/js/components/RecordForm.js
+- [ ] T037 [P] [US1] 建立 RecordForm.js Vue 組件（表單 UI，含字元計數顯示與 500 字元上限驗證）in src/StudyLanguage.Api/wwwroot/js/components/RecordForm.js
 - [ ] T038 [P] [US1] 建立 styles.css 基礎樣式 in src/StudyLanguage.Api/wwwroot/css/styles.css
 - [ ] T039 [US1] 整合 RecordForm 組件至 app.js in src/StudyLanguage.Api/wwwroot/js/app.js
 - [ ] T040 [US1] 新增建立紀錄操作的 Serilog 日誌 in src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
@@ -103,7 +104,7 @@
 1. 填寫已存在的內容
 2. 游標離開欄位時觸發檢查
 3. 若重複，顯示「此內容已於 YYYY-MM-DD 紀錄過」警告
-4. 仍可選擇繼續提交
+4. 點擊提交時，系統阻止儲存並再次提醒
 
 ### Tests for User Story 2 (TDD)
 
@@ -325,9 +326,9 @@ T079 + T080 + T081 + T082 + T083 (Docker 相關與健康檢查可平行)
 
 | Category | Count |
 |----------|-------|
-| **Total Tasks** | 86 |
+| **Total Tasks** | 87 |
 | Phase 1: Setup | 10 |
-| Phase 2: Foundational | 17 |
+| Phase 2: Foundational | 18 |
 | Phase 3: US1 - 新增紀錄 | 13 |
 | Phase 4: US2 - 去重檢查 | 10 |
 | Phase 5: US3 - 歷史檢視 | 22 |
