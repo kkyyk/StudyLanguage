@@ -19,16 +19,16 @@
 
 **Purpose**: 建立 .NET Solution 結構與基礎配置
 
-- [ ] T001 建立 Solution 結構並初始化所有專案 in src/
-- [ ] T002 [P] 建立 StudyLanguage.Core 類別庫專案 in src/StudyLanguage.Core/StudyLanguage.Core.csproj
-- [ ] T003 [P] 建立 StudyLanguage.Infrastructure 類別庫專案 in src/StudyLanguage.Infrastructure/StudyLanguage.Infrastructure.csproj
-- [ ] T004 [P] 建立 StudyLanguage.Api Web API 專案 in src/StudyLanguage.Api/StudyLanguage.Api.csproj
-- [ ] T005 [P] 建立 StudyLanguage.Tests 測試專案 in tests/StudyLanguage.Tests/StudyLanguage.Tests.csproj
-- [ ] T006 安裝 Core 專案所需 NuGet 套件（無相依套件）in src/StudyLanguage.Core/
-- [ ] T007 [P] 安裝 Infrastructure 專案 NuGet 套件（EF Core, SQLite, SqlServer）in src/StudyLanguage.Infrastructure/
-- [ ] T008 [P] 安裝 Api 專案 NuGet 套件（Serilog, Swagger）in src/StudyLanguage.Api/
-- [ ] T009 [P] 安裝 Tests 專案 NuGet 套件（xUnit, FluentAssertions, Moq）in tests/StudyLanguage.Tests/
-- [ ] T010 設定專案間參考關係 in StudyLanguage.sln
+- [X] T001 建立 Solution 結構並初始化所有專案 in src/
+- [X] T002 [P] 建立 StudyLanguage.Core 類別庫專案 in src/StudyLanguage.Core/StudyLanguage.Core.csproj
+- [X] T003 [P] 建立 StudyLanguage.Infrastructure 類別庫專案 in src/StudyLanguage.Infrastructure/StudyLanguage.Infrastructure.csproj
+- [X] T004 [P] 建立 StudyLanguage.Api Web API 專案 in src/StudyLanguage.Api/StudyLanguage.Api.csproj
+- [X] T005 [P] 建立 StudyLanguage.Tests 測試專案 in tests/StudyLanguage.Tests/StudyLanguage.Tests.csproj
+- [X] T006 安裝 Core 專案所需 NuGet 套件（無相依套件）in src/StudyLanguage.Core/
+- [X] T007 [P] 安裝 Infrastructure 專案 NuGet 套件（EF Core, SQLite, SqlServer）in src/StudyLanguage.Infrastructure/
+- [X] T008 [P] 安裝 Api 專案 NuGet 套件（Serilog, Swagger）in src/StudyLanguage.Api/
+- [X] T009 [P] 安裝 Tests 專案 NuGet 套件（xUnit, FluentAssertions, Moq）in tests/StudyLanguage.Tests/
+- [X] T010 設定專案間參考關係 in StudyLanguage.sln
 
 ---
 
@@ -38,24 +38,24 @@
 
 **⚠️ CRITICAL**: 此階段完成前，不可開始任何 User Story 實作
 
-- [ ] T011 [P] 建立 LanguageType 列舉 in src/StudyLanguage.Core/Enums/LanguageType.cs
-- [ ] T012 [P] 建立 EntryType 列舉 in src/StudyLanguage.Core/Enums/EntryType.cs
-- [ ] T013 [P] 建立 PartOfSpeech 列舉 in src/StudyLanguage.Core/Enums/PartOfSpeech.cs
-- [ ] T014 建立 LearningRecord 實體類別 in src/StudyLanguage.Core/Entities/LearningRecord.cs
-- [ ] T015 建立 ILearningRecordRepository 介面 in src/StudyLanguage.Core/Interfaces/ILearningRecordRepository.cs
-- [ ] T016 建立 AppDbContext 資料庫上下文 in src/StudyLanguage.Infrastructure/Data/AppDbContext.cs
-- [ ] T017 建立 LearningRecordConfiguration EF Core 配置 in src/StudyLanguage.Infrastructure/Data/Configurations/LearningRecordConfiguration.cs
-- [ ] T018 建立 LearningRecordRepository 實作 in src/StudyLanguage.Infrastructure/Repositories/LearningRecordRepository.cs
-- [ ] T019 設定多資料庫支援（SQLite/MSSQL 切換）in src/StudyLanguage.Api/Program.cs
-- [ ] T020 [P] 建立 appsettings.Development.json（SQLite 配置）in src/StudyLanguage.Api/appsettings.Development.json
-- [ ] T021 [P] 建立 appsettings.Production.json（MSSQL 配置）in src/StudyLanguage.Api/appsettings.Production.json
-- [ ] T022 設定 Serilog 結構化日誌與 Correlation ID in src/StudyLanguage.Api/Program.cs
-- [ ] T023 建立 Initial Migration 資料庫遷移 in src/StudyLanguage.Infrastructure/Migrations/
-- [ ] T024 [P] 建立 DTOs 資料夾與基礎 DTO 類別 in src/StudyLanguage.Api/DTOs/
-- [ ] T025 [P] 建立前端 index.html 主頁面結構 in src/StudyLanguage.Api/wwwroot/index.html
-- [ ] T026 [P] 建立 Vue.js CDN 基礎應用程式 in src/StudyLanguage.Api/wwwroot/js/app.js
-- [ ] T027 設定 ASP.NET Core 靜態檔案與預設頁面 in src/StudyLanguage.Api/Program.cs
-- [ ] T027a [P] 驗證全形標點符號正確儲存與顯示 in tests/StudyLanguage.Tests/Integration/FullWidthCharacterTests.cs
+- [X] T011 [P] 建立 LanguageType 列舉 in src/StudyLanguage.Core/Enums/LanguageType.cs
+- [X] T012 [P] 建立 EntryType 列舉 in src/StudyLanguage.Core/Enums/EntryType.cs
+- [X] T013 [P] 建立 PartOfSpeech 列舉 in src/StudyLanguage.Core/Enums/PartOfSpeech.cs
+- [X] T014 建立 LearningRecord 實體類別 in src/StudyLanguage.Core/Entities/LearningRecord.cs
+- [X] T015 建立 ILearningRecordRepository 介面 in src/StudyLanguage.Core/Interfaces/ILearningRecordRepository.cs
+- [X] T016 建立 AppDbContext 資料庫上下文 in src/StudyLanguage.Infrastructure/Data/AppDbContext.cs
+- [X] T017 建立 LearningRecordConfiguration EF Core 配置 in src/StudyLanguage.Infrastructure/Data/Configurations/LearningRecordConfiguration.cs
+- [X] T018 建立 LearningRecordRepository 實作 in src/StudyLanguage.Infrastructure/Repositories/LearningRecordRepository.cs
+- [X] T019 設定多資料庫支援（SQLite/MSSQL 切換）in src/StudyLanguage.Api/Program.cs
+- [X] T020 [P] 建立 appsettings.Development.json（SQLite 配置）in src/StudyLanguage.Api/appsettings.Development.json
+- [X] T021 [P] 建立 appsettings.Production.json（MSSQL 配置）in src/StudyLanguage.Api/appsettings.Production.json
+- [X] T022 設定 Serilog 結構化日誌與 Correlation ID in src/StudyLanguage.Api/Program.cs
+- [X] T023 建立 Initial Migration 資料庫遷移 in src/StudyLanguage.Infrastructure/Migrations/
+- [X] T024 [P] 建立 DTOs 資料夾與基礎 DTO 類別 in src/StudyLanguage.Api/DTOs/
+- [X] T025 [P] 建立前端 index.html 主頁面結構 in src/StudyLanguage.Api/wwwroot/index.html
+- [X] T026 [P] 建立 Vue.js CDN 基礎應用程式 in src/StudyLanguage.Api/wwwroot/js/app.js
+- [X] T027 設定 ASP.NET Core 靜態檔案與預設頁面 in src/StudyLanguage.Api/Program.cs
+- [X] T027a [P] 驗證全形標點符號正確儲存與顯示 in tests/StudyLanguage.Tests/Integration/FullWidthCharacterTests.cs
 
 **Checkpoint**: 基礎建設完成 - 可開始 User Story 實作
 
