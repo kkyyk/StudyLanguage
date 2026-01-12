@@ -14,8 +14,19 @@ public class LearningRecordService : ILearningRecordService
 
     public async Task CreateAsync(LearningRecord record)
     {
-        // TODO: T034 Implementation - Set dates, generate ID, call repository
-        throw new NotImplementedException("T034: CreateAsync not implemented yet");
+        // Generate ID if empty
+        if (record.Id == Guid.Empty)
+        {
+            record.Id = Guid.NewGuid();
+        }
+
+        // Set timestamps
+        var now = DateTime.UtcNow;
+        record.CreatedDate = now;
+        record.ModifiedDate = now;
+
+        // Save to repository
+        await _repository.AddAsync(record);
     }
 
     public async Task<LearningRecord?> GetByIdAsync(Guid id)

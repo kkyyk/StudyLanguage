@@ -498,3 +498,4 @@ C:\Code\SELF\StudyLanguage\tests\StudyLanguage.Tests\obj\Debug\net8.0\refint\Stu
 C:\Code\SELF\StudyLanguage\tests\StudyLanguage.Tests\obj\Debug\net8.0\StudyLanguage.Tests.pdb
 C:\Code\SELF\StudyLanguage\tests\StudyLanguage.Tests\obj\Debug\net8.0\StudyLanguage.Tests.genruntimeconfig.cache
 C:\Code\SELF\StudyLanguage\tests\StudyLanguage.Tests\obj\Debug\net8.0\ref\StudyLanguage.Tests.dll
+C:\Code\SELF\StudyLanguage\tests\StudyLanguage.Tests\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.InMemory.dll

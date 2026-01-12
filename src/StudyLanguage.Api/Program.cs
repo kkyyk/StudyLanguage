@@ -4,6 +4,7 @@ using Serilog.Enrichers.CorrelationId;
 using StudyLanguage.Core.Interfaces;
 using StudyLanguage.Infrastructure.Data;
 using StudyLanguage.Infrastructure.Repositories;
+using StudyLanguage.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +35,7 @@ else
 
 // ===== 服務註冊 =====
 builder.Services.AddScoped<ILearningRecordRepository, LearningRecordRepository>();
+builder.Services.AddScoped<ILearningRecordService, LearningRecordService>();
 
 // ===== API 控制器 =====
 builder.Services.AddControllers();
