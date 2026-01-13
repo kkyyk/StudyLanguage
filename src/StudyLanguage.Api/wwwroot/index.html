@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>外文自主學習紀錄系統</title>
     <link rel="stylesheet" href="/css/styles.css">
-    <!-- Vue.js 3 CDN -->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Vue.js 3 本地載入 -->
+    <script src="/js/lib/vue.global.js"></script>
 </head>
 <body>
     <div id="app">
@@ -16,30 +16,30 @@
         
         <main>
             <!-- T071: 頁籤切換 -->
-            <NavTabs 
+            <nav-tabs 
                 :active-tab="activeTab"
                 @tab-change="handleTabChange"
-            />
+            ></nav-tabs>
             
             <!-- 新增紀錄頁面 -->
             <div v-show="activeTab === 'add'" class="tab-content">
-                <RecordForm @record-created="handleRecordCreated" />
+                <record-form @record-created="handleRecordCreated"></record-form>
             </div>
             
             <!-- 歷史紀錄頁面 -->
             <div v-show="activeTab === 'history'" class="tab-content">
-                <DatePicker 
+                <date-picker 
                     ref="datePicker"
                     :selected-date="selectedDate"
                     @date-selected="handleDateSelected"
-                />
+                ></date-picker>
                 
-                <RecordList 
+                <record-list 
                     ref="recordList"
                     :selected-date="selectedDate"
                     @record-updated="handleRecordUpdated"
                     @record-deleted="handleRecordDeleted"
-                />
+                ></record-list>
             </div>
         </main>
     </div>
