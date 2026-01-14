@@ -331,3 +331,14 @@ MIT License
   - **語言篩選** 與 **詞性篩選** 從下拉選單 (Select) 改為 **單選按鈕 (Radio Buttons)**，減少點擊次數。
 - **Bug 修復**：
   - 修復語言篩選 API (paged) 在資料庫層面無法正確翻譯 `ToString()` 導致的 500 錯誤。
+  - 修復日期與語言篩選預設值處理問題，確保"所有日期"和"全部"選項正確顯示與運作。
+  - 修復 Vue select 元素動態綁定空值的問題，改用靜態屬性確保正確匹配。
+
+### 2026-01-14 開發環境優化
+
+- **VS Code 設定**：
+  - 新增 `.vscode/launch.json` - 提供 4 種偵錯設定（web/attach/API-only/production）
+  - 新增 `.vscode/tasks.json` - 提供 11 種常用任務（build/test/EF migrations 等）
+  - 更新 `.vscode/settings.json` - 優化 .NET 專案設定與檔案排除規則
+  - 更新 `.gitignore` - 允許提交 VS Code debug 設定檔但忽略個人設定
+
