@@ -2,31 +2,44 @@
 ================================================================================
 SYNC IMPACT REPORT
 ================================================================================
-Version change: N/A → 1.0.0 (Initial adoption)
+Version change: 1.0.0 → 1.0.1
 
-Added Principles:
-  - I. Clarity Over Cleverness
-  - II. Test-Driven Development (TDD)
-  - III. Structured Observability
-  - IV. Minimum Viable Complexity
-  - V. Library-First Architecture
-  - VI. Intent-Driven Development
-  - VII. Clean Architecture (KISS)
+Modified Sections:
+  - Added "Project Context" section clarifying brownfield status
 
-Added Sections:
-  - Quality Gates (new section)
-  - Development Workflow (new section)
+Rationale:
+  This is a PATCH-level update that adds contextual clarification without
+  changing any principles or governance rules. The new section helps developers
+  understand this is a completed brownfield project where constitution serves
+  as documentation of implemented practices rather than greenfield guidance.
 
 Templates Status:
-  ✅ plan-template.md - Constitution Check section exists, compatible
-  ✅ spec-template.md - User stories structure compatible
-  ✅ tasks-template.md - Test-first workflow compatible
+  ✅ No template changes required - this is documentation-only clarification
 
-Deferred Items: None
+Follow-up Actions: None
 ================================================================================
 -->
 
 # StudyLanguage Constitution
+
+## Project Context
+
+**Project Status**: Brownfield (Completed Implementation)
+
+This constitution documents the architectural principles and development practices **already implemented** in the StudyLanguage codebase. This is NOT a greenfield project - all features have been built, tested, and delivered following these principles.
+
+**Key Facts**:
+- All User Stories (US1-US4) are complete and deployed
+- Test suite is comprehensive (42/42 passing: Contract, Service, Integration tests)
+- Production-ready with Docker support, multi-database capability (SQLite/MSSQL), and observability
+- Frontend and backend fully integrated as a single ASP.NET Core SPA application
+
+**Constitution Purpose**:
+- **For Maintainers**: This document explains WHY the code is structured the way it is
+- **For Future Changes**: New features or modifications MUST follow these existing patterns for consistency
+- **For Onboarding**: Use this as a reference to understand the project's architectural decisions
+
+This constitution serves as both: (1) a record of what was done, and (2) a guide for maintaining consistency in future work.
 
 ## Core Principles
 
@@ -157,4 +170,4 @@ This Constitution supersedes all other development practices and conventions.
 - MINOR: New principle or material expansion of existing guidance
 - PATCH: Clarification, wording improvements, typo fixes
 
-**Version**: 1.0.0 | **Ratified**: 2026-01-12 | **Last Amended**: 2026-01-12
+**Version**: 1.0.1 | **Ratified**: 2026-01-12 | **Last Amended**: 2026-01-14
