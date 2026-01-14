@@ -125,10 +125,13 @@ public class LearningRecordRepository : ILearningRecordRepository
 
         var query = _context.LearningRecords.AsNoTracking().AsQueryable();
 
-        // 語言類型篩選
+        // 語言類型篩選（將字串轉換為 LanguageType enum）
         if (!string.IsNullOrEmpty(langType))
         {
-            query = query.Where(r => r.LangType.ToString() == langType);
+            if (Enum.TryParse<LanguageType>(langType, ignoreCase: true, out var langTypeEnum))
+            {
+                query = query.Where(r => r.LangType == langTypeEnum);
+            }
         }
 
         // 詞性篩選（-1 表示無詞性/片語，即 PosTag == null）
