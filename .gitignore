@@ -49,8 +49,12 @@ x86/
 *.svclog
 *.scc
 
-# VS Code
-.vscode/
+# VS Code (保留 debug 設定檔，但忽略個人設定)
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+!.vscode/extensions.json
 
 # JetBrains Rider
 .idea/
