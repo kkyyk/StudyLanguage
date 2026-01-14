@@ -31,8 +31,13 @@ const RecordList = {
     },
     // T078: 當編輯中的類型變更為 Phrase 時，自動清除詞性標籤
     'editingRecord.entryType': function(newVal) {
-      if (this.editingRecord && newVal === 1) { // Phrase
-        this.editingRecord.posTag = null;
+      if (this.editingRecord) {
+        if (newVal === 1) { // Phrase
+          this.editingRecord.posTag = null;
+        } else if (this.editingRecord.posTag === null) {
+          // 若切換為 Word/Grammar 且目前無詞性，預設為名詞
+          this.editingRecord.posTag = 0;
+        }
       }
     }
   },
@@ -263,37 +268,34 @@ const RecordList = {
             </div>
             
             <!-- 編輯模式 -->
-            <div v-else class="record-edit">
-              <div class="form-group">
-                <label>語言</label>
-                <select v-model.number="editingRecord.langType" class="form-control">
-                  <option :value="0">英文</option>
-                  <option :value="1">日文</option>
-                </select>
-              </div>
+            <div v-else class="record-edit" @keydown.ctrl.enter="saveEdit">
               
               <div class="form-group">
-                <label>類型</label>
-                <select v-model.number="editingRecord.entryType" class="form-control">
-                  <option :value="0">單字</option>
-                  <option :value="1">片語</option>
-                  <option :value="2">文法</option>
-                </select>
+                <label>語言 <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input 
+                      type="radio" 
+                      v-model.number="editingRecord.langType"
+                      :value="0"
+                      :name="'editLangType' + editingRecord.id"
+                    />
+                    <span>英文</span>
+                  </label>
+                  <label class="radio-label">
+                    <input 
+                      type="radio" 
+                      v-model.number="editingRecord.langType"
+                      :value="1"
+                      :name="'editLangType' + editingRecord.id"
+                    />
+                    <span>日文</span>
+                  </label>
+                </div>
               </div>
-              
-              <div v-if="editingRecord.entryType !== 1" class="form-group">
-                <label>詞性</label>
-                <select v-model.number="editingRecord.posTag" class="form-control">
-                  <option :value="null">-- 未指定 --</option>
-                  <option :value="0">名詞</option>
-                  <option :value="1">動詞</option>
-                  <option :value="2">形容詞</option>
-                  <option :value="3">副詞</option>
-                </select>
-              </div>
-              
+
               <div class="form-group">
-                <label>內容</label>
+                <label>內容 <span class="required">*</span></label>
                 <input 
                   v-model="editingRecord.content" 
                   type="text"
@@ -313,11 +315,87 @@ const RecordList = {
                 ></textarea>
               </div>
               
+              <div class="form-group">
+                <label>類型 <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input 
+                      type="radio" 
+                      v-model.number="editingRecord.entryType"
+                      :value="0"
+                      :name="'editEntryType' + editingRecord.id"
+                    />
+                    <span>單字</span>
+                  </label>
+                  <label class="radio-label">
+                    <input 
+                      type="radio" 
+                      v-model.number="editingRecord.entryType"
+                      :value="1"
+                      :name="'editEntryType' + editingRecord.id"
+                    />
+                    <span>片語</span>
+                  </label>
+                  <label class="radio-label">
+                    <input 
+                      type="radio" 
+                      v-model.number="editingRecord.entryType"
+                      :value="2"
+                      :name="'editEntryType' + editingRecord.id"
+                    />
+                    <span>文法</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div v-if="editingRecord.entryType !== 1" class="form-group">
+                <label>詞性</label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input 
+                      type="radio" 
+                      v-model.number="editingRecord.posTag"
+                      :value="0"
+                      :name="'editPosTag' + editingRecord.id"
+                    />
+                    <span>名詞</span>
+                  </label>
+                  <label class="radio-label">
+                    <input 
+                      type="radio" 
+                      v-model.number="editingRecord.posTag"
+                      :value="1"
+                      :name="'editPosTag' + editingRecord.id"
+                    />
+                    <span>動詞</span>
+                  </label>
+                  <label class="radio-label">
+                    <input 
+                      type="radio" 
+                      v-model.number="editingRecord.posTag"
+                      :value="2"
+                      :name="'editPosTag' + editingRecord.id"
+                    />
+                    <span>形容詞</span>
+                  </label>
+                  <label class="radio-label">
+                    <input 
+                      type="radio" 
+                      v-model.number="editingRecord.posTag"
+                      :value="3"
+                      :name="'editPosTag' + editingRecord.id"
+                    />
+                    <span>副詞</span>
+                  </label>
+                </div>
+              </div>
+              
               <div class="record-actions">
                 <button 
                   class="btn btn-small btn-primary"
                   @click="saveEdit"
                   type="button"
+                  title="快捷鍵: Ctrl + Enter"
                 >
                   💾 儲存
                 </button>
