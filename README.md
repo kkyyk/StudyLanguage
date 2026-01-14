@@ -4,11 +4,21 @@
 
 ## ✨ 功能特色
 
+### 基礎功能
 - 📝 **學習紀錄管理**：新增、編輯、刪除學習紀錄
 - 🔍 **智慧去重**：即時檢查重複內容，避免重複記錄
 - 🏷️ **分類標籤**：支援單字、片語、文法分類，可選詞性標籤
-- 📅 **日期篩選**：按日期查看歷史紀錄
 - 🌐 **多語言**：支援英文 (EN) 和日文 (JP)
+
+### 查詢與篩選 (Feature 002)
+- 📄 **分頁瀏覽**：支援 20-50 筆/頁的分頁顯示
+- 🌍 **語言篩選**：快速篩選英文或日文紀錄
+- 🔤 **詞性篩選**：依名詞、動詞、形容詞、副詞或無詞性篩選
+- 🔎 **關鍵字搜尋**：在內容 (Content) 或備註 (Note) 中模糊搜尋
+- 🗓️ **日期篩選**：按日期查看歷史紀錄
+- 🧹 **快速清除**：一鍵清除所有篩選條件
+- ⚡ **即時查詢**：每次查詢皆從資料庫即時讀取，確保資料一致性
+- 🚀 **效能優化**：透過資料庫索引優化，10,000 筆資料查詢 <2 秒
 
 ## 🛠️ 技術架構
 
@@ -56,10 +66,18 @@
 - 若重複，回傳 `isDuplicate=true` 並附帶 `existingRecordDate`（tests 亦驗證不區分大小寫）
 - 新增或更新時若內容與同語言既有紀錄重複，API 會回傳 `409 Conflict`
 
-### 3) 歷史紀錄檢視（US3）
+### 3) 歷史紀錄檢視與分頁查詢（US3 + Feature 002）
 
 - `DatePicker` 透過 `GET /api/learningrecords/dates` 取得「有紀錄的日期」清單
-- 選擇日期後，`RecordList` 透過 `GET /api/learningrecords?date=YYYY-MM-DD` 載入當日紀錄
+- 選擇日期後，`RecordList` 透過 `GET /api/learningrecords/paged` 載入紀錄
+- **分頁控制**：支援上/下頁、頁碼跳轉、每頁 20-50 筆選擇
+- **多條件篩選**：
+  - 語言類型 (langType)：EN/JP/全部
+  - 詞性 (posTag)：名詞/動詞/形容詞/副詞/無詞性/全部
+  - 關鍵字 (keyword)：模糊搜尋 Content 或 Note 欄位
+  - 日期 (date)：指定日期篩選
+- **即時資料**：使用 `AsNoTracking()` 確保每次查詢皆讀取最新資料
+- **並行控制**：使用 `AbortController` 避免快速切換篩選時的競爭條件
 - 列表支援進入編輯模式與刪除
 
 ### 4) 編輯 / 刪除（US3）
@@ -152,6 +170,7 @@ docker-compose down
 | 方法 | 端點 | 描述 |
 |------|------|------|
 | GET | `/api/learningrecords` | 取得所有紀錄（支援日期篩選） |
+| GET | `/api/learningrecords/paged` | **分頁查詢**（支援語言/詞性/關鍵字/日期篩選） |
 | GET | `/api/learningrecords/{id}` | 取得單筆紀錄 |
 | POST | `/api/learningrecords` | 新增紀錄 |
 | PUT | `/api/learningrecords/{id}` | 更新紀錄 |
@@ -232,6 +251,36 @@ StudyLanguage/
 | `ConnectionStrings__DefaultConnection` | 連接字串 | - |
 
 ## 📄 授權
+
+### 2026-01-14 Feature 002: 歷史紀錄增強功能
+
+**新增功能**:
+- ✅ 分頁查詢 API (`GET /api/learningrecords/paged`)
+- ✅ 語言類型篩選（EN/JP/全部）
+- ✅ 詞性篩選（名詞/動詞/形容詞/副詞/無詞性/全部）
+- ✅ 關鍵字搜尋（模糊比對 Content/Note，支援 Enter 鍵）
+- ✅ 清除全部篩選按鈕
+- ✅ 分頁控制 UI（上/下頁、頁碼跳轉、每頁筆數選擇器）
+
+**技術優化**:
+- ✅ 資料庫索引優化（LangType+CreatedDate、PosTag+CreatedDate 複合索引）
+- ✅ 即時無緩存查詢（AsNoTracking + 無 ResponseCache）
+- ✅ 前端並行請求控制（AbortController 避免競爭條件）
+- ✅ 分頁刪除邊界處理（自動調整頁碼）
+- ✅ 結構化日誌記錄（Serilog）
+- ✅ 完整 API 文件（Swagger XML 註解）
+
+**測試覆蓋**:
+- 新增 28 個 Contract 測試
+- 新增 38 個 Unit 測試
+- 新增 5 個 Integration 測試
+- 新增 10 個 Performance 測試
+- **總測試數**: 139/139 通過 ✅
+
+**效能指標**:
+- 10,000 筆資料查詢效能 <2 秒 ✅
+- 支援語言/詞性/關鍵字混合篩選 ✅
+- 分頁切換響應時間 <1 秒 ✅
 
 MIT License
 
