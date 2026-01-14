@@ -19,9 +19,9 @@
 
 **Purpose**: 建立新功能所需的基礎結構
 
-- [ ] T001 建立 PagedResult<T> 泛型類別於 src/StudyLanguage.Core/Models/PagedResult.cs
-- [ ] T002 [P] 建立 QueryParameters DTO 於 src/StudyLanguage.Api/DTOs/QueryParameters.cs
-- [ ] T003 [P] 建立 PagedResultDto<T> DTO 於 src/StudyLanguage.Api/DTOs/PagedResultDto.cs
+- [x] T001 建立 PagedResult<T> 泛型類別於 src/StudyLanguage.Core/Models/PagedResult.cs
+- [x] T002 [P] 建立 QueryParameters DTO 於 src/StudyLanguage.Api/DTOs/QueryParameters.cs
+- [x] T003 [P] 建立 PagedResultDto<T> DTO 於 src/StudyLanguage.Api/DTOs/PagedResultDto.cs
 
 ---
 
