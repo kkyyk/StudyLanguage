@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\StudyLanguage.Api.props" />
-</Project>
