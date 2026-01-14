@@ -147,15 +147,15 @@
 
 ### Tests for User Story 5
 
-- [ ] T033 [P] [US5] Integration test: 即時資料一致性測試於 tests/StudyLanguage.Tests/Integration/PagedQueryIntegrationTests.cs
-- [ ] T034 [P] [US5] Performance test: 10,000 筆紀錄效能測試於 tests/StudyLanguage.Tests/Integration/PagedQueryIntegrationTests.cs（驗證 SC-001/SC-002/SC-004：篩選切換≤1秒、組合查詢≤2秒、分頁切換≤1秒）
+- [x] T033 [P] [US5] Integration test: 即時資料一致性測試於 tests/StudyLanguage.Tests/Integration/PagedQueryIntegrationTests.cs
+- [x] T034 [P] [US5] Performance test: 10,000 筆紀錄效能測試於 tests/StudyLanguage.Tests/Performance/PagedQueryPerformanceTests.cs（驗證 SC-001/SC-002/SC-004：篩選切換≤1秒、組合查詢≤2秒、分頁切換≤1秒）
 
 ### Implementation for User Story 5
 
-- [ ] T035 [US5] 驗證 Repository 查詢不使用任何快取設定（AsNoTracking 除外）
-- [ ] T036 [US5] 驗證 Controller 不設定 ResponseCache
-- [ ] T037 [US5] 執行 Migration 套用資料庫索引
-- [ ] T038 [US5] 使用 10,000 筆測試資料驗證查詢效能
+- [x] T035 [US5] 驗證 Repository 查詢不使用任何快取設定（AsNoTracking 除外）
+- [x] T036 [US5] 驗證 Controller 不設定 ResponseCache
+- [x] T037 [US5] 執行 Migration 套用資料庫索引（20260114073028_AddPagedQueryIndexes）
+- [x] T038 [US5] 使用 10,000 筆測試資料驗證查詢效能
 
 **Checkpoint**: User Story 5 完成 - 即時資料與效能可獨立驗證
 

@@ -47,9 +47,19 @@ public class LearningRecordConfiguration : IEntityTypeConfiguration<LearningReco
             .IsUnique()
             .HasDatabaseName("IX_LearningRecords_LangType_Content");
 
-        // 索引：日期查詢
+        // 索引：日期查詢（既有索引，保留原設計）
         builder.HasIndex(e => e.CreatedDate)
             .HasDatabaseName("IX_LearningRecords_CreatedDate");
+
+        // 索引：語言類型 + 日期（分頁查詢優化 - US1, US5）
+        builder.HasIndex(e => new { e.LangType, e.CreatedDate })
+            .HasDatabaseName("IX_LearningRecords_LangType_CreatedDate")
+            .IsDescending(false, true); // LangType ASC, CreatedDate DESC
+
+        // 索引：詞性 + 日期（分頁查詢優化 - US4, US5）
+        builder.HasIndex(e => new { e.PosTag, e.CreatedDate })
+            .HasDatabaseName("IX_LearningRecords_PosTag_CreatedDate")
+            .IsDescending(false, true); // PosTag ASC, CreatedDate DESC
 
         // 資料表名稱
         builder.ToTable("LearningRecords");

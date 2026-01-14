@@ -56,6 +56,14 @@ namespace StudyLanguage.Infrastructure.Data.Migrations
                         .IsUnique()
                         .HasDatabaseName("IX_LearningRecords_LangType_Content");
 
+                    b.HasIndex("LangType", "CreatedDate")
+                        .IsDescending(false, true)
+                        .HasDatabaseName("IX_LearningRecords_LangType_CreatedDate");
+
+                    b.HasIndex("PosTag", "CreatedDate")
+                        .IsDescending(false, true)
+                        .HasDatabaseName("IX_LearningRecords_PosTag_CreatedDate");
+
                     b.ToTable("LearningRecords", (string)null);
                 });
 #pragma warning restore 612, 618
