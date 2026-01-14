@@ -24,7 +24,12 @@ const RecordList = {
       // T012: US1 語言篩選
       selectedLangType: null,  // null=全部, 'EN'=英語, 'JP'=日語
       currentPage: 1,
-      pageSize: 20
+      pageSize: 20,
+      // T017-T018: 分頁控制項元數據
+      totalCount: 0,
+      totalPages: 0,
+      hasNextPage: false,
+      hasPreviousPage: false
     };
   },
   
@@ -128,7 +133,11 @@ const RecordList = {
         if (response.ok) {
           const pagedResult = await response.json();
           this.records = pagedResult.items || [];
-          // TODO: 儲存分頁元數據供 T017-T018 分頁 UI 使用
+          // T017-T018: 儲存分頁元數據供分頁 UI 使用
+          this.totalCount = pagedResult.totalCount || 0;
+          this.totalPages = pagedResult.totalPages || 0;
+          this.hasNextPage = pagedResult.hasNextPage || false;
+          this.hasPreviousPage = pagedResult.hasPreviousPage || false;
         } else {
           this.error = '載入紀錄失敗';
         }
@@ -269,6 +278,22 @@ const RecordList = {
             <option value="JP">日語 (JP)</option>
           </select>
         </div>
+        
+        <!-- T018: 每頁筆數選擇器 -->
+        <div class="filter-group">
+          <label for="pageSizeSelector">每頁筆數：</label>
+          <select 
+            id="pageSizeSelector"
+            v-model.number="pageSize"
+            @change="currentPage = 1; loadRecords()"
+            class="form-control"
+          >
+            <option value="20">20 筆</option>
+            <option value="30">30 筆</option>
+            <option value="40">40 筆</option>
+            <option value="50">50 筆</option>
+          </select>
+        </div>
       </div>
       
       <div v-if="isLoading" class="record-list-loading">
@@ -285,8 +310,56 @@ const RecordList = {
       </div>
       
       <div v-else class="record-list">
-        <div class="record-stats">
-          共 {{ records.length }} 筆紀錄
+        <!-- T019: 分頁資訊與統計 -->
+        <div class="record-stats-pagination">
+          <div class="record-stats">
+            顯示 {{ totalCount === 0 ? 0 : (currentPage - 1) * pageSize + 1 }}-{{ Math.min(currentPage * pageSize, totalCount) }} 筆，共 {{ totalCount }} 筆
+          </div>
+          
+          <!-- T017: 分頁控制項 (上/下頁按鈕、當前頁碼、跳轉輸入框) -->
+          <div v-if="totalPages > 1" class="pagination-controls">
+            <button 
+              class="btn btn-small"
+              @click="currentPage--; loadRecords()"
+              :disabled="!hasPreviousPage"
+              type="button"
+            >
+              ◀ 上一頁
+            </button>
+            
+            <span class="page-info">
+              第 {{ currentPage }} / {{ totalPages }} 頁
+            </span>
+            
+            <button 
+              class="btn btn-small"
+              @click="currentPage++; loadRecords()"
+              :disabled="!hasNextPage"
+              type="button"
+            >
+              下一頁 ▶
+            </button>
+            
+            <!-- T020: 跳轉輸入框 -->
+            <div class="page-jump">
+              <input 
+                type="number"
+                v-model.number="currentPage"
+                min="1"
+                :max="totalPages"
+                class="form-control page-input"
+                placeholder="跳轉頁碼"
+                @keydown.enter="loadRecords()"
+              />
+              <button 
+                class="btn btn-small btn-secondary"
+                @click="loadRecords()"
+                type="button"
+              >
+                前往
+              </button>
+            </div>
+          </div>
         </div>
         
         <div class="record-items">

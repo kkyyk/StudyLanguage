@@ -80,11 +80,11 @@
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] 前端：建立分頁控制項組件（上/下頁按鈕、當前頁碼、跳轉輸入框）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
-- [ ] T018 [US2] 前端：新增每頁筆數選擇器（20/30/40/50）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
-- [ ] T019 [US2] 前端：顯示總筆數與當前範圍（如「顯示 1-20 筆，共 156 筆」）
-- [ ] T020 [US2] 前端：實作頁碼切換 API 呼叫帶入 page, pageSize 參數
-- [ ] T021 [US2] 前端：篩選條件變更時自動重置到第 1 頁
+- [x] T017 [US2] 前端：建立分頁控制項組件（上/下頁按鈐、當前頁碼、跳轉輸入框）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
+- [x] T018 [US2] 前端：新增每頁筆數選擇器（20/30/40/50）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
+- [x] T019 [US2] 前端：顯示総筆數與當前範圍（如「顯示 1-20 筆，共 156 筆」）
+- [x] T020 [US2] 前端：實作頁碼切換 API 稱較帶入 page, pageSize 參數
+- [x] T021 [US2] 前端：篩選條件變更時自動重置到第 1 頁
 
 **Checkpoint**: User Story 2 完成 - 分頁功能可獨立測試
 
