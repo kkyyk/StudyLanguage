@@ -115,6 +115,10 @@ const RecordList = {
     
     startEdit(record) {
       this.editingRecord = { ...record };
+      // 確保 Word/Grammar 類型有預設詞性
+      if (this.editingRecord.entryType !== 1 && this.editingRecord.posTag === null) {
+        this.editingRecord.posTag = 0;
+      }
     },
     
     cancelEdit() {
