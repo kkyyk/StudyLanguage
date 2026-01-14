@@ -33,7 +33,9 @@ const RecordList = {
       // T024: US3 關鍵字搜尋
       searchKeyword: '',
       // T031: US4 詞性篩選
-      selectedPosTag: null  // null=全部, 0-3=詞性, -1=無詞性/片語
+      selectedPosTag: null,  // null=全部, 0-3=詞性, -1=無詞性/片語
+      // T040: 並行請求控制
+      abortController: null
     };
   },
   
@@ -113,6 +115,15 @@ const RecordList = {
   
   methods: {
     async loadRecords() {
+      // T040: 取消前一個未完成的請求
+      if (this.abortController) {
+        this.abortController.abort();
+      }
+      
+      // 建立新的 AbortController
+      this.abortController = new AbortController();
+      const signal = this.abortController.signal;
+      
       this.isLoading = true;
       this.error = null;
       
@@ -147,7 +158,7 @@ const RecordList = {
         
         url += params.toString();
         
-        const response = await fetch(url);
+        const response = await fetch(url, { signal });
         
         if (response.ok) {
           const pagedResult = await response.json();
@@ -161,10 +172,20 @@ const RecordList = {
           this.error = '載入紀錄失敗';
         }
       } catch (error) {
+        // T040: 忽略被取消的請求錯誤
+        if (error.name === 'AbortError') {
+          console.log('請求已取消 (快速切換篩選條件)');
+          return;
+        }
+        
         console.error('載入紀錄失敗:', error);
         this.error = '網路錯誤，請稍後再試';
       } finally {
         this.isLoading = false;
+        // 清除 AbortController 參考
+        if (this.abortController && !signal.aborted) {
+          this.abortController = null;
+        }
       }
     },
     
@@ -246,7 +267,19 @@ const RecordList = {
         });
         
         if (response.status === 204) {
-          this.records = this.records.filter(r => r.id !== recordId);
+          // T041: 刪除成功後重新載入資料，自動處理頁數調整
+          // 如果當前頁已無資料且不是第一頁，則跳轉到前一頁
+          const currentPageWillBeEmpty = this.records.length === 1;
+          const isNotFirstPage = this.currentPage > 1;
+          
+          if (currentPageWillBeEmpty && isNotFirstPage) {
+            // 當前頁刪除後會變成空頁，跳轉到前一頁
+            this.currentPage = Math.max(1, this.currentPage - 1);
+          }
+          
+          // 重新載入資料（loadRecords 會自動更新 totalPages）
+          await this.loadRecords();
+          
           this.$emit('record-deleted', recordId);
         } else {
           alert('刪除失敗，請稍後再試');

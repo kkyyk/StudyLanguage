@@ -166,11 +166,11 @@
 **Purpose**: 跨 User Story 的整合與最佳化
 
 - [x] T039 [P] 前端：新增「清除全部篩選」按鈕（FR-011）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
-- [ ] T040 [P] 前端：處理快速連續切換篩選條件的並行請求（取消前一請求或忽略過時回應）
-- [ ] T041 [P] 前端：分頁瀏覽中刪除紀錄導致頁數減少時自動調整頁碼
-- [ ] T042 新增 Serilog 結構化日誌記錄查詢參數於 src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
-- [ ] T043 [P] 更新 Swagger 文件於 src/StudyLanguage.Api/Program.cs（如有需要）
-- [ ] T044 執行 quickstart.md 驗證所有功能
+- [x] T040 [P] 前端：處理快速連續切換篩選條件的並行請求（取消前一請求或忽略過時回應）
+- [x] T041 [P] 前端：分頁瀏覽中刪除紀錄導致頁數減少時自動調整頁碼
+- [x] T042 新增 Serilog 結構化日誌記錄查詢參數於 src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [x] T043 [P] 更新 Swagger 文件於 src/StudyLanguage.Api/Program.cs（如有需要）
+- [x] T044 執行 quickstart.md 驗證所有功能
 
 ---
 
