@@ -20,6 +20,11 @@ const DatePicker = {
   emits: ['date-selected'],
   
   computed: {
+    // 將 null 轉換為空字符串，讓 select 正確選中"所有日期"
+    selectValue() {
+      return this.selectedDate ?? '';
+    },
+    
     formattedDates() {
       return this.availableDates.map(dateStr => {
         const date = new Date(dateStr);
@@ -91,7 +96,7 @@ const DatePicker = {
       <div v-else class="date-picker-selector">
         <select 
           id="dateFilter"
-          :value="selectedDate"
+          :value="selectValue"
           @change="selectDate($event.target.value)"
           class="form-control"
         >
