@@ -83,6 +83,29 @@ const RecordList = {
       return CONSTANTS.POS_TAG_OPTIONS;
     },
     
+    // 語言篩選選項 (Radio)
+    filterLangOptions() {
+      return [
+        { value: '', label: '全部' },
+        { value: 'EN', label: '英語' },
+        { value: 'JP', label: '日語' }
+      ];
+    },
+    
+    // 詞性篩選選項 (Radio)
+    filterPosOptions() {
+      const options = [
+        { value: null, label: '全部' }
+      ];
+      // 加入常數定義的詞性
+      CONSTANTS.POS_TAG_OPTIONS.forEach(opt => {
+        options.push({ value: opt.value, label: opt.label });
+      });
+      // 加入無詞性選項
+      options.push({ value: -1, label: '無詞性' });
+      return options;
+    },
+    
     groupedRecords() {
       // 按語言和類型分組
       const groups = {
@@ -331,86 +354,83 @@ const RecordList = {
   
   template: `
     <div class="record-list-container">
-      <!-- T012: US1 語言篩選下拉選單 -->
+      <!-- 篩選區域 -->
       <div class="record-filters">
-        <div class="filter-group">
-          <label for="langTypeFilter">語言篩選：</label>
-          <select 
-            id="langTypeFilter"
-            v-model="selectedLangType"
-            class="form-control"
-          >
-            <option value="">全部</option>
-            <option value="EN">英語 (EN)</option>
-            <option value="JP">日語 (JP)</option>
-          </select>
-        </div>
-        
-        <!-- T031: US4 詞性篩選 -->
-        <div class="filter-group">
-          <label for="posTagFilter">詞性篩選：</label>
-          <select 
-            id="posTagFilter"
-            v-model.number="selectedPosTag"
-            class="form-control"
-          >
-            <option :value="null">全部</option>
-            <option :value="0">名詞 (n.)</option>
-            <option :value="1">動詞 (v.)</option>
-            <option :value="2">形容詞 (adj.)</option>
-            <option :value="3">副詞 (adv.)</option>
-            <option :value="-1">無詞性/片語</option>
-          </select>
-        </div>
-        
-        <!-- T024-T026: US3 關鍵字搜尋 -->
-        <div class="filter-group search-group">
-          <label for="searchKeyword">關鍵字搜尋：</label>
-          <div class="search-input-group">
-            <input 
-              id="searchKeyword"
-              v-model="searchKeyword"
-              type="text"
-              class="form-control"
-              placeholder="搜尋 Content 或 Note"
-              @keydown.enter="performSearch"
-            />
-            <button 
-              class="btn btn-primary"
-              @click="performSearch"
-              type="button"
-            >
-              🔍 搜尋
-            </button>
+        <!-- 第一行：語言與詞性篩選 -->
+        <div class="filter-row">
+          <div class="filter-group">
+            <label>語言篩選：</label>
+            <radio-group
+              v-model="selectedLangType"
+              :options="filterLangOptions"
+              name="filterLangType"
+            ></radio-group>
+          </div>
+          
+          <div class="filter-group">
+            <label>詞性篩選：</label>
+            <radio-group
+              v-model="selectedPosTag"
+              :options="filterPosOptions"
+              name="filterPosTag"
+            ></radio-group>
           </div>
         </div>
         
-        <!-- T018: 每頁筆數選擇器 -->
-        <div class="filter-group">
-          <label for="pageSizeSelector">每頁筆數：</label>
-          <select 
-            id="pageSizeSelector"
-            v-model.number="pageSize"
-            @change="currentPage = 1; loadRecords()"
-            class="form-control"
-          >
-            <option value="20">20 筆</option>
-            <option value="30">30 筆</option>
-            <option value="40">40 筆</option>
-            <option value="50">50 筆</option>
-          </select>
-        </div>
-        
-        <!-- T039: 清除全部篩選按鈕 -->
-        <div class="filter-group">
-          <button 
-            class="btn btn-secondary"
-            @click="clearAllFilters"
-            type="button"
-            title="清除所有篩選條件並重置"
-          >
-            ✕ 清除篩選
-          </button>
+        <!-- 第二行：搜尋與其他操作 -->
+        <div class="filter-row controls-row">
+          <!-- 關鍵字搜尋 -->
+          <div class="filter-group search-group">
+            <label for="searchKeyword">關鍵字搜尋：</label>
+            <div class="search-input-group">
+              <input 
+                id="searchKeyword"
+                v-model="searchKeyword"
+                type="text"
+                class="form-control"
+                placeholder="搜尋 Content 或 Note"
+                @keydown.enter="performSearch"
+              />
+              <button 
+                class="btn btn-primary"
+                @click="performSearch"
+                type="button"
+              >
+                🔍 搜尋
+              </button>
+            </div>
+          </div>
+          
+          <div class="right-controls">
+            <!-- 每頁筆數 -->
+            <div class="filter-group">
+              <label for="pageSizeSelector">每頁筆數：</label>
+              <select 
+                id="pageSizeSelector"
+                v-model.number="pageSize"
+                @change="currentPage = 1; loadRecords()"
+                class="form-control"
+              >
+                <option value="20">20 筆</option>
+                <option value="30">30 筆</option>
+                <option value="40">40 筆</option>
+                <option value="50">50 筆</option>
+              </select>
+            </div>
+            
+            <!-- 清除按鈕 -->
+            <div class="filter-group">
+              <label class="label-placeholder">&nbsp;</label>
+              <button 
+                class="btn btn-secondary"
+                @click="clearAllFilters"
+                type="button"
+                title="清除所有篩選條件並重置"
+              >
+                ✕ 清除篩選
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       

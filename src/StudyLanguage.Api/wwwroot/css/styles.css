@@ -362,6 +362,100 @@ textarea.form-control {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* 篩選區域佈局 */
+.record-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.controls-row {
+    align-items: flex-end; /* 讓輸入框和按鈕底部對齊 */
+    justify-content: space-between;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+/* 隱藏佔位符標籤，但在需要對齊時保留空間 */
+.label-placeholder {
+    visibility: hidden;
+}
+
+.search-group {
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.search-input-group input {
+    flex: 1;
+}
+
+.right-controls {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+}
+
+/* 讓 filter 裡的 radio group 橫向排列 */
+.record-filters .radio-group {
+    background-color: #f8f9fa;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+}
+
+.record-filters .radio-label {
+    padding: 4px 12px; /* 縮小一點篩選用的 Radio 按鈕 */
+    font-size: 14px;
+    border: 1px solid transparent; /* 預設無邊框，靠背景色 */
+    background-color: transparent;
+}
+
+.record-filters .radio-label:hover {
+    background-color: #e3f2fd;
+    border-color: transparent;
+}
+
+.record-filters .radio-label:has(input[type="radio"]:checked) {
+    background-color: #3498db;
+    color: white;
+    border-color: #3498db;
+}
+
+.record-filters .radio-label input[type="radio"]:checked + span {
+    color: white; /* 選中文字變白 */
+}
+
+/* 覆寫預設 radio 樣式 */
+.record-filters .radio-label input[type="radio"] {
+    display: none; /* 隱藏原生 radio，變成按鈕樣式 */
+}
+
 .record-list-loading,
 .record-list-empty {
     text-align: center;
