@@ -52,6 +52,96 @@
 - 主要組件：`RecordForm`（新增）、`DatePicker`（日期篩選）、`RecordList`（列表/編輯/刪除）
 - 共用模組：`constants.js`（選項常數/Label helper）、`RadioGroup.js`（radio UI 元件）
 
+## 🧠 前端（Vue）內容流程與應用（以本專案為準）
+
+本專案前端採用 **Vue 3（無 build、本地載入）**：
+
+- 使用 `index.html` 直接以 `<script>` 載入 `vue.global.js` 與各個組件檔案（不是 Vite/webpack 專案）
+- 每個組件以「單一 JS 檔」輸出一個 Vue component 物件（例如 `const DatePicker = { ... }`）
+- `app.js` 透過 `createApp({...})` 建立根應用，並用 `app.component(...)` 註冊全域組件
+
+### 1) 應用啟動與頁籤切換
+
+- 入口：`index.html` 會依序載入：
+  - `constants.js`（前端選項與 label helper）
+  - `components/*.js`（各組件）
+  - `app.js`（建立 Vue App 並 mount 到 `#app`）
+- 根狀態（Root state）在 `app.js`：
+  - `activeTab`: 控制顯示「新增」或「歷史」頁籤（用 `v-show` 切換）
+  - `selectedDate`: 歷史查詢的日期條件（透過 props 傳給 `DatePicker` 與 `RecordList`）
+
+### 2) 組件溝通方式（props / emits）
+
+本專案沒有使用 Vuex/Pinia，全靠 **props 下傳** + **事件上拋 (emits)** 來串接流程：
+
+- `DatePicker`
+  - props: `selectedDate`
+  - emits: `date-selected`
+  - 行為：使用者選日期 → `this.$emit('date-selected', dateOrNull)` → 根應用更新 `selectedDate`
+- `RecordList`
+  - props: `selectedDate`
+  - emits: `record-updated`, `record-deleted`
+  - 行為：當 props 或篩選條件變更 → watcher 觸發 `loadRecords()` 重新查詢
+- `RecordForm`
+  - emits: `record-created`
+  - 行為：新增成功 → 通知根應用 → 根應用協調重新載入列表與日期選單
+
+### 3) 歷史查詢的資料流（最常用）
+
+1. 切到「歷史紀錄」頁籤：根應用可觸發 `RecordList.loadRecords()`（避免第一次進入空白）
+2. `DatePicker.mounted()` 呼叫 `GET /api/learningrecords/dates` 載入日期下拉清單
+3. 使用者選日期：`DatePicker` 透過 `date-selected` 把值丟回根應用
+4. 根應用更新 `selectedDate` 後，`RecordList` 的 watcher 會自動重查 `GET /api/learningrecords/paged`
+5. `RecordList` 收到結果後更新：
+  - `records`（頁面顯示資料）
+  - `totalCount/totalPages/hasNextPage/hasPreviousPage`（分頁 UI）
+
+### 4) 前端查詢的關鍵實作點
+
+- QueryString 組裝：使用 `URLSearchParams()`，只在有篩選條件時 append
+- 競爭條件處理：`RecordList` 使用 `AbortController`，快速切換篩選時會取消前一次查詢
+- 預設值策略（重要）：
+  - 日期：用 `null` 表示「所有日期」，送 API 時 **不帶** `date` 參數
+  - 語言：用空字串 `''` 表示「全部」，送 API 時 **不帶** `langType` 參數
+
+## 🔌 Vue 對應 Web API 的方式（本專案）
+
+本專案使用原生 `fetch` 呼叫後端 API（同站台 `/api/...` 路徑），沒有 axios。
+
+### 常見互動 → API 對應表
+
+| UI 行為 | Vue 組件/方法 | API | 備註 |
+|---|---|---|---|
+| 載入日期清單 | `DatePicker.loadAvailableDates()` | `GET /api/learningrecords/dates` | 回傳 `DateTime[]`（前端轉成 `YYYY-MM-DD` 顯示） |
+| 分頁查詢（含篩選） | `RecordList.loadRecords()` | `GET /api/learningrecords/paged` | QueryString：`langType`/`posTag`/`keyword`/`date`/`page`/`pageSize` |
+| 新增紀錄 | `RecordForm.submit()` | `POST /api/learningrecords` | JSON body；成功後 emits `record-created` |
+| 即時去重檢查 | `RecordForm.checkDuplicate()` | `POST /api/learningrecords/check-duplicate` | onBlur 觸發；回傳是否重複與日期 |
+| 更新紀錄 | `RecordList.saveEdit()` | `PUT /api/learningrecords/{id}` | JSON body；409 表示內容重複 |
+| 刪除紀錄 | `RecordList.confirmDelete()` | `DELETE /api/learningrecords/{id}` | 204 表示成功 |
+
+### 分頁查詢的前端組裝範例
+
+```js
+const params = new URLSearchParams();
+if (selectedLangType) params.append('langType', selectedLangType);
+if (selectedPosTag !== null) params.append('posTag', selectedPosTag);
+if (keyword?.trim()) params.append('keyword', keyword.trim());
+if (selectedDate) params.append('date', selectedDate);
+params.append('page', currentPage);
+params.append('pageSize', pageSize);
+const url = '/api/learningrecords/paged?' + params.toString();
+```
+
+### POST/PUT 的 JSON Body 範例
+
+```js
+await fetch('/api/learningrecords', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(payload)
+});
+```
+
 ## 🧩 功能（行為以 src/ + tests/ 為準）
 
 ### 1) 新增學習紀錄（US1）
