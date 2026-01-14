@@ -8,7 +8,7 @@ const RecordForm = {
         langType: 0,      // 0=EN, 1=JP
         entryType: 0,     // 0=Word, 1=Phrase, 2=Grammar
         content: '',
-        posTag: null,     // 0=Noun, 1=Verb, 2=Adjective, 3=Adverb
+        posTag: 0,        // 0=Noun(Default), 1=Verb, 2=Adjective, 3=Adverb
         note: ''
       },
       isSubmitting: false,
@@ -56,10 +56,13 @@ const RecordForm = {
   },
   
   watch: {
-    // 當條目類型改變時，清除詞性標籤（如果是 Phrase）
+    // 當條目類型改變時，自動調整詞性標籤
     'form.entryType'(newVal) {
       if (newVal === 1) { // Phrase
         this.form.posTag = null;
+      } else { 
+        // Word or Grammar: 預設為名詞 (0)
+        this.form.posTag = 0;
       }
     }
   },
@@ -158,7 +161,7 @@ const RecordForm = {
     },
     
     resetForm() {
-      this.form.langType = 0;
+      this.form.langType 0; // 重置為名詞
       this.form.entryType = 0;
       this.form.content = '';
       this.form.posTag = null;
@@ -194,52 +197,56 @@ const RecordForm = {
         ✗ {{ submitError }}
       </div>
       
-      <form @submit.prevent="submitForm" class="record-form">
-        <!-- 語言類型 -->
+      <form @submit.prevent="submitForm" @keydown.ctrl.enter="submitForm" class="record-form">
+        
+        <!-- 提交按鈕區塊 (移至最上方) -->
+        <div class="form-actions" style="margin-top: 0; margin-bottom: 20px;">
+          <button 
+            type="submit" 
+            class="btn btn-primary"
+            :disabled="!isFormValid || isSubmitting"
+            title="快捷鍵: Ctrl + Enter"
+          >
+            <span v-if="isSubmitting">提交中...</span>
+            <span v-else>✓ 新增紀錄</span>
+          </button>
+          <button 
+            type="button" 
+            class="btn btn-secondary"
+            @click="resetForm"
+            :disabled="isSubmitting"
+          >
+            清除
+          </button>
+        </div>
+
+        <!-- 語言類型 (移至最上方) -->
         <div class="form-group">
-          <label for="langType">語言類型 <span class="required">*</span></label>
-          <select 
-            id="langType" 
-            v-model.number="form.langType"
-            class="form-control"
-            required
-          >
-            <option :value="0">英文 (EN)</option>
-            <option :value="1">日文 (JP)</option>
-          </select>
+          <label>語言類型 <span class="required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                v-model.number="form.langType"
+                :value="0"
+                name="langType"
+                required
+              />
+              <span>英文 (EN)</span>
+            </label>
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                v-model.number="form.langType"
+                :value="1"
+                name="langType"
+                required
+              />
+              <span>日文 (JP)</span>
+            </label>
+          </div>
         </div>
-        
-        <!-- 條目類型 -->
-        <div class="form-group">
-          <label for="entryType">條目類型 <span class="required">*</span></label>
-          <select 
-            id="entryType" 
-            v-model.number="form.entryType"
-            class="form-control"
-            required
-          >
-            <option :value="0">單字 (Word)</option>
-            <option :value="1">片語 (Phrase)</option>
-            <option :value="2">文法 (Grammar)</option>
-          </select>
-        </div>
-        
-        <!-- 詞性標籤（條件顯示）-->
-        <div v-if="showPosTag" class="form-group">
-          <label for="posTag">詞性標籤</label>
-          <select 
-            id="posTag" 
-            v-model.number="form.posTag"
-            class="form-control"
-          >
-            <option :value="null">-- 未指定 --</option>
-            <option :value="0">名詞 (Noun)</option>
-            <option :value="1">動詞 (Verb)</option>
-            <option :value="2">形容詞 (Adjective)</option>
-            <option :value="3">副詞 (Adverb)</option>
-          </select>
-        </div>
-        
+
         <!-- 學習內容 -->
         <div class="form-group">
           <label for="content">
@@ -258,7 +265,7 @@ const RecordForm = {
             class="form-control"
             :class="{ 'input-error': contentExceedsLimit }"
             rows="3"
-            placeholder="輸入要學習的單字、片語或文法..."
+            placeholder="輸入要學習的單字、片語或文法... (Ctrl+Enter 快速提交)"
             required
           ></textarea>
           <small v-if="contentExceedsLimit" class="error-text">
@@ -297,25 +304,87 @@ const RecordForm = {
           </small>
         </div>
         
-        <!-- 提交按鈕 -->
-        <div class="form-actions">
-          <button 
-            type="submit" 
-            class="btn btn-primary"
-            :disabled="!isFormValid || isSubmitting"
-          >
-            <span v-if="isSubmitting">提交中...</span>
-            <span v-else>✓ 新增紀錄</span>
-          </button>
-          <button 
-            type="button" 
-            class="btn btn-secondary"
-            @click="resetForm"
-            :disabled="isSubmitting"
-          >
-            清除
-          </button>
+        <!-- 條目類型 -->
+        <div class="form-group">
+          <label>條目類型 <span class="required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                v-model.number="form.entryType"
+                :value="0"
+                name="entryType"
+                required
+              />
+              <span>單字 (Word)</span>
+            </label>
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                v-model.number="form.entryType"
+                :value="1"
+                name="entryType"
+                required
+              />
+              <span>片語 (Phrase)</span>
+            </label>
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                v-model.number="form.entryType"
+                :value="2"
+                name="entryType"
+                required
+              />
+              <span>文法 (Grammar)</span>
+            </label>
+          </div>
         </div>
+        
+        <!-- 詞性標籤（條件顯示）-->
+        <div v-if="showPosTag" class="form-group">
+          <label>詞性標籤</label>
+          <div class="radio-group">
+            <!-- 移除 "未指定" 選項，強制選擇 -->
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                v-model.number="form.posTag"
+                :value="0"
+                name="posTag"
+              />
+              <span>名詞 (Noun)</span>
+            </label>
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                v-model.number="form.posTag"
+                :value="1"
+                name="posTag"
+              />
+              <span>動詞 (Verb)</span>
+            </label>
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                v-model.number="form.posTag"
+                :value="2"
+                name="posTag"
+              />
+              <span>形容詞 (Adjective)</span>
+            </label>
+            <label class="radio-label">
+              <input 
+                type="radio" 
+                v-model.number="form.posTag"
+                :value="3"
+                name="posTag"
+              />
+              <span>副詞 (Adverb)</span>
+            </label>
+          </div>
+        </div>
+        
       </form>
     </div>
   `
