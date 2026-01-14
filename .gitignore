@@ -49,12 +49,14 @@ x86/
 *.svclog
 *.scc
 
-# VS Code (保留 debug 設定檔，但忽略個人設定)
-.vscode/*
-!.vscode/launch.json
-!.vscode/tasks.json
-!.vscode/settings.json
-!.vscode/extensions.json
+# VS Code
+.vscode/
+
+# GitHub workflows / Copilot agent prompts (not part of repo)
+.github/
+
+# Specify tool metadata (not part of repo)
+.specify/
 
 # JetBrains Rider
 .idea/
