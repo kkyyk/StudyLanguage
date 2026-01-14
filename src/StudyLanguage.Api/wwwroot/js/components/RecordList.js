@@ -29,7 +29,11 @@ const RecordList = {
       totalCount: 0,
       totalPages: 0,
       hasNextPage: false,
-      hasPreviousPage: false
+      hasPreviousPage: false,
+      // T024: US3 關鍵字搜尋
+      searchKeyword: '',
+      // T031: US4 詞性篩選
+      selectedPosTag: null  // null=全部, 0-3=詞性, -1=無詞性/片語
     };
   },
   
@@ -42,6 +46,11 @@ const RecordList = {
     },
     // T012: US1 語言篩選監聽
     selectedLangType() {
+      this.currentPage = 1;
+      this.loadRecords();
+    },
+    // T031: US4 詞性篩選監聽
+    selectedPosTag() {
       this.currentPage = 1;
       this.loadRecords();
     },
@@ -115,6 +124,16 @@ const RecordList = {
         // T012: 語言篩選參數
         if (this.selectedLangType) {
           params.append('langType', this.selectedLangType);
+        }
+        
+        // T031: 詞性篩選參數
+        if (this.selectedPosTag !== null) {
+          params.append('posTag', this.selectedPosTag);
+        }
+        
+        // T024/T027: 關鍵字搜尋參數
+        if (this.searchKeyword && this.searchKeyword.trim()) {
+          params.append('keyword', this.searchKeyword.trim());
         }
         
         // 日期篩選
@@ -259,6 +278,21 @@ const RecordList = {
     
     getPosLabel(posTag) {
       return CONSTANTS.getPosLabel(posTag);
+    },
+    
+    // T025-T026: US3 執行搜尋
+    performSearch() {
+      this.currentPage = 1;
+      this.loadRecords();
+    },
+    
+    // T039: 清除全部篩選
+    clearAllFilters() {
+      this.selectedLangType = null;
+      this.selectedPosTag = null;
+      this.searchKeyword = '';
+      this.currentPage = 1;
+      this.loadRecords();
     }
   },
   
@@ -279,6 +313,45 @@ const RecordList = {
           </select>
         </div>
         
+        <!-- T031: US4 詞性篩選 -->
+        <div class="filter-group">
+          <label for="posTagFilter">詞性篩選：</label>
+          <select 
+            id="posTagFilter"
+            v-model.number="selectedPosTag"
+            class="form-control"
+          >
+            <option :value="null">全部</option>
+            <option :value="0">名詞 (n.)</option>
+            <option :value="1">動詞 (v.)</option>
+            <option :value="2">形容詞 (adj.)</option>
+            <option :value="3">副詞 (adv.)</option>
+            <option :value="-1">無詞性/片語</option>
+          </select>
+        </div>
+        
+        <!-- T024-T026: US3 關鍵字搜尋 -->
+        <div class="filter-group search-group">
+          <label for="searchKeyword">關鍵字搜尋：</label>
+          <div class="search-input-group">
+            <input 
+              id="searchKeyword"
+              v-model="searchKeyword"
+              type="text"
+              class="form-control"
+              placeholder="搜尋 Content 或 Note"
+              @keydown.enter="performSearch"
+            />
+            <button 
+              class="btn btn-primary"
+              @click="performSearch"
+              type="button"
+            >
+              🔍 搜尋
+            </button>
+          </div>
+        </div>
+        
         <!-- T018: 每頁筆數選擇器 -->
         <div class="filter-group">
           <label for="pageSizeSelector">每頁筆數：</label>
@@ -293,6 +366,18 @@ const RecordList = {
             <option value="40">40 筆</option>
             <option value="50">50 筆</option>
           </select>
+        </div>
+        
+        <!-- T039: 清除全部篩選按鈕 -->
+        <div class="filter-group">
+          <button 
+            class="btn btn-secondary"
+            @click="clearAllFilters"
+            type="button"
+            title="清除所有篩選條件並重置"
+          >
+            ✕ 清除篩選
+          </button>
         </div>
       </div>
       

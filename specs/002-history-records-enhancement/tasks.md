@@ -100,16 +100,16 @@
 
 ### Tests for User Story 3
 
-- [ ] T022 [P] [US3] Contract test: 關鍵字搜尋測試（含大小寫不敏感）於 tests/StudyLanguage.Tests/Contract/LearningRecordsPagedQueryTests.cs
-- [ ] T023 [P] [US3] Unit test: 關鍵字模糊比對邏輯測試於 tests/StudyLanguage.Tests/Unit/LearningRecordServicePagedTests.cs
+- [x] T022 [P] [US3] Contract test: 關鍵字搜尋測試（含大小寫不敏感）於 tests/StudyLanguage.Tests/Contract/LearningRecordsPagedQueryTests.cs
+- [x] T023 [P] [US3] Unit test: 關鍵字模糊比對邏輯測試於 tests/StudyLanguage.Tests/Unit/LearningRecordServicePagedTests.cs
 
 ### Implementation for User Story 3
 
-- [ ] T024 [US3] 前端：新增關鍵字輸入框於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
-- [ ] T025 [US3] 前端：新增搜尋按鈕並綁定 click 事件
-- [ ] T026 [US3] 前端：綁定 Enter 鍵觸發搜尋
-- [ ] T027 [US3] 前端：實作 API 呼叫帶入 keyword 參數
-- [ ] T028 [US3] 後端：驗證 SQL 特殊字元（%, _, '）透過參數化查詢正確處理
+- [x] T024 [US3] 前端：新增關鍵字輸入框於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
+- [x] T025 [US3] 前端：新增搜尋按鈕並綁定 click 事件
+- [x] T026 [US3] 前端：綁定 Enter 鍵觸發搜尋
+- [x] T027 [US3] 前端：實作 API 呼叫帶入 keyword 參數
+- [x] T028 [US3] 後端：驗證 SQL 特殊字元（%, _, '）透過參數化查詢正確處理
 
 **Checkpoint**: User Story 3 完成 - 關鍵字搜尋功能可獨立測試
 
@@ -125,13 +125,13 @@
 
 ### Tests for User Story 4
 
-- [ ] T029 [P] [US4] Contract test: 詞性篩選測試（含「無詞性」選項）於 tests/StudyLanguage.Tests/Contract/LearningRecordsPagedQueryTests.cs
-- [ ] T030 [P] [US4] Unit test: 詞性篩選邏輯測試（含 PosTag=-1 映射至 null）於 tests/StudyLanguage.Tests/Unit/LearningRecordServicePagedTests.cs
+- [x] T029 [P] [US4] Contract test: 詞性篩選測試（含「無詞性」選項）於 tests/StudyLanguage.Tests/Contract/LearningRecordsPagedQueryTests.cs
+- [x] T030 [P] [US4] Unit test: 詞性篩選邏輯測試（含 PosTag=-1 映射至 null）於 tests/StudyLanguage.Tests/Unit/LearningRecordServicePagedTests.cs
 
 ### Implementation for User Story 4
 
-- [ ] T031 [US4] 前端：新增詞性篩選下拉選單（全部/名詞/動詞/形容詞/副詞/無詞性）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
-- [ ] T032 [US4] 前端：實作 API 呼叫帶入 posTag 參數（-1 代表無詞性）
+- [x] T031 [US4] 前端：新增詞性篩選下拉選單（全部/名詞/動詞/形容詞/副詞/無詞性）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
+- [x] T032 [US4] 前端：實作 API 呼叫帶入 posTag 參數（-1 代表無詞性）
 
 **Checkpoint**: User Story 4 完成 - 詞性篩選功能可獨立測試
 
@@ -165,7 +165,7 @@
 
 **Purpose**: 跨 User Story 的整合與最佳化
 
-- [ ] T039 [P] 前端：新增「清除全部篩選」按鈕（FR-011）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
+- [x] T039 [P] 前端：新增「清除全部篩選」按鈕（FR-011）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
 - [ ] T040 [P] 前端：處理快速連續切換篩選條件的並行請求（取消前一請求或忽略過時回應）
 - [ ] T041 [P] 前端：分頁瀏覽中刪除紀錄導致頁數減少時自動調整頁碼
 - [ ] T042 新增 Serilog 結構化日誌記錄查詢參數於 src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
