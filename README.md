@@ -15,9 +15,88 @@
 - **後端**：ASP.NET Core 8.0
 - **資料庫**：SQLite（開發）/ SQL Server（生產）
 - **ORM**：Entity Framework Core 8.0
-- **前端**：Vue.js 3 (CDN)
+- **前端**：Vue.js 3（無 build，靜態檔案，本地載入）
 - **日誌**：Serilog
 - **測試**：xUnit + FluentAssertions + Moq
+
+## 📌 專案內容
+
+本專案是一個「前後端同倉庫、可本地或 Docker 部署」的外文自主學習紀錄系統：後端提供 REST API 與靜態檔案服務，前端以 SPA 形式掛載在同一個 ASP.NET Core 應用程式中。
+
+### 架構分層（以 src/ 為準）
+
+- **API 層**：`src/StudyLanguage.Api/`
+  - `Program.cs` 負責 DI、EF Provider 切換、Swagger、Static Files 與 SPA fallback（`MapFallbackToFile("index.html")`）
+  - `Controllers/` 提供 CRUD、去重檢查、日期清單與健康檢查端點
+  - `wwwroot/` 內含前端頁面與 Vue 組件，啟動後由同一站台直接提供
+- **Core 層**：`src/StudyLanguage.Core/`
+  - 定義 `LearningRecord` 實體、列舉（語言/類型/詞性）與服務/Repository 介面
+- **Infrastructure 層**：`src/StudyLanguage.Infrastructure/`
+  - EF Core `AppDbContext`、`LearningRecordRepository`（資料存取）
+  - `LearningRecordService`（業務規則、時間戳、日誌、PosTag 驗證）
+
+### 前端組成（以 wwwroot/ 為準）
+
+- 入口頁面：`src/StudyLanguage.Api/wwwroot/index.html`
+- Vue 應用：`src/StudyLanguage.Api/wwwroot/js/app.js`
+- 主要組件：`RecordForm`（新增）、`DatePicker`（日期篩選）、`RecordList`（列表/編輯/刪除）
+- 共用模組：`constants.js`（選項常數/Label helper）、`RadioGroup.js`（radio UI 元件）
+
+## 🧩 功能（行為以 src/ + tests/ 為準）
+
+### 1) 新增學習紀錄（US1）
+
+- 前端在「新增紀錄」頁籤填寫：語言（EN/JP）、類型（Word/Phrase/Grammar）、內容、備註
+- 提交後呼叫 `POST /api/learningrecords`，成功回傳 `201 Created` 並重置表單
+- 內容與備註有長度限制：內容 500、備註 2000（由後端 DTO 的 DataAnnotations 驗證）
+
+### 2) 即時去重檢查（US2）
+
+- 前端在內容欄位離開焦點時呼叫 `POST /api/learningrecords/check-duplicate`
+- 若重複，回傳 `isDuplicate=true` 並附帶 `existingRecordDate`（tests 亦驗證不區分大小寫）
+- 新增或更新時若內容與同語言既有紀錄重複，API 會回傳 `409 Conflict`
+
+### 3) 歷史紀錄檢視（US3）
+
+- `DatePicker` 透過 `GET /api/learningrecords/dates` 取得「有紀錄的日期」清單
+- 選擇日期後，`RecordList` 透過 `GET /api/learningrecords?date=YYYY-MM-DD` 載入當日紀錄
+- 列表支援進入編輯模式與刪除
+
+### 4) 編輯 / 刪除（US3）
+
+- 編輯：`PUT /api/learningrecords/{id}`
+  - 若找不到紀錄回 `404 Not Found`
+  - 若更新內容與其他紀錄重複回 `409 Conflict`（排除自己：excludeId 由後端邏輯處理）
+- 刪除：`DELETE /api/learningrecords/{id}`，成功回 `204 No Content`；不存在回 `404 Not Found`
+
+### 5) 詞性標籤規則（US4）
+
+- 類型為 `Phrase` 時，`PosTag` 必須為 `null`（tests 覆蓋：Phrase 帶 PosTag 會回 `400 Bad Request`）
+- 類型為 `Word` / `Grammar` 時，`PosTag` 可選；前端預設為「名詞」
+
+### 6) 健康檢查
+
+- `GET /health` 回傳基本狀態資訊（另有 `/health/detailed` 供檢視環境資訊）
+
+## 🔄 系統流程（摘要）
+
+### 新增流程
+
+1. 使用者在 `RecordForm` 輸入內容，onBlur 觸發去重檢查（`POST /api/learningrecords/check-duplicate`）
+2. 提交時呼叫 `POST /api/learningrecords`
+3. Controller 先做 ModelState 驗證 → 再做去重檢查（同語言、內容不區分大小寫）
+4. Service 執行 PosTag 規則驗證（Phrase 必須為 null）並設定 `CreatedDate/ModifiedDate`（UTC）
+5. Repository 寫入資料庫，API 回 `201`，前端重置表單並通知 app 重新載入日期清單
+
+### 歷史查詢流程
+
+1. 切到「歷史紀錄」頁籤時：`DatePicker` 載入 dates → 使用者選日
+2. `RecordList` 以日期查詢 `GET /api/learningrecords?date=...`，後端以 `CreatedDate` 的 date-only 範圍過濾
+
+### 編輯/刪除流程
+
+- 編輯：`RecordList` 送出 `PUT` → 後端檢查存在/去重/PosTag → 更新 `ModifiedDate` → 回傳更新後資料
+- 刪除：`RecordList` 送出 `DELETE` → 後端檢查存在 → 刪除成功回 `204` → 前端同步更新列表並重新載入日期清單
 
 ## 🚀 快速開始
 
@@ -161,6 +240,11 @@ MIT License
 歡迎提交 Issue 和 Pull Request！
 
 ## 📅 更新日誌
+
+### 2026-01-14 README 補充專案說明
+
+- 新增「專案內容 / 功能 / 系統流程」段落，依 `src/` 與 `tests/` 的實作與測試行為整理
+- 更正前端描述為「Vue.js 3 無 build、本地載入、由 ASP.NET Core 靜態檔案提供」
 
 ### 2026-01-14 前端模組化重構
 
