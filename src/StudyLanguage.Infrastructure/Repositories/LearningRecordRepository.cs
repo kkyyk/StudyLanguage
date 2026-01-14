@@ -141,8 +141,9 @@ public class LearningRecordRepository : ILearningRecordRepository
             }
             else
             {
-                // 特定詞性
-                query = query.Where(r => r.PosTag == posTag.Value);
+                // 特定詞性，將 int 轉換為 PartOfSpeech enum
+                var posTagEnum = (PartOfSpeech)posTag.Value;
+                query = query.Where(r => r.PosTag == posTagEnum);
             }
         }
 
@@ -174,4 +175,4 @@ public class LearningRecordRepository : ILearningRecordRepository
             .ToListAsync();
 
         return new PagedResult<LearningRecord>(items, totalCount, pageNumber, pageSize);
-    }
+    }}

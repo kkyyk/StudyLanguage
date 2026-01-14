@@ -432,3 +432,5 @@ public class LearningRecordsController : ControllerBase
                 new { error = "查詢失敗，請稍後再試" });
         }
     }
+}
+

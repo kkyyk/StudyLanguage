@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "xtVfilORbDQ=",
+  "dgSpecHash": "JliuVbmJOEI=",
   "success": true,
-  "projectFilePath": "c:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Infrastructure\\StudyLanguage.Infrastructure.csproj",
+  "projectFilePath": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Infrastructure\\StudyLanguage.Infrastructure.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\kyley\\.nuget\\packages\\azure.core\\1.25.0\\azure.core.1.25.0.nupkg.sha512",
     "C:\\Users\\kyley\\.nuget\\packages\\azure.identity\\1.7.0\\azure.identity.1.7.0.nupkg.sha512",

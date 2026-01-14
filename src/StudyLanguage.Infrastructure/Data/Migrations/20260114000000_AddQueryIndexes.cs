@@ -29,7 +29,7 @@ namespace StudyLanguage.Infrastructure.Data.Migrations
                 name: "IX_LearningRecords_CreatedDate",
                 table: "LearningRecords",
                 column: "CreatedDate",
-                descending: true);
+                descending: new[] { true });
         }
 
         /// <inheritdoc />

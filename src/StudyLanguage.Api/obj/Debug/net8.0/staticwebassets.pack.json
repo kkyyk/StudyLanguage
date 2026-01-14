@@ -25,12 +25,20 @@
       "PackagePath": "staticwebassets\\js\\components\\NavTabs.js"
     },
     {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\RadioGroup.js",
+      "PackagePath": "staticwebassets\\js\\components\\RadioGroup.js"
+    },
+    {
       "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\RecordForm.js",
       "PackagePath": "staticwebassets\\js\\components\\RecordForm.js"
     },
     {
       "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\RecordList.js",
       "PackagePath": "staticwebassets\\js\\components\\RecordList.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\constants.js",
+      "PackagePath": "staticwebassets\\js\\constants.js"
     },
     {
       "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\lib\\vue.global.js",

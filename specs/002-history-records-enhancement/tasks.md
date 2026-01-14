@@ -52,7 +52,7 @@
 
 ### Tests for User Story 1
 
-- [ ] T010 [P] [US1] Contract test: 語言篩選查詢測試於 tests/StudyLanguage.Tests/Contract/LearningRecordsPagedQueryTests.cs
+- [x] T010 [P] [US1] Contract test: 語言篩選查詢測試於 tests/StudyLanguage.Tests/Contract/LearningRecordsPagedQueryTests.cs
 - [ ] T011 [P] [US1] Unit test: Service 層語言篩選邏輯測試於 tests/StudyLanguage.Tests/Unit/LearningRecordServicePagedTests.cs
 
 ### Implementation for User Story 1
