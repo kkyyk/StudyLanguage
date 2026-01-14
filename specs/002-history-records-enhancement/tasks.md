@@ -31,12 +31,12 @@
 
 **⚠️ CRITICAL**: 所有 User Story 皆依賴此階段完成
 
-- [ ] T004 擴充 ILearningRecordRepository 介面，新增 GetPagedAsync 方法於 src/StudyLanguage.Core/Interfaces/ILearningRecordRepository.cs
-- [ ] T005 [P] 擴充 ILearningRecordService 介面，新增 GetPagedAsync 方法於 src/StudyLanguage.Core/Interfaces/ILearningRecordService.cs
-- [ ] T006 實作 Repository 層分頁查詢邏輯於 src/StudyLanguage.Infrastructure/Repositories/LearningRecordRepository.cs
-- [ ] T007 實作 Service 層分頁查詢邏輯於 src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
-- [ ] T008 [P] 建立資料庫索引 Migration 於 src/StudyLanguage.Infrastructure/Data/Migrations/*_AddQueryIndexes.cs
-- [ ] T009 新增 Controller 分頁查詢端點 GET /api/learningrecords/paged 於 src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [x] T004 擴充 ILearningRecordRepository 介面，新增 GetPagedAsync 方法於 src/StudyLanguage.Core/Interfaces/ILearningRecordRepository.cs
+- [x] T005 [P] 擴充 ILearningRecordService 介面，新增 GetPagedAsync 方法於 src/StudyLanguage.Core/Interfaces/ILearningRecordService.cs
+- [x] T006 實作 Repository 層分頁查詢邏輯於 src/StudyLanguage.Infrastructure/Repositories/LearningRecordRepository.cs
+- [x] T007 實作 Service 層分頁查詢邏輯於 src/StudyLanguage.Infrastructure/Services/LearningRecordService.cs
+- [x] T008 [P] 建立資料库索引 Migration 於 src/StudyLanguage.Infrastructure/Data/Migrations/*_AddQueryIndexes.cs
+- [x] T009 新增 Controller 分頁查詢端點 GET /api/learningrecords/paged 於 src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
 
 **Checkpoint**: 後端 API 基礎完成，可進入 User Story 實作
 

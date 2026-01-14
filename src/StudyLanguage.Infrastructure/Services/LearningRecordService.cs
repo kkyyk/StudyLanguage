@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using StudyLanguage.Core.Entities;
 using StudyLanguage.Core.Interfaces;
 using StudyLanguage.Core.Enums;
+using StudyLanguage.Core.Models;
 
 namespace StudyLanguage.Infrastructure.Services;
 
@@ -144,6 +145,54 @@ public class LearningRecordService : ILearningRecordService
     {
         _logger.LogInformation("查詢所有有紀錄的日期");
         return await _repository.GetRecordDatesAsync();
+    }
+
+    public async Task<PagedResult<LearningRecord>> GetPagedAsync(
+        string? langType = null,
+        int? posTag = null,
+        string? keyword = null,
+        DateTime? date = null,
+        int pageNumber = 1,
+        int pageSize = 20)
+    {
+        _logger.LogInformation(
+            "分頁查詢學習紀錄 - LangType: {LangType}, PosTag: {PosTag}, Keyword: {Keyword}, Date: {Date}, Page: {Page}/{PageSize}",
+            langType ?? "全部",
+            posTag.HasValue ? (posTag == -1 ? "無詞性/片語" : posTag.ToString()) : "全部",
+            string.IsNullOrEmpty(keyword) ? "無" : keyword,
+            date?.ToString("yyyy-MM-dd") ?? "無",
+            pageNumber,
+            pageSize);
+
+        try
+        {
+            var result = await _repository.GetPagedAsync(
+                langType,
+                posTag,
+                keyword,
+                date,
+                pageNumber,
+                pageSize);
+
+            _logger.LogInformation(
+                "分頁查詢成功 - 總筆數: {TotalCount}, 當前頁: {PageNumber}/{TotalPages}, 項目數: {ItemCount}",
+                result.TotalCount,
+                result.PageNumber,
+                result.TotalPages,
+                result.ItemCount);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(
+                ex,
+                "分頁查詢失敗 - LangType: {LangType}, PosTag: {PosTag}, Page: {Page}",
+                langType ?? "全部",
+                posTag.HasValue ? posTag.ToString() : "全部",
+                pageNumber);
+            throw;
+        }
     }
 
     /// <summary>

@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using StudyLanguage.Core.Entities;
 using StudyLanguage.Core.Enums;
 using StudyLanguage.Core.Interfaces;
+using StudyLanguage.Core.Models;
 using StudyLanguage.Infrastructure.Data;
 
 namespace StudyLanguage.Infrastructure.Repositories;
@@ -109,4 +110,68 @@ public class LearningRecordRepository : ILearningRecordRepository
             .OrderByDescending(d => d)
             .ToListAsync();
     }
-}
+
+    public async Task<PagedResult<LearningRecord>> GetPagedAsync(
+        string? langType = null,
+        int? posTag = null,
+        string? keyword = null,
+        DateTime? date = null,
+        int pageNumber = 1,
+        int pageSize = 20)
+    {
+        // 驗證參數
+        if (pageNumber < 1) pageNumber = 1;
+        if (pageSize < 1 || pageSize > 50) pageSize = 20;
+
+        var query = _context.LearningRecords.AsNoTracking().AsQueryable();
+
+        // 語言類型篩選
+        if (!string.IsNullOrEmpty(langType))
+        {
+            query = query.Where(r => r.LangType.ToString() == langType);
+        }
+
+        // 詞性篩選（-1 表示無詞性/片語，即 PosTag == null）
+        if (posTag.HasValue)
+        {
+            if (posTag == -1)
+            {
+                // 無詞性/片語
+                query = query.Where(r => r.PosTag == null);
+            }
+            else
+            {
+                // 特定詞性
+                query = query.Where(r => r.PosTag == posTag.Value);
+            }
+        }
+
+        // 關鍵字搜尋（模糊比對 Content 或 Note）
+        if (!string.IsNullOrEmpty(keyword))
+        {
+            var searchKeyword = keyword.Trim();
+            query = query.Where(r =>
+                r.Content.Contains(searchKeyword) ||
+                (r.Note != null && r.Note.Contains(searchKeyword)));
+        }
+
+        // 日期篩選（只比對日期部分）
+        if (date.HasValue)
+        {
+            var dateOnly = date.Value.Date;
+            var nextDay = dateOnly.AddDays(1);
+            query = query.Where(r => r.CreatedDate >= dateOnly && r.CreatedDate < nextDay);
+        }
+
+        // 取得總筆數（在分頁前計算）
+        var totalCount = await query.CountAsync();
+
+        // 應用排序與分頁
+        var items = await query
+            .OrderByDescending(r => r.CreatedDate)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
+
+        return new PagedResult<LearningRecord>(items, totalCount, pageNumber, pageSize);
+    }

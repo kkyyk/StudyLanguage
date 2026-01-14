@@ -321,8 +321,114 @@ public class LearningRecordsController : ControllerBase
         return Ok(result);
     }
 
-    // TODO: T062 - Implement GET endpoint with filtering
-    // TODO: T064 - Implement PUT /{id} endpoint
-    // TODO: T065 - Implement DELETE /{id} endpoint
-    // TODO: T066 - Implement GET /dates endpoint
-}
+    /// <summary>
+    /// 分頁查詢學習紀錄
+    /// </summary>
+    /// <remarks>
+    /// 支援多條件篩選與分頁，每次查詢皆從資料庫即時讀取確保資料一致性
+    /// 
+    /// 查詢參數說明：
+    /// - langType: 語言類型篩選（EN, JP，省略表示全部）
+    /// - posTag: 詞性篩選（0=名詞, 1=動詞, 2=形容詞, 3=副詞, -1=無詞性/片語，省略表示全部）
+    /// - keyword: 關鍵字篩選（模糊比對 Content 或 Note 欄位）
+    /// - date: 日期篩選（yyyy-MM-dd 格式）
+    /// - page: 頁碼（1-based，預設 1）
+    /// - pageSize: 每頁筆數（20-50，預設 20）
+    /// </remarks>
+    [HttpGet("paged")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<PagedResultDto<LearningRecordDto>>> GetPagedLearningRecords(
+        [FromQuery] string? langType = null,
+        [FromQuery] int? posTag = null,
+        [FromQuery] string? keyword = null,
+        [FromQuery] string? date = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20)
+    {
+        // 驗證查詢參數
+        if (page < 1)
+        {
+            return BadRequest(new { error = "頁碼必須 >= 1" });
+        }
+
+        if (pageSize < 20 || pageSize > 50)
+        {
+            return BadRequest(new { error = "每頁筆數必須在 20-50 之間" });
+        }
+
+        // 解析日期參數
+        DateTime? dateFilter = null;
+        if (!string.IsNullOrEmpty(date))
+        {
+            if (!DateTime.TryParse(date, out var parsedDate))
+            {
+                return BadRequest(new { error = "日期格式錯誤，請使用 yyyy-MM-dd" });
+            }
+            dateFilter = parsedDate;
+        }
+
+        // 記錄查詢請求
+        _logger.LogInformation(
+            "分頁查詢請求 - LangType: {LangType}, PosTag: {PosTag}, Keyword: {Keyword}, Date: {Date}, Page: {Page}/{PageSize}",
+            langType ?? "全部",
+            posTag.HasValue ? (posTag == -1 ? "無詞性/片語" : posTag.ToString()) : "全部",
+            string.IsNullOrEmpty(keyword) ? "無" : keyword,
+            date ?? "無",
+            page,
+            pageSize);
+
+        try
+        {
+            // 呼叫 Service 層進行分頁查詢
+            var result = await _service.GetPagedAsync(
+                langType,
+                posTag,
+                keyword,
+                dateFilter,
+                page,
+                pageSize);
+
+            // 映射 Entity 為 DTO
+            var itemDtos = result.Items.Select(r => new LearningRecordDto
+            {
+                Id = r.Id,
+                LangType = r.LangType,
+                EntryType = r.EntryType,
+                Content = r.Content,
+                PosTag = r.PosTag,
+                Note = r.Note,
+                CreatedDate = r.CreatedDate,
+                ModifiedDate = r.ModifiedDate
+            }).ToList();
+
+            // 組建分頁回應
+            var response = new PagedResultDto<LearningRecordDto>(
+                itemDtos,
+                result.TotalCount,
+                result.PageNumber,
+                result.PageSize);
+
+            _logger.LogInformation(
+                "分頁查詢成功 - 總筆數: {TotalCount}, 當前頁: {Page}/{TotalPages}, 項目數: {ItemCount}",
+                result.TotalCount,
+                result.PageNumber,
+                result.TotalPages,
+                result.ItemCount);
+
+            return Ok(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(
+                ex,
+                "分頁查詢失敗 - LangType: {LangType}, PosTag: {PosTag}, Page: {Page}",
+                langType ?? "全部",
+                posTag.HasValue ? posTag.ToString() : "全部",
+                page);
+
+            return StatusCode(
+                StatusCodes.Status500InternalServerError,
+                new { error = "查詢失敗，請稍後再試" });
+        }
+    }
