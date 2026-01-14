@@ -57,9 +57,9 @@
 
 ### Implementation for User Story 1
 
-- [ ] T012 [US1] 前端：新增語言篩選下拉選單（全部/英語/日語）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
-- [ ] T013 [US1] 前端：實作 API 呼叫帶入 langType 參數於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
-- [ ] T014 [US1] 前端：顯示「無符合條件的紀錄」提示於空結果情況
+- [x] T012 [US1] 前端：新增語言篩選下拉選單（全部/英語/日語）於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
+- [x] T013 [US1] 前端：實作 API 呼叫帶入 langType 參數於 src/StudyLanguage.Api/wwwroot/js/components/RecordList.js
+- [x] T014 [US1] 前端：顯示「無符合條件的紀錄」提示於空結果情況
 
 **Checkpoint**: User Story 1 完成 - 語言篩選功能可獨立測試
 

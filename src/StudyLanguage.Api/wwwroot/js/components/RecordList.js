@@ -20,7 +20,11 @@ const RecordList = {
         show: false,
         recordId: null,
         recordContent: ''
-      }
+      },
+      // T012: US1 語言篩選
+      selectedLangType: null,  // null=全部, 'EN'=英語, 'JP'=日語
+      currentPage: 1,
+      pageSize: 20
     };
   },
   
@@ -28,6 +32,12 @@ const RecordList = {
   
   watch: {
     selectedDate() {
+      this.currentPage = 1;  // T019: 篩選條件變更時重置到第 1 頁
+      this.loadRecords();
+    },
+    // T012: US1 語言篩選監聽
+    selectedLangType() {
+      this.currentPage = 1;
       this.loadRecords();
     },
     // T078: 當編輯中的類型變更為 Phrase 時，自動清除詞性標籤
@@ -93,15 +103,32 @@ const RecordList = {
       this.error = null;
       
       try {
-        let url = '/api/learningrecords';
-        if (this.selectedDate) {
-          url += `?date=${this.selectedDate}`;
+        // T009/T013: 使用新的分頁端點 GET /api/learningrecords/paged
+        let url = '/api/learningrecords/paged?';
+        const params = new URLSearchParams();
+        
+        // T012: 語言篩選參數
+        if (this.selectedLangType) {
+          params.append('langType', this.selectedLangType);
         }
+        
+        // 日期篩選
+        if (this.selectedDate) {
+          params.append('date', this.selectedDate);
+        }
+        
+        // 分頁參數
+        params.append('page', this.currentPage);
+        params.append('pageSize', this.pageSize);
+        
+        url += params.toString();
         
         const response = await fetch(url);
         
         if (response.ok) {
-          this.records = await response.json();
+          const pagedResult = await response.json();
+          this.records = pagedResult.items || [];
+          // TODO: 儲存分頁元數據供 T017-T018 分頁 UI 使用
         } else {
           this.error = '載入紀錄失敗';
         }
@@ -228,6 +255,22 @@ const RecordList = {
   
   template: `
     <div class="record-list-container">
+      <!-- T012: US1 語言篩選下拉選單 -->
+      <div class="record-filters">
+        <div class="filter-group">
+          <label for="langTypeFilter">語言篩選：</label>
+          <select 
+            id="langTypeFilter"
+            v-model="selectedLangType"
+            class="form-control"
+          >
+            <option value="">全部</option>
+            <option value="EN">英語 (EN)</option>
+            <option value="JP">日語 (JP)</option>
+          </select>
+        </div>
+      </div>
+      
       <div v-if="isLoading" class="record-list-loading">
         ⏳ 載入中...
       </div>
