@@ -175,10 +175,10 @@ const RecordForm = {
     },
     
     resetForm() {
-      this.form.langType = 0;
-      this.form.entryType = 0;
+      // this.form.langType = 0;
+      // this.form.entryType = 0;
       this.form.content = '';
-      this.form.posTag = 0; // 重置為名詞
+      // this.form.posTag = 0; // 重置為名詞
       this.form.note = '';
       // T048: 清除去重警告
       this.duplicateWarning = null;

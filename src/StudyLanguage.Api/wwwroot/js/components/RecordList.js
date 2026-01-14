@@ -6,7 +6,7 @@ const RecordList = {
   props: {
     selectedDate: {
       type: String,
-      default: null
+      default: ''
     }
   },
   
