@@ -82,7 +82,7 @@ else
 {
   "DatabaseProvider": "SqlServer",
   "ConnectionStrings": {
-    "DefaultConnection": "Server=db;Database=StudyLanguage;User=sa;Password=..."
+    "DefaultConnection": "Server=db;Database=StudyLanguage;User=sa;Password=<REPLACE_ME>"
   }
 }
 ```
@@ -321,7 +321,7 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - DatabaseProvider=SqlServer
-      - ConnectionStrings__DefaultConnection=Server=db;Database=StudyLanguage;User=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+      - ConnectionStrings__DefaultConnection=Server=db;Database=StudyLanguage;User=sa;Password=<REPLACE_ME>;TrustServerCertificate=True
     depends_on:
       db:
         condition: service_healthy
@@ -337,7 +337,7 @@ services:
     container_name: studylanguage-db
     environment:
       - ACCEPT_EULA=Y
-      - SA_PASSWORD=YourStrong@Passw0rd
+      - SA_PASSWORD=<REPLACE_ME>
       - MSSQL_PID=Express
     ports:
       - "1433:1433"
@@ -346,7 +346,7 @@ services:
     networks:
       - studylanguage-network
     healthcheck:
-      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "YourStrong@Passw0rd" -C -Q "SELECT 1" || exit 1
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "<REPLACE_ME>" -C -Q "SELECT 1" || exit 1
       interval: 10s
       timeout: 3s
       retries: 10

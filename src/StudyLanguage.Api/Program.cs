@@ -51,8 +51,7 @@ builder.Services.AddSwaggerGen(c =>
         Description = "StudyLanguage - 外文學習紀錄管理 RESTful API",
         Contact = new() 
         { 
-            Name = "StudyLanguage", 
-            Email = "support@studylanguage.local" 
+            Name = "StudyLanguage" 
         }
     });
     
