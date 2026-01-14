@@ -1,0 +1,17 @@
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\bin\Debug\net8.0\StudyLanguage.Infrastructure.deps.json
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\bin\Debug\net8.0\StudyLanguage.Infrastructure.runtimeconfig.json
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\bin\Debug\net8.0\StudyLanguage.Infrastructure.dll
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\bin\Debug\net8.0\StudyLanguage.Infrastructure.pdb
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\bin\Debug\net8.0\StudyLanguage.Core.dll
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\bin\Debug\net8.0\StudyLanguage.Core.pdb
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\StudyLanguage.Infrastructure.csproj.AssemblyReference.cache
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\StudyLanguage.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\StudyLanguage.Infrastructure.AssemblyInfoInputs.cache
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\StudyLanguage.Infrastructure.AssemblyInfo.cs
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\StudyLanguage.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\StudyLan.E1F6ACF5.Up2Date
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\StudyLanguage.Infrastructure.dll
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\refint\StudyLanguage.Infrastructure.dll
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\StudyLanguage.Infrastructure.pdb
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\StudyLanguage.Infrastructure.genruntimeconfig.cache
+C:\Code\SELF\StudyLanguage\src\StudyLanguage.Infrastructure\obj\Debug\net8.0\ref\StudyLanguage.Infrastructure.dll

@@ -1,0 +1,66 @@
+# T081: Docker ignore file
+# 排除不需要複製到 Docker image 的檔案
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.idea/
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+**/bin/
+**/obj/
+**/out/
+
+# Test results
+**/TestResults/
+coverage/
+*.trx
+
+# NuGet
+**/packages/
+
+# Node modules (如果有前端專案)
+**/node_modules/
+
+# Documentation
+docs/
+*.md
+!README.md
+LICENSE
+
+# Docker files
+docker-compose*.yml
+Dockerfile*
+
+# Specs and design docs
+specs/
+.specify/
+
+# SQLite database files
+*.db
+*.sqlite
+
+# Logs
+logs/
+*.log
+
+# Environment files
+.env
+.env.*
+appsettings.*.json
+!appsettings.json
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~

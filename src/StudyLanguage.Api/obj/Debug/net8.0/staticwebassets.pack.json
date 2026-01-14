@@ -1,0 +1,65 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\css\\styles.css",
+      "PackagePath": "staticwebassets\\css\\styles.css"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\app.js",
+      "PackagePath": "staticwebassets\\js\\app.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\ConfirmDialog.js",
+      "PackagePath": "staticwebassets\\js\\components\\ConfirmDialog.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\DatePicker.js",
+      "PackagePath": "staticwebassets\\js\\components\\DatePicker.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\NavTabs.js",
+      "PackagePath": "staticwebassets\\js\\components\\NavTabs.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\RadioGroup.js",
+      "PackagePath": "staticwebassets\\js\\components\\RadioGroup.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\RecordForm.js",
+      "PackagePath": "staticwebassets\\js\\components\\RecordForm.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\RecordList.js",
+      "PackagePath": "staticwebassets\\js\\components\\RecordList.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\constants.js",
+      "PackagePath": "staticwebassets\\js\\constants.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\lib\\vue.global.js",
+      "PackagePath": "staticwebassets\\js\\lib\\vue.global.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.StudyLanguage.Api.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.StudyLanguage.Api.props",
+      "PackagePath": "build\\StudyLanguage.Api.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.StudyLanguage.Api.props",
+      "PackagePath": "buildMultiTargeting\\StudyLanguage.Api.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.StudyLanguage.Api.props",
+      "PackagePath": "buildTransitive\\StudyLanguage.Api.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

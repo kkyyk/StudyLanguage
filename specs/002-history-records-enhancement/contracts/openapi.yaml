@@ -1,0 +1,281 @@
+# OpenAPI Specification: 歷史紀錄增強功能
+# Feature: 002-history-records-enhancement
+# Date: 2026-01-14
+
+openapi: 3.0.3
+info:
+  title: StudyLanguage API - 歷史紀錄增強
+  description: |
+    歷史紀錄分頁查詢與多條件篩選 API 規格。
+    
+    此規格擴充現有 `/api/learningrecords` 端點，新增分頁查詢功能。
+  version: 2.0.0
+  contact:
+    name: StudyLanguage Team
+
+servers:
+  - url: http://localhost:5000
+    description: 開發環境
+
+tags:
+  - name: LearningRecords
+    description: 學習紀錄相關操作
+
+paths:
+  /api/learningrecords/paged:
+    get:
+      tags:
+        - LearningRecords
+      summary: 分頁查詢學習紀錄
+      description: |
+        支援多條件組合篩選的分頁查詢端點。
+        
+        **篩選條件**:
+        - `langType`: 語言類型（EN=0, JP=1）
+        - `posTag`: 詞性標籤（-1=無詞性/片語, 0=Noun, 1=Verb, 2=Adjective, 3=Adverb）
+        - `keyword`: 關鍵字搜尋（Content 與 Note 欄位模糊比對，不區分大小寫）
+        - `date`: 日期篩選（只比對日期部分）
+        
+        **分頁參數**:
+        - `page`: 頁碼（從 1 開始，預設 1）
+        - `pageSize`: 每頁筆數（20/30/40/50，預設 20）
+        
+        **注意**: 此端點不使用任何快取，每次查詢皆從資料庫即時讀取。
+      operationId: getLearningRecordsPaged
+      parameters:
+        - name: page
+          in: query
+          description: 頁碼（從 1 開始）
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: pageSize
+          in: query
+          description: 每頁筆數（20/30/40/50）
+          required: false
+          schema:
+            type: integer
+            enum: [20, 30, 40, 50]
+            default: 20
+        - name: langType
+          in: query
+          description: 語言類型篩選
+          required: false
+          schema:
+            $ref: '#/components/schemas/LanguageType'
+        - name: posTag
+          in: query
+          description: |
+            詞性篩選。使用 -1 表示「無詞性/片語」（PosTag 為 null）。
+          required: false
+          schema:
+            type: integer
+            enum: [-1, 0, 1, 2, 3]
+            description: "-1=無詞性, 0=Noun, 1=Verb, 2=Adjective, 3=Adverb"
+        - name: keyword
+          in: query
+          description: 關鍵字搜尋（Content 與 Note 欄位）
+          required: false
+          schema:
+            type: string
+            maxLength: 100
+        - name: date
+          in: query
+          description: 日期篩選（格式：yyyy-MM-dd）
+          required: false
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: 查詢成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagedLearningRecordResult'
+              examples:
+                withRecords:
+                  summary: 有結果的查詢
+                  value:
+                    items:
+                      - id: "550e8400-e29b-41d4-a716-446655440000"
+                        langType: 0
+                        entryType: 0
+                        content: "apple"
+                        posTag: 0
+                        note: "蘋果，常見水果"
+                        createdDate: "2026-01-14T10:30:00Z"
+                        modifiedDate: "2026-01-14T10:30:00Z"
+                    pageNumber: 1
+                    pageSize: 20
+                    totalCount: 156
+                    totalPages: 8
+                    hasPreviousPage: false
+                    hasNextPage: true
+                emptyResult:
+                  summary: 無結果的查詢
+                  value:
+                    items: []
+                    pageNumber: 1
+                    pageSize: 20
+                    totalCount: 0
+                    totalPages: 0
+                    hasPreviousPage: false
+                    hasNextPage: false
+        '400':
+          description: 參數錯誤
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationProblemDetails'
+              example:
+                title: "Validation Error"
+                status: 400
+                errors:
+                  page: ["Page must be greater than 0"]
+                  pageSize: ["PageSize must be one of: 20, 30, 40, 50"]
+
+components:
+  schemas:
+    LanguageType:
+      type: integer
+      enum: [0, 1]
+      description: |
+        語言類型
+        - 0: EN (英語)
+        - 1: JP (日語)
+      x-enum-varnames:
+        - EN
+        - JP
+
+    EntryType:
+      type: integer
+      enum: [0, 1, 2]
+      description: |
+        紀錄類型
+        - 0: Word (單字)
+        - 1: Phrase (片語)
+        - 2: Grammar (文法)
+      x-enum-varnames:
+        - Word
+        - Phrase
+        - Grammar
+
+    PartOfSpeech:
+      type: integer
+      enum: [0, 1, 2, 3]
+      nullable: true
+      description: |
+        詞性標籤
+        - 0: Noun (名詞)
+        - 1: Verb (動詞)
+        - 2: Adjective (形容詞)
+        - 3: Adverb (副詞)
+        - null: 無詞性（片語）
+      x-enum-varnames:
+        - Noun
+        - Verb
+        - Adjective
+        - Adverb
+
+    LearningRecordDto:
+      type: object
+      required:
+        - id
+        - langType
+        - entryType
+        - content
+        - createdDate
+        - modifiedDate
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: 唯一識別碼
+        langType:
+          $ref: '#/components/schemas/LanguageType'
+        entryType:
+          $ref: '#/components/schemas/EntryType'
+        content:
+          type: string
+          maxLength: 500
+          description: 紀錄的主體內容
+        posTag:
+          $ref: '#/components/schemas/PartOfSpeech'
+        note:
+          type: string
+          maxLength: 2000
+          nullable: true
+          description: 備註說明
+        createdDate:
+          type: string
+          format: date-time
+          description: 建立日期
+        modifiedDate:
+          type: string
+          format: date-time
+          description: 最後編輯時間
+
+    PagedLearningRecordResult:
+      type: object
+      required:
+        - items
+        - pageNumber
+        - pageSize
+        - totalCount
+        - totalPages
+        - hasPreviousPage
+        - hasNextPage
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningRecordDto'
+          description: 當頁資料項目
+        pageNumber:
+          type: integer
+          minimum: 1
+          description: 當前頁碼（從 1 開始）
+          example: 1
+        pageSize:
+          type: integer
+          enum: [20, 30, 40, 50]
+          description: 每頁筆數
+          example: 20
+        totalCount:
+          type: integer
+          minimum: 0
+          description: 符合條件的總筆數
+          example: 156
+        totalPages:
+          type: integer
+          minimum: 0
+          description: 總頁數
+          example: 8
+        hasPreviousPage:
+          type: boolean
+          description: 是否有上一頁
+          example: false
+        hasNextPage:
+          type: boolean
+          description: 是否有下一頁
+          example: true
+
+    ValidationProblemDetails:
+      type: object
+      properties:
+        title:
+          type: string
+          description: 錯誤標題
+        status:
+          type: integer
+          description: HTTP 狀態碼
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          description: 欄位驗證錯誤
