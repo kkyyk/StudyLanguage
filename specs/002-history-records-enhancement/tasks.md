@@ -53,7 +53,7 @@
 ### Tests for User Story 1
 
 - [x] T010 [P] [US1] Contract test: 語言篩選查詢測試於 tests/StudyLanguage.Tests/Contract/LearningRecordsPagedQueryTests.cs
-- [ ] T011 [P] [US1] Unit test: Service 層語言篩選邏輯測試於 tests/StudyLanguage.Tests/Unit/LearningRecordServicePagedTests.cs
+- [x] T011 [P] [US1] Unit test: Service 層語言篩選邏輯測試於 tests/StudyLanguage.Tests/Unit/LearningRecordServicePagedTests.cs
 
 ### Implementation for User Story 1
 
@@ -75,8 +75,8 @@
 
 ### Tests for User Story 2
 
-- [ ] T015 [P] [US2] Contract test: 分頁參數驗證測試於 tests/StudyLanguage.Tests/Contract/LearningRecordsPagedQueryTests.cs
-- [ ] T016 [P] [US2] Unit test: 分頁計算邏輯測試（TotalPages, HasNext, HasPrevious）於 tests/StudyLanguage.Tests/Unit/PagedResultTests.cs
+- [x] T015 [P] [US2] Contract test: 分頁參數驗證測試於 tests/StudyLanguage.Tests/Contract/LearningRecordsPagedQueryTests.cs
+- [x] T016 [P] [US2] Unit test: 分頁計算邏輯測試（TotalPages, HasNext, HasPrevious）於 tests/StudyLanguage.Tests/Unit/PagedResultTests.cs
 
 ### Implementation for User Story 2
 
