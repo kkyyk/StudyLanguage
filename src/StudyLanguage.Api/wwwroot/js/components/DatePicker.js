@@ -62,7 +62,9 @@ const DatePicker = {
     },
     
     selectDate(dateValue) {
-      this.$emit('date-selected', dateValue);
+      // 將空字符串轉換為 null（代表"所有日期"）
+      const actualValue = dateValue === '' ? null : dateValue;
+      this.$emit('date-selected', actualValue);
     },
     
     clearFilter() {
@@ -93,7 +95,7 @@ const DatePicker = {
           @change="selectDate($event.target.value)"
           class="form-control"
         >
-          <option :value="null">-- 所有日期 --</option>
+          <option :value="">-- 所有日期 --</option>
           <option 
             v-for="date in formattedDates" 
             :key="date.value"

@@ -22,7 +22,7 @@ const RecordList = {
         recordContent: ''
       },
       // T012: US1 語言篩選
-      selectedLangType: null,  // null=全部, 'EN'=英語, 'JP'=日語
+      selectedLangType: '',  // ''=全部, 'EN'=英語, 'JP'=日語
       currentPage: 1,
       pageSize: 20,
       // T017-T018: 分頁控制項元數據
@@ -344,8 +344,8 @@ const RecordList = {
     
     // T039: 清除全部篩選
     clearAllFilters() {
-      this.selectedLangType = null;
-      this.selectedPosTag = null;
+      this.selectedLangType = '';  // 空字符串代表"全部"
+      this.selectedPosTag = null;  // null 代表"全部"
       this.searchKeyword = '';
       this.currentPage = 1;
       this.loadRecords();
