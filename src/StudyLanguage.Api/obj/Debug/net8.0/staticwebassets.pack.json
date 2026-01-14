@@ -13,8 +13,28 @@
       "PackagePath": "staticwebassets\\js\\app.js"
     },
     {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\ConfirmDialog.js",
+      "PackagePath": "staticwebassets\\js\\components\\ConfirmDialog.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\DatePicker.js",
+      "PackagePath": "staticwebassets\\js\\components\\DatePicker.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\NavTabs.js",
+      "PackagePath": "staticwebassets\\js\\components\\NavTabs.js"
+    },
+    {
       "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\RecordForm.js",
       "PackagePath": "staticwebassets\\js\\components\\RecordForm.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\components\\RecordList.js",
+      "PackagePath": "staticwebassets\\js\\components\\RecordList.js"
+    },
+    {
+      "Id": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Api\\wwwroot\\js\\lib\\vue.global.js",
+      "PackagePath": "staticwebassets\\js\\lib\\vue.global.js"
     },
     {
       "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.StudyLanguage.Api.Microsoft.AspNetCore.StaticWebAssets.props",

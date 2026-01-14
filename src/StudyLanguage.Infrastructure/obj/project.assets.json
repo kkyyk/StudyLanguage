@@ -4313,11 +4313,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Infrastructure\\StudyLanguage.Infrastructure.csproj",
+      "projectUniqueName": "c:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Infrastructure\\StudyLanguage.Infrastructure.csproj",
       "projectName": "StudyLanguage.Infrastructure",
-      "projectPath": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Infrastructure\\StudyLanguage.Infrastructure.csproj",
+      "projectPath": "c:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Infrastructure\\StudyLanguage.Infrastructure.csproj",
       "packagesPath": "C:\\Users\\kyley\\.nuget\\packages\\",
-      "outputPath": "C:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Infrastructure\\obj\\",
+      "outputPath": "c:\\Code\\SELF\\StudyLanguage\\src\\StudyLanguage.Infrastructure\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\kyley\\AppData\\Roaming\\NuGet\\NuGet.Config"

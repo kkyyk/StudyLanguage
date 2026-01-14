@@ -1,5 +1,6 @@
 // RecordList.js - 學習紀錄列表組件
 // T068: 顯示紀錄列表，支援編輯與刪除
+// 已重構：使用 RadioGroup 組件與 CONSTANTS 常數模組
 
 const RecordList = {
   props: {
@@ -43,6 +44,19 @@ const RecordList = {
   },
   
   computed: {
+    // 使用共用常數
+    langOptions() {
+      return CONSTANTS.LANG_OPTIONS;
+    },
+    
+    entryTypeOptions() {
+      return CONSTANTS.ENTRY_TYPE_OPTIONS;
+    },
+    
+    posTagOptions() {
+      return CONSTANTS.POS_TAG_OPTIONS;
+    },
+    
     groupedRecords() {
       // 按語言和類型分組
       const groups = {
@@ -61,6 +75,11 @@ const RecordList = {
     
     hasRecords() {
       return this.records.length > 0;
+    },
+    
+    // 編輯模式是否顯示詞性
+    showEditPosTag() {
+      return this.editingRecord && this.editingRecord.entryType !== 1;
     }
   },
   
@@ -191,16 +210,15 @@ const RecordList = {
     },
     
     getLangLabel(langType) {
-      return langType === 0 ? '英文' : '日文';
+      return CONSTANTS.getLangLabel(langType);
     },
     
     getTypeLabel(entryType) {
-      return ['單字', '片語', '文法'][entryType];
+      return CONSTANTS.getTypeLabel(entryType);
     },
     
     getPosLabel(posTag) {
-      if (posTag === null || posTag === undefined) return '—';
-      return ['名詞', '動詞', '形容詞', '副詞'][posTag];
+      return CONSTANTS.getPosLabel(posTag);
     }
   },
   
@@ -267,31 +285,16 @@ const RecordList = {
               </div>
             </div>
             
-            <!-- 編輯模式 -->
+            <!-- 編輯模式 (使用 RadioGroup 組件) -->
             <div v-else class="record-edit" @keydown.ctrl.enter="saveEdit">
               
               <div class="form-group">
                 <label>語言 <span class="required">*</span></label>
-                <div class="radio-group">
-                  <label class="radio-label">
-                    <input 
-                      type="radio" 
-                      v-model.number="editingRecord.langType"
-                      :value="0"
-                      :name="'editLangType' + editingRecord.id"
-                    />
-                    <span>英文</span>
-                  </label>
-                  <label class="radio-label">
-                    <input 
-                      type="radio" 
-                      v-model.number="editingRecord.langType"
-                      :value="1"
-                      :name="'editLangType' + editingRecord.id"
-                    />
-                    <span>日文</span>
-                  </label>
-                </div>
+                <radio-group
+                  v-model="editingRecord.langType"
+                  :options="langOptions"
+                  :name="'editLangType' + editingRecord.id"
+                ></radio-group>
               </div>
 
               <div class="form-group">
@@ -317,77 +320,20 @@ const RecordList = {
               
               <div class="form-group">
                 <label>類型 <span class="required">*</span></label>
-                <div class="radio-group">
-                  <label class="radio-label">
-                    <input 
-                      type="radio" 
-                      v-model.number="editingRecord.entryType"
-                      :value="0"
-                      :name="'editEntryType' + editingRecord.id"
-                    />
-                    <span>單字</span>
-                  </label>
-                  <label class="radio-label">
-                    <input 
-                      type="radio" 
-                      v-model.number="editingRecord.entryType"
-                      :value="1"
-                      :name="'editEntryType' + editingRecord.id"
-                    />
-                    <span>片語</span>
-                  </label>
-                  <label class="radio-label">
-                    <input 
-                      type="radio" 
-                      v-model.number="editingRecord.entryType"
-                      :value="2"
-                      :name="'editEntryType' + editingRecord.id"
-                    />
-                    <span>文法</span>
-                  </label>
-                </div>
+                <radio-group
+                  v-model="editingRecord.entryType"
+                  :options="entryTypeOptions"
+                  :name="'editEntryType' + editingRecord.id"
+                ></radio-group>
               </div>
               
-              <div v-if="editingRecord.entryType !== 1" class="form-group">
+              <div v-if="showEditPosTag" class="form-group">
                 <label>詞性</label>
-                <div class="radio-group">
-                  <label class="radio-label">
-                    <input 
-                      type="radio" 
-                      v-model.number="editingRecord.posTag"
-                      :value="0"
-                      :name="'editPosTag' + editingRecord.id"
-                    />
-                    <span>名詞</span>
-                  </label>
-                  <label class="radio-label">
-                    <input 
-                      type="radio" 
-                      v-model.number="editingRecord.posTag"
-                      :value="1"
-                      :name="'editPosTag' + editingRecord.id"
-                    />
-                    <span>動詞</span>
-                  </label>
-                  <label class="radio-label">
-                    <input 
-                      type="radio" 
-                      v-model.number="editingRecord.posTag"
-                      :value="2"
-                      :name="'editPosTag' + editingRecord.id"
-                    />
-                    <span>形容詞</span>
-                  </label>
-                  <label class="radio-label">
-                    <input 
-                      type="radio" 
-                      v-model.number="editingRecord.posTag"
-                      :value="3"
-                      :name="'editPosTag' + editingRecord.id"
-                    />
-                    <span>副詞</span>
-                  </label>
-                </div>
+                <radio-group
+                  v-model="editingRecord.posTag"
+                  :options="posTagOptions"
+                  :name="'editPosTag' + editingRecord.id"
+                ></radio-group>
               </div>
               
               <div class="record-actions">

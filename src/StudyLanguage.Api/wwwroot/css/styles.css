@@ -74,6 +74,11 @@ h2 {
 .required {
     color: #e74c3c;
     margin-left: 4px;
+    font-weight: bold;
+    font-size: 1.2em;
+    vertical-align: middle;
+    line-height: 1;
+    display: inline-block;
 }
 
 /* 表單控制項 */
@@ -103,6 +108,49 @@ select.form-control {
 textarea.form-control {
     resize: vertical;
     min-height: 80px;
+}
+
+/* 單選按鈕群組 */
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.radio-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background-color: white;
+    font-weight: normal;
+}
+
+.radio-label:hover {
+    border-color: #3498db;
+    background-color: #f0f8ff;
+}
+
+.radio-label input[type="radio"] {
+    margin-right: 8px;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    accent-color: #3498db;
+}
+
+.radio-label input[type="radio"]:checked + span {
+    font-weight: 600;
+    color: #3498db;
+}
+
+.radio-label:has(input[type="radio"]:checked) {
+    border-color: #3498db;
+    background-color: #e3f2fd;
 }
 
 /* 輸入錯誤狀態 */

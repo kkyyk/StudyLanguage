@@ -1,5 +1,6 @@
 // RecordForm.js - 學習紀錄表單組件
 // T037: 新增學習紀錄表單，含字元計數顯示與 500 字元上限驗證
+// 已重構：使用 RadioGroup 組件與 CONSTANTS 常數模組
 
 const RecordForm = {
   data() {
@@ -22,6 +23,19 @@ const RecordForm = {
   },
   
   computed: {
+    // 使用共用常數
+    langOptions() {
+      return CONSTANTS.LANG_OPTIONS;
+    },
+    
+    entryTypeOptions() {
+      return CONSTANTS.ENTRY_TYPE_OPTIONS;
+    },
+    
+    posTagOptions() {
+      return CONSTANTS.POS_TAG_OPTIONS;
+    },
+    
     // 計算內容字元數
     contentLength() {
       return this.form.content.length;
@@ -161,7 +175,7 @@ const RecordForm = {
     },
     
     resetForm() {
-      this.form.langType 0; // 重置為名詞
+      this.form.langType = 0; // 重置為名詞
       this.form.entryType = 0;
       this.form.content = '';
       this.form.posTag = null;
@@ -220,31 +234,16 @@ const RecordForm = {
           </button>
         </div>
 
-        <!-- 語言類型 (移至最上方) -->
+        <!-- 語言類型 (使用 RadioGroup 組件) -->
         <div class="form-group">
           <label>語言類型 <span class="required">*</span></label>
-          <div class="radio-group">
-            <label class="radio-label">
-              <input 
-                type="radio" 
-                v-model.number="form.langType"
-                :value="0"
-                name="langType"
-                required
-              />
-              <span>英文 (EN)</span>
-            </label>
-            <label class="radio-label">
-              <input 
-                type="radio" 
-                v-model.number="form.langType"
-                :value="1"
-                name="langType"
-                required
-              />
-              <span>日文 (JP)</span>
-            </label>
-          </div>
+          <radio-group
+            v-model="form.langType"
+            :options="langOptions"
+            name="langType"
+            :full-label="true"
+            :required="true"
+          ></radio-group>
         </div>
 
         <!-- 學習內容 -->
@@ -304,85 +303,27 @@ const RecordForm = {
           </small>
         </div>
         
-        <!-- 條目類型 -->
+        <!-- 條目類型 (使用 RadioGroup 組件) -->
         <div class="form-group">
           <label>條目類型 <span class="required">*</span></label>
-          <div class="radio-group">
-            <label class="radio-label">
-              <input 
-                type="radio" 
-                v-model.number="form.entryType"
-                :value="0"
-                name="entryType"
-                required
-              />
-              <span>單字 (Word)</span>
-            </label>
-            <label class="radio-label">
-              <input 
-                type="radio" 
-                v-model.number="form.entryType"
-                :value="1"
-                name="entryType"
-                required
-              />
-              <span>片語 (Phrase)</span>
-            </label>
-            <label class="radio-label">
-              <input 
-                type="radio" 
-                v-model.number="form.entryType"
-                :value="2"
-                name="entryType"
-                required
-              />
-              <span>文法 (Grammar)</span>
-            </label>
-          </div>
+          <radio-group
+            v-model="form.entryType"
+            :options="entryTypeOptions"
+            name="entryType"
+            :full-label="true"
+            :required="true"
+          ></radio-group>
         </div>
         
-        <!-- 詞性標籤（條件顯示）-->
+        <!-- 詞性標籤 (使用 RadioGroup 組件, 條件顯示) -->
         <div v-if="showPosTag" class="form-group">
           <label>詞性標籤</label>
-          <div class="radio-group">
-            <!-- 移除 "未指定" 選項，強制選擇 -->
-            <label class="radio-label">
-              <input 
-                type="radio" 
-                v-model.number="form.posTag"
-                :value="0"
-                name="posTag"
-              />
-              <span>名詞 (Noun)</span>
-            </label>
-            <label class="radio-label">
-              <input 
-                type="radio" 
-                v-model.number="form.posTag"
-                :value="1"
-                name="posTag"
-              />
-              <span>動詞 (Verb)</span>
-            </label>
-            <label class="radio-label">
-              <input 
-                type="radio" 
-                v-model.number="form.posTag"
-                :value="2"
-                name="posTag"
-              />
-              <span>形容詞 (Adjective)</span>
-            </label>
-            <label class="radio-label">
-              <input 
-                type="radio" 
-                v-model.number="form.posTag"
-                :value="3"
-                name="posTag"
-              />
-              <span>副詞 (Adverb)</span>
-            </label>
-          </div>
+          <radio-group
+            v-model="form.posTag"
+            :options="posTagOptions"
+            name="posTag"
+            :full-label="true"
+          ></radio-group>
         </div>
         
       </form>

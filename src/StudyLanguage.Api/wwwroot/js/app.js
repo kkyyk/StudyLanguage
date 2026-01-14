@@ -53,6 +53,7 @@ const app = createApp({
 });
 
 // 註冊全域組件
+app.component('RadioGroup', RadioGroup);
 app.component('NavTabs', NavTabs);
 app.component('RecordForm', RecordForm);
 app.component('RecordList', RecordList);
