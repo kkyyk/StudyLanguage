@@ -100,7 +100,7 @@ const DatePicker = {
           @change="selectDate($event.target.value)"
           class="form-control"
         >
-          <option :value="">-- 所有日期 --</option>
+          <option value="">-- 所有日期 --</option>
           <option 
             v-for="date in formattedDates" 
             :key="date.value"
