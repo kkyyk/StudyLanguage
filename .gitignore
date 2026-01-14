@@ -87,8 +87,16 @@ ScaffoldingReadMe.txt
 
 # SQLite databases
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
 *.sqlite
+*.sqlite-wal
+*.sqlite-shm
 *.sqlite3
+
+# Local documents (not part of repo)
+doc/
 
 # Windows
 Thumbs.db
