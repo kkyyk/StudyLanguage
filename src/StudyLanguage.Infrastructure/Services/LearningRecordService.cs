@@ -40,7 +40,7 @@ public class LearningRecordService : ILearningRecordService
             }
 
             // 設定時間戳記
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
             record.CreatedDate = now;
             record.ModifiedDate = now;
 
@@ -94,7 +94,7 @@ public class LearningRecordService : ILearningRecordService
         try
         {
             // 更新時間戳
-            record.ModifiedDate = DateTime.UtcNow;
+            record.ModifiedDate = DateTime.Now;
             
             await _repository.UpdateAsync(record);
             

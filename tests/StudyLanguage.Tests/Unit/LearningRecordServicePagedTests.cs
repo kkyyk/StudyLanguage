@@ -36,7 +36,7 @@ namespace StudyLanguage.Tests.Unit
             // Arrange
             var testRecords = new List<LearningRecord>
             {
-                new() { Id = Guid.NewGuid(), LangType = LanguageType.EN, Content = "apple", CreatedDate = DateTime.UtcNow }
+                new() { Id = Guid.NewGuid(), LangType = LanguageType.EN, Content = "apple", CreatedDate = DateTime.Now }
             };
             var pagedResult = new PagedResult<LearningRecord>(testRecords, 1, 1, 20);
 

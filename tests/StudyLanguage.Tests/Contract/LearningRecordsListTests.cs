@@ -31,7 +31,7 @@ public class LearningRecordsListTests : IDisposable
     public async Task GET_LearningRecords_ReturnsAllRecords_WhenNoDateFilter()
     {
         // Arrange - 建立測試資料
-        var today = DateTime.UtcNow.Date;
+        var today = DateTime.Now.Date;
         var yesterday = today.AddDays(-1);
 
         var record1 = new LearningRecord
@@ -166,7 +166,7 @@ public class LearningRecordsListTests : IDisposable
             Content = "〜ている",
             PosTag = null,
             Note = "現在進行式",
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now
         };
 
         using (var scope = _factory.CreateScope())

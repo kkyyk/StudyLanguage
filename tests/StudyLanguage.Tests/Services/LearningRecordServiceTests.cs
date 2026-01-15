@@ -34,8 +34,8 @@ public class LearningRecordServiceTests
             Content = "apple",
             PosTag = PartOfSpeech.Noun,
             Note = "A red fruit",
-            CreatedDate = DateTime.UtcNow,
-            ModifiedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now,
+            ModifiedDate = DateTime.Now
         };
 
         _repositoryMock.Setup(r => r.AddAsync(It.IsAny<LearningRecord>()))
@@ -70,9 +70,9 @@ public class LearningRecordServiceTests
             .ReturnsAsync(record);
 
         // Act
-        var beforeCreate = DateTime.UtcNow;
+        var beforeCreate = DateTime.Now;
         await _service.CreateAsync(record);
-        var afterCreate = DateTime.UtcNow;
+        var afterCreate = DateTime.Now;
 
         // Assert
         record.CreatedDate.Should().BeOnOrAfter(beforeCreate).And.BeOnOrBefore(afterCreate);
@@ -132,7 +132,7 @@ public class LearningRecordServiceTests
             LangType = langType,
             EntryType = EntryType.Word,
             Content = content,
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now
         };
 
         _repositoryMock.Setup(r => r.CheckDuplicateAsync(content, langType, null))
@@ -157,7 +157,7 @@ public class LearningRecordServiceTests
             LangType = langType,
             EntryType = EntryType.Word,
             Content = "apple", // 小寫
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now
         };
 
         // Repository 的 CheckDuplicateAsync 應該不區分大小寫比對

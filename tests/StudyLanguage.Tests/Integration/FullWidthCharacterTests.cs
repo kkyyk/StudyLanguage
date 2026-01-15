@@ -24,8 +24,8 @@ public class FullWidthCharacterTests
             EntryType = EntryType.Phrase,
             Content = contentWithFullWidth,
             Note = noteWithFullWidth,
-            CreatedDate = DateTime.UtcNow,
-            ModifiedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now,
+            ModifiedDate = DateTime.Now
         };
 
         // Act & Assert - 驗證屬性正確儲存
@@ -53,8 +53,8 @@ public class FullWidthCharacterTests
             LangType = LanguageType.EN,
             EntryType = EntryType.Word,
             Content = content,
-            CreatedDate = DateTime.UtcNow,
-            ModifiedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now,
+            ModifiedDate = DateTime.Now
         };
 
         // Assert

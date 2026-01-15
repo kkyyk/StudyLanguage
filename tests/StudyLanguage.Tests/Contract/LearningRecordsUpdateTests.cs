@@ -38,7 +38,7 @@ public class LearningRecordsUpdateTests : IDisposable
             Content = "old_content",
             PosTag = PartOfSpeech.Noun,
             Note = "Old note",
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now
         };
 
         using (var scope = _factory.CreateScope())
@@ -107,7 +107,7 @@ public class LearningRecordsUpdateTests : IDisposable
             LangType = LanguageType.EN,
             EntryType = EntryType.Word,
             Content = "test",
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now
         };
 
         using (var scope = _factory.CreateScope())
@@ -142,7 +142,7 @@ public class LearningRecordsUpdateTests : IDisposable
             LangType = LanguageType.EN,
             EntryType = EntryType.Word,
             Content = "existing_content",
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now
         };
 
         var record2 = new LearningRecord
@@ -150,7 +150,7 @@ public class LearningRecordsUpdateTests : IDisposable
             LangType = LanguageType.EN,
             EntryType = EntryType.Word,
             Content = "original_content",
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now
         };
 
         using (var scope = _factory.CreateScope())

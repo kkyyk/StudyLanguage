@@ -35,7 +35,7 @@ public class LearningRecordsDeleteTests : IDisposable
             LangType = LanguageType.JP,
             EntryType = EntryType.Word,
             Content = "削除テスト",
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now
         };
 
         using (var scope = _factory.CreateScope())
@@ -82,7 +82,7 @@ public class LearningRecordsDeleteTests : IDisposable
             LangType = LanguageType.EN,
             EntryType = EntryType.Word,
             Content = "keep_this",
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now
         };
 
         var record2 = new LearningRecord
@@ -90,7 +90,7 @@ public class LearningRecordsDeleteTests : IDisposable
             LangType = LanguageType.EN,
             EntryType = EntryType.Word,
             Content = "delete_this",
-            CreatedDate = DateTime.UtcNow
+            CreatedDate = DateTime.Now
         };
 
         using (var scope = _factory.CreateScope())

@@ -30,7 +30,7 @@ public class HealthController : ControllerBase
         return Ok(new
         {
             status = "Healthy",
-            timestamp = DateTime.UtcNow,
+            timestamp = DateTime.Now,
             version = "1.0.0"
         });
     }
@@ -51,7 +51,7 @@ public class HealthController : ControllerBase
         return Ok(new
         {
             status = "Healthy",
-            timestamp = DateTime.UtcNow,
+            timestamp = DateTime.Now,
             version = "1.0.0",
             environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "Unknown",
             checks = new
