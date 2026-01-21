@@ -302,6 +302,11 @@ MIT License
 
 ## 📅 更新日誌
 
+### 2026-01-21 Feature 003：批次匯入規劃（進行中）
+
+- 新增批次匯入核心模型與 DTO（BatchImportRequest/Result/ParsedRecord）
+- 建立解析器與服務介面，準備進入實作階段
+
 ### 2026-01-14 README 補充專案說明
 
 - 新增「專案內容 / 功能 / 系統流程」段落，依 `src/` 與 `tests/` 的實作與測試行為整理

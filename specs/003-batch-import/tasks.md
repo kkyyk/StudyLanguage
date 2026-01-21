@@ -39,11 +39,11 @@
 
 **⚠️ 關鍵**：所有 User Story 都依賴這些模型
 
-- [ ] T004 [P] 建立 ParsedRecord 模型於 src/StudyLanguage.Core/Models/ParsedRecord.cs
-- [ ] T005 [P] 建立 BatchImportRequest 模型於 src/StudyLanguage.Core/Models/BatchImportRequest.cs
-- [ ] T006 [P] 建立 BatchImportResult 模型（含 DuplicateItem 與 FailureItem）於 src/StudyLanguage.Core/Models/BatchImportResult.cs
-- [ ] T007 [P] 建立 BatchImportRequestDto 於 src/StudyLanguage.Api/DTOs/BatchImportRequestDto.cs
-- [ ] T008 [P] 建立 BatchImportResultDto（含巢狀 DTOs）於 src/StudyLanguage.Api/DTOs/BatchImportResultDto.cs
+- [x] T004 [P] 建立 ParsedRecord 模型於 src/StudyLanguage.Core/Models/ParsedRecord.cs
+- [x] T005 [P] 建立 BatchImportRequest 模型於 src/StudyLanguage.Core/Models/BatchImportRequest.cs
+- [x] T006 [P] 建立 BatchImportResult 模型（含 DuplicateItem 與 FailureItem）於 src/StudyLanguage.Core/Models/BatchImportResult.cs
+- [x] T007 [P] 建立 BatchImportRequestDto 於 src/StudyLanguage.Api/DTOs/BatchImportRequestDto.cs
+- [x] T008 [P] 建立 BatchImportResultDto（含巢狀 DTOs）於 src/StudyLanguage.Api/DTOs/BatchImportResultDto.cs
 
 **檢查點**：資料模型就緒，可開始 User Story 實作
 
