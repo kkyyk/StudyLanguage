@@ -11,7 +11,7 @@
 
 **狀態**：
 - ✅ 後端（US1-US5）：已完成
-- ⏳ 前端（US6-US8）：待實作
+- ⏳ 前端（US6-US8）：已完成，收尾待驗證
 
 ## 格式說明：`[ID] [P?] [Story?] 描述`
 
@@ -170,7 +170,7 @@
 
 ---
 
-## Part B：前端任務（⏳ 待實作）
+## Part B：前端任務（⏳ 進行中）
 
 ---
 
@@ -182,14 +182,14 @@
 
 ### User Story 6 實作
 
-- [ ] T041 [P] [US6] 新增「批次匯入」頁籤按鈕於 src/StudyLanguage.Api/wwwroot/js/components/NavTabs.js
-- [ ] T042 [P] [US6] 建立 BatchImportForm.js 組件骨架（data、props、emits）於 src/StudyLanguage.Api/wwwroot/js/components/BatchImportForm.js
-- [ ] T043 [US6] 實作 BatchImportForm template（textarea、語言選擇、類型選擇、匯入按鈕）
-- [ ] T044 [US6] 實作 submitImport() 方法呼叫 POST /api/learningrecords/batch-import
-- [ ] T045 [US6] 實作表單驗證（空白停用按鈕）與載入狀態（FR-106、FR-112）
-- [ ] T046 [US6] 新增批次匯入頁面區塊於 src/StudyLanguage.Api/wwwroot/index.html
-- [ ] T047 [US6] 於 app.js 註冊 BatchImportForm 組件並新增 activeTab='import' 處理
-- [ ] T048 [US6] 實作 import-completed 事件以重新載入 DatePicker（SC-104）
+- [x] T041 [P] [US6] 新增「批次匯入」頁籤按鈕於 src/StudyLanguage.Api/wwwroot/js/components/NavTabs.js
+- [x] T042 [P] [US6] 建立 BatchImportForm.js 組件骨架（data、props、emits）於 src/StudyLanguage.Api/wwwroot/js/components/BatchImportForm.js
+- [x] T043 [US6] 實作 BatchImportForm template（textarea、語言選擇、類型選擇、匯入按鈕）
+- [x] T044 [US6] 實作 submitImport() 方法呼叫 POST /api/learningrecords/batch-import
+- [x] T045 [US6] 實作表單驗證（空白停用按鈕）與載入狀態（FR-106、FR-112）
+- [x] T046 [US6] 新增批次匯入頁面區塊於 src/StudyLanguage.Api/wwwroot/index.html
+- [x] T047 [US6] 於 app.js 註冊 BatchImportForm 組件並新增 activeTab='import' 處理
+- [x] T048 [US6] 實作 import-completed 事件以重新載入 DatePicker（SC-104）
 
 **檢查點**：批次匯入基本功能完成，可貼上內容並執行匯入
 
@@ -203,12 +203,12 @@
 
 ### User Story 7 實作
 
-- [ ] T049 [US7] 實作結果摘要區塊（成功/重複/失敗數量，含顏色樣式）
-- [ ] T050 [US7] 實作 duplicates 可展開明細清單（原始行文字 + 重複原因）
-- [ ] T051 [US7] 實作 failures 可展開明細清單（原始行文字 + 失敗原因）
-- [ ] T052 [US7] 實作自動展開邏輯（有重複/失敗時自動展開，FR-114）
-- [ ] T053 [US7] 實作 API 錯誤訊息顯示（FR-109）
-- [ ] T054 [US7] 實作匯入成功後清空表單（FR-110）
+- [x] T049 [US7] 實作結果摘要區塊（成功/重複/失敗數量，含顏色樣式）
+- [x] T050 [US7] 實作 duplicates 可展開明細清單（原始行文字 + 重複原因）
+- [x] T051 [US7] 實作 failures 可展開明細清單（原始行文字 + 失敗原因）
+- [x] T052 [US7] 實作自動展開邏輯（有重複/失敗時自動展開，FR-114）
+- [x] T053 [US7] 實作 API 錯誤訊息顯示（FR-109）
+- [x] T054 [US7] 實作匯入成功後清空表單（FR-110）
 
 **檢查點**：結果展示功能完成，使用者可清楚區分成功/重複/失敗紀錄
 
@@ -222,8 +222,8 @@
 
 ### User Story 8 實作
 
-- [ ] T055 [US8] 實作「查看格式範例」按鈕與 showExamples 切換
-- [ ] T056 [US8] 實作格式範例區塊（單字/片語/文法範例）
+- [x] T055 [US8] 實作「查看格式範例」按鈕與 showExamples 切換
+- [x] T056 [US8] 實作格式範例區塊（單字/片語/文法範例）
 
 **檢查點**：格式說明功能完成，使用者可查看輸入格式範例
 
@@ -233,10 +233,10 @@
 
 **目的**：新增必要樣式與收尾工作
 
-- [ ] T057 [P] 新增批次匯入相關 CSS 樣式於 src/StudyLanguage.Api/wwwroot/css/styles.css
-- [ ] T058 [P] 新增結果區塊樣式（.result-success、.result-warning、.result-error）
+- [x] T057 [P] 新增批次匯入相關 CSS 樣式於 src/StudyLanguage.Api/wwwroot/css/styles.css
+- [x] T058 [P] 新增結果區塊樣式（.result-success、.result-warning、.result-error）
 - [ ] T059 手動測試完整流程（匯入成功、重複、失敗、錯誤處理）
-- [ ] T060 更新 quickstart.md 加入前端操作說明
+- [x] T060 更新 quickstart.md 加入前端操作說明
 
 ---
 
@@ -423,9 +423,9 @@ T042 BatchImportForm.js 骨架 ─┘
 | 後端整合測試（階段 7） | 5 | ✅ 已完成 |
 | 後端收尾（階段 8） | 4 | ✅ 已完成 |
 | **後端小計** | **40** | **✅ 已完成** |
-| 前端 US6（階段 9） | 8 | ⏳ 待實作 |
-| 前端 US7（階段 10） | 6 | ⏳ 待實作 |
-| 前端 US8（階段 11） | 2 | ⏳ 待實作 |
-| 前端收尾（階段 12） | 4 | ⏳ 待實作 |
-| **前端小計** | **20** | **⏳ 待實作** |
+| 前端 US6（階段 9） | 8 | ✅ 已完成 |
+| 前端 US7（階段 10） | 6 | ✅ 已完成 |
+| 前端 US8（階段 11） | 2 | ✅ 已完成 |
+| 前端收尾（階段 12） | 4 | ⏳ 待驗證 |
+| **前端小計** | **20** | **⏳ 進行中** |
 | **總計** | **60** | |

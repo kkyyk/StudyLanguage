@@ -109,4 +109,21 @@ public class RecordParserTests
         parsed[0].Content.Should().Be("used to + V.");
         parsed[0].Note.Should().Be("以前做某事");
     }
+
+    [Fact]
+    public void Parse_ShouldHandlePosTagDirectlyBeforeChinese()
+    {
+        // Arrange - 詞性標記 "n." 直接接中文字元，無空格
+        var parser = new RecordParser();
+        var content = "basketball n. 籃球";
+
+        // Act
+        var parsed = parser.Parse(content, LanguageType.EN, EntryType.Word).ToList();
+
+        // Assert
+        parsed.Should().HaveCount(1);
+        parsed[0].Content.Should().Be("basketball");
+        parsed[0].PosTag.Should().Be(PartOfSpeech.Noun);
+        parsed[0].Note.Should().Be("籃球");
+    }
 }

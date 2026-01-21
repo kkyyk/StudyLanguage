@@ -6,7 +6,7 @@ const { createApp } = Vue;
 const app = createApp({
     data() {
         return {
-            activeTab: 'add', // 'add' or 'history'
+            activeTab: 'add', // 'add' | 'history' | 'import'
             selectedDate: null
         };
     },
@@ -44,6 +44,11 @@ const app = createApp({
             // 刪除成功後重新載入列表與日期選擇器
             this.$refs.recordList?.loadRecords();
             this.$refs.datePicker?.loadAvailableDates();
+        },
+
+        handleImportCompleted() {
+            // 匯入成功後重新載入日期選擇器（切換到歷史紀錄時可立即顯示）
+            this.$refs.datePicker?.loadAvailableDates();
         }
     },
     
@@ -59,6 +64,7 @@ app.component('RecordForm', RecordForm);
 app.component('RecordList', RecordList);
 app.component('DatePicker', DatePicker);
 app.component('ConfirmDialog', ConfirmDialog);
+app.component('BatchImportForm', window.BatchImportForm);
 
 // 掛載應用程式到 #app 元素
 app.mount('#app');

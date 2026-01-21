@@ -41,6 +41,11 @@
                     @record-deleted="handleRecordDeleted"
                 ></record-list>
             </div>
+
+            <!-- 批次匯入頁面 -->
+            <div v-show="activeTab === 'import'" class="tab-content">
+                <batch-import-form @import-completed="handleImportCompleted"></batch-import-form>
+            </div>
         </main>
     </div>
     
@@ -52,6 +57,7 @@
     <script src="/js/components/RecordForm.js"></script>
     <script src="/js/components/DatePicker.js"></script>
     <script src="/js/components/RecordList.js"></script>
+    <script src="/js/components/BatchImportForm.js"></script>
     <script src="/js/app.js"></script>
 </body>
 </html>

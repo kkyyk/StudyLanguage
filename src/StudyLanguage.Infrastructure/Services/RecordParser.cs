@@ -10,8 +10,10 @@ namespace StudyLanguage.Infrastructure.Services;
 /// </summary>
 public class RecordParser : IRecordParser
 {
+    // 詞性標記正規表達式：匹配 n./v./adj./adv. 或中文詞性
+    // 前方需要是空格或字串開頭，後方可以是空格、字串結尾、或中文字元
     private static readonly Regex PosTagPattern = new(
-        @"\b(n\.|v\.|adj\.|adv\.|名詞|動詞|形容詞|副詞)\b",
+        @"(?<=^|\s)(n\.|v\.|adj\.|adv\.|名詞|動詞|形容詞|副詞)(?=\s|$|[\u4E00-\u9FFF\u3400-\u4DBF])",
         RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private static readonly Regex MultiSpacePattern = new(@"\s+", RegexOptions.Compiled);
@@ -63,22 +65,43 @@ public class RecordParser : IRecordParser
             var entryType = currentEntryType;
             var workingLine = line;
             PartOfSpeech? posTag = null;
+            string contentPart;
+            string notePart;
 
             if (entryType == EntryType.Word)
             {
-                posTag = ExtractPosTag(ref workingLine);
+                // 嘗試提取詞性標記，同時取得分割位置
+                var (extractedPosTag, beforePosTag, afterPosTag) = ExtractPosTagWithParts(workingLine);
+                posTag = extractedPosTag;
+                
+                if (posTag.HasValue)
+                {
+                    // 有詞性標記：詞性前為 Content，詞性後為 Note
+                    contentPart = beforePosTag.Trim();
+                    notePart = afterPosTag.Trim();
+                }
+                else
+                {
+                    // 無詞性標記：用第一個中文字元分割
+                    var splitIndex = IndexOfFirstChinese(workingLine);
+                    contentPart = splitIndex >= 0 ? workingLine[..splitIndex].Trim() : workingLine.Trim();
+                    notePart = splitIndex >= 0 ? workingLine[splitIndex..].Trim() : string.Empty;
+                }
             }
-
-            var splitIndex = IndexOfFirstChinese(workingLine);
-            var contentPart = splitIndex >= 0 ? workingLine[..splitIndex] : workingLine;
-            var notePart = splitIndex >= 0 ? workingLine[splitIndex..] : string.Empty;
+            else
+            {
+                // 非 Word 類型：用第一個中文字元分割
+                var splitIndex = IndexOfFirstChinese(workingLine);
+                contentPart = splitIndex >= 0 ? workingLine[..splitIndex].Trim() : workingLine.Trim();
+                notePart = splitIndex >= 0 ? workingLine[splitIndex..].Trim() : string.Empty;
+            }
 
             results.Add(new ParsedRecord
             {
                 LineNumber = i + 1,
                 OriginalLine = originalLine,
-                Content = contentPart.Trim(),
-                Note = string.IsNullOrWhiteSpace(notePart) ? null : notePart.Trim(),
+                Content = contentPart,
+                Note = string.IsNullOrWhiteSpace(notePart) ? null : notePart,
                 PosTag = posTag,
                 EntryType = entryType
             });
@@ -108,23 +131,27 @@ public class RecordParser : IRecordParser
         };
     }
 
-    private static PartOfSpeech? ExtractPosTag(ref string line)
+    /// <summary>
+    /// 提取詞性標記，並回傳詞性前後的字串部分
+    /// </summary>
+    private static (PartOfSpeech? posTag, string beforePosTag, string afterPosTag) ExtractPosTagWithParts(string line)
     {
         var match = PosTagPattern.Match(line);
         if (!match.Success)
         {
-            return null;
+            return (null, line, string.Empty);
         }
 
         var token = match.Value;
         if (!PosTagMap.TryGetValue(token, out var posTag))
         {
-            return null;
+            return (null, line, string.Empty);
         }
 
-        line = line.Remove(match.Index, match.Length);
-        line = NormalizeSpaces(line);
-        return posTag;
+        var beforePosTag = line[..match.Index];
+        var afterPosTag = line[(match.Index + match.Length)..];
+        
+        return (posTag, beforePosTag, afterPosTag);
     }
 
     private static int IndexOfFirstChinese(string input)

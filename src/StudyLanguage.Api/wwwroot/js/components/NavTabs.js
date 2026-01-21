@@ -36,6 +36,13 @@ const NavTabs = {
       >
         📋 歷史紀錄
       </button>
+      <button 
+        class="nav-tab"
+        :class="{ active: activeTab === 'import' }"
+        @click="switchTab('import')"
+      >
+        📥 批次匯入
+      </button>
     </div>
   `
 };
