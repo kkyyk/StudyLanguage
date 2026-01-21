@@ -196,6 +196,16 @@ docker-compose down
 | GET | `/api/learningrecords/dates` | 取得有紀錄的日期列表 |
 | GET | `/health` | 健康檢查 |
 
+### 批次匯入範例
+
+```json
+{
+  "content": "## 單字\nbelly n. 肚子\napple n. 蘋果",
+  "langType": 0,
+  "defaultEntryType": 0
+}
+```
+
 ## 🧪 測試
 
 ```bash
@@ -317,6 +327,7 @@ MIT License
 - 補齊文法標題解析測試與任務進度
 - 補齊匯入結果摘要測試與失敗明細驗證
 - 新增批次匯入整合測試覆蓋（英文/日文/混合/重複）
+- 更新 README 批次匯入範例與收尾任務
 
 ### 2026-01-14 README 補充專案說明
 
