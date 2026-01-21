@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using StudyLanguage.Api.DTOs;
 using StudyLanguage.Core.Entities;
 using StudyLanguage.Core.Interfaces;
+using StudyLanguage.Core.Models;
 
 namespace StudyLanguage.Api.Controllers;
 
@@ -10,13 +11,16 @@ namespace StudyLanguage.Api.Controllers;
 public class LearningRecordsController : ControllerBase
 {
     private readonly ILearningRecordService _service;
+    private readonly IBatchImportService _batchImportService;
     private readonly ILogger<LearningRecordsController> _logger;
 
     public LearningRecordsController(
         ILearningRecordService service,
+        IBatchImportService batchImportService,
         ILogger<LearningRecordsController> logger)
     {
         _service = service;
+        _batchImportService = batchImportService;
         _logger = logger;
     }
 
@@ -97,6 +101,66 @@ public class LearningRecordsController : ControllerBase
             nameof(GetLearningRecord),
             new { id = record.Id },
             responseDto);
+    }
+
+    /// <summary>
+    /// 批次匯入學習紀錄
+    /// </summary>
+    [HttpPost("batch-import")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<BatchImportResultDto>> BatchImport(
+        [FromBody] BatchImportRequestDto dto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        var request = new BatchImportRequest
+        {
+            Content = dto.Content,
+            LangType = dto.LangType,
+            DefaultEntryType = dto.DefaultEntryType
+        };
+
+        var result = await _batchImportService.ImportAsync(request);
+
+        var response = new BatchImportResultDto
+        {
+            SuccessCount = result.SuccessCount,
+            DuplicateCount = result.DuplicateCount,
+            FailedCount = result.FailedCount,
+            Duplicates = result.Duplicates.Select(d => new DuplicateItemDto
+            {
+                LineNumber = d.LineNumber,
+                OriginalLine = d.OriginalLine,
+                Reason = d.Reason,
+                ParsedContent = d.ParsedContent,
+                ParsedNote = d.ParsedNote
+            }).ToList(),
+            Failures = result.Failures.Select(f => new FailureItemDto
+            {
+                LineNumber = f.LineNumber,
+                OriginalLine = f.OriginalLine,
+                Reason = f.Reason,
+                ParsedContent = f.ParsedContent,
+                ParsedNote = f.ParsedNote
+            }).ToList(),
+            CreatedRecords = result.CreatedRecords.Select(r => new LearningRecordDto
+            {
+                Id = r.Id,
+                LangType = r.LangType,
+                EntryType = r.EntryType,
+                Content = r.Content,
+                PosTag = r.PosTag,
+                Note = r.Note,
+                CreatedDate = r.CreatedDate,
+                ModifiedDate = r.ModifiedDate
+            }).ToList()
+        };
+
+        return Ok(response);
     }
 
     /// <summary>

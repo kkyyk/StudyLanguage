@@ -103,6 +103,11 @@
 - 類型為 `Phrase` 時，`PosTag` 必須為 `null`（tests 覆蓋：Phrase 帶 PosTag 會回 `400 Bad Request`）
 - 類型為 `Word` / `Grammar` 時，`PosTag` 可選；前端預設為「名詞」
 
+### 7) 批次匯入（Feature 003）
+
+- `POST /api/learningrecords/batch-import`：接收 Markdown 文字內容批次匯入
+- 自動辨識標題區塊（單字/片語/文法）並產生匯入摘要
+
 ### 6) 健康檢查
 
 - `GET /health` 回傳基本狀態資訊（另有 `/health/detailed` 供檢視環境資訊）
@@ -307,6 +312,7 @@ MIT License
 - 新增批次匯入核心模型與 DTO（BatchImportRequest/Result/ParsedRecord）
 - 建立解析器與服務介面，準備進入實作階段
 - 新增批次匯入測試骨架（Parser/Service/Contract）
+- 新增批次匯入解析器、服務與 API 端點初版
 
 ### 2026-01-14 README 補充專案說明
 

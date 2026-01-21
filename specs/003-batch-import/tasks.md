@@ -65,15 +65,15 @@
 
 ### User Story 1+2 實作
 
-- [ ] T012 [US1] 實作 RecordParser（含空格正規化與中文字元偵測）於 src/StudyLanguage.Infrastructure/Services/RecordParser.cs
-- [ ] T013 [US1] 實作詞性解析（n./v./adj./adv./名詞/動詞/形容詞/副詞）於 RecordParser
-- [ ] T014 [US1] 實作 BatchImportService（含重複檢測）於 src/StudyLanguage.Infrastructure/Services/BatchImportService.cs
-- [ ] T015 [US1] 新增批次內重複檢測（第一筆優先）
-- [ ] T016 [US1] 新增資料庫重複檢測（不區分大小寫、相同語言類型）
-- [ ] T017 [US1] 新增長度驗證（Content ≤ 500、Note ≤ 2000）
-- [ ] T018 [US1] 於 DI 容器註冊服務於 src/StudyLanguage.Api/Program.cs
-- [ ] T019 [US1] 實作 POST /api/learningrecords/batch-import 端點於 src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
-- [ ] T020 [US1] 新增批次匯入操作的結構化日誌
+- [x] T012 [US1] 實作 RecordParser（含空格正規化與中文字元偵測）於 src/StudyLanguage.Infrastructure/Services/RecordParser.cs
+- [x] T013 [US1] 實作詞性解析（n./v./adj./adv./名詞/動詞/形容詞/副詞）於 RecordParser
+- [x] T014 [US1] 實作 BatchImportService（含重複檢測）於 src/StudyLanguage.Infrastructure/Services/BatchImportService.cs
+- [x] T015 [US1] 新增批次內重複檢測（第一筆優先）
+- [x] T016 [US1] 新增資料庫重複檢測（不區分大小寫、相同語言類型）
+- [x] T017 [US1] 新增長度驗證（Content ≤ 500、Note ≤ 2000）
+- [x] T018 [US1] 於 DI 容器註冊服務於 src/StudyLanguage.Api/Program.cs
+- [x] T019 [US1] 實作 POST /api/learningrecords/batch-import 端點於 src/StudyLanguage.Api/Controllers/LearningRecordsController.cs
+- [x] T020 [US1] 新增批次匯入操作的結構化日誌
 
 **檢查點**：單字匯入與重複檢測功能完成，可獨立測試
 

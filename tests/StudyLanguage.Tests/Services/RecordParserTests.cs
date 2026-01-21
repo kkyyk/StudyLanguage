@@ -1,5 +1,7 @@
 using FluentAssertions;
+using System.Linq;
 using StudyLanguage.Core.Enums;
+using StudyLanguage.Infrastructure.Services;
 using Xunit;
 
 namespace StudyLanguage.Tests.Services;
@@ -10,59 +12,67 @@ public class RecordParserTests
     public void Parse_ShouldHandleWordLine_WithPosTag()
     {
         // Arrange
+        var parser = new RecordParser();
         var content = "belly n. 肚子";
 
         // Act
-        // TODO: 使用 RecordParser 實作後替換
-        var parsed = default(object);
+        var parsed = parser.Parse(content, LanguageType.EN, EntryType.Word).ToList();
 
         // Assert
-        parsed.Should().NotBeNull("TODO: 實作 RecordParser 後，應解析出內容與詞性");
-        Assert.True(false, "TODO: 實作 RecordParser 後，應解析出 content='belly', posTag=Noun, note='肚子'");
+        parsed.Should().HaveCount(1);
+        parsed[0].Content.Should().Be("belly");
+        parsed[0].PosTag.Should().Be(PartOfSpeech.Noun);
+        parsed[0].Note.Should().Be("肚子");
     }
 
     [Fact]
     public void Parse_ShouldHandlePhraseLine_WithoutPosTag()
     {
         // Arrange
+        var parser = new RecordParser();
         var content = "break the habit of ~ 戒掉~的習慣";
 
         // Act
-        // TODO: 使用 RecordParser 實作後替換
-        var parsed = default(object);
+        var parsed = parser.Parse(content, LanguageType.EN, EntryType.Phrase).ToList();
 
         // Assert
-        parsed.Should().NotBeNull("TODO: 實作 RecordParser 後，應解析片語內容");
-        Assert.True(false, "TODO: 實作 RecordParser 後，應解析出 content='break the habit of ~', posTag=null");
+        parsed.Should().HaveCount(1);
+        parsed[0].Content.Should().Be("break the habit of ~");
+        parsed[0].PosTag.Should().BeNull();
+        parsed[0].Note.Should().Be("戒掉~的習慣");
     }
 
     [Fact]
     public void Parse_ShouldHandleGrammarLine()
     {
         // Arrange
+        var parser = new RecordParser();
         var content = "used to + V. 以前(常常、習慣)做某事";
 
         // Act
-        // TODO: 使用 RecordParser 實作後替換
-        var parsed = default(object);
+        var parsed = parser.Parse(content, LanguageType.EN, EntryType.Grammar).ToList();
 
         // Assert
-        parsed.Should().NotBeNull("TODO: 實作 RecordParser 後，應解析文法內容");
-        Assert.True(false, "TODO: 實作 RecordParser 後，應解析出 content='used to + V.'");
+        parsed.Should().HaveCount(1);
+        parsed[0].Content.Should().Be("used to + V.");
+        parsed[0].PosTag.Should().BeNull();
+        parsed[0].Note.Should().Be("以前(常常、習慣)做某事");
     }
 
     [Fact]
     public void Parse_ShouldHandleFullWidthSpaces()
     {
         // Arrange
+        var parser = new RecordParser();
         var content = "たべる／食べる　V. 吃";
 
         // Act
-        // TODO: 使用 RecordParser 實作後替換
-        var parsed = default(object);
+        var parsed = parser.Parse(content, LanguageType.JP, EntryType.Word).ToList();
 
         // Assert
-        parsed.Should().NotBeNull("TODO: 實作 RecordParser 後，應支援全形空格");
-        Assert.True(false, "TODO: 實作 RecordParser 後，應正常解析日文內容");
+        parsed.Should().HaveCount(1);
+        parsed[0].Content.Should().Be("たべる／食べる");
+        parsed[0].PosTag.Should().Be(PartOfSpeech.Verb);
+        parsed[0].Note.Should().Be("吃");
     }
 }

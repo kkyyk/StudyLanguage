@@ -36,6 +36,8 @@ else
 // ===== 服務註冊 =====
 builder.Services.AddScoped<ILearningRecordRepository, LearningRecordRepository>();
 builder.Services.AddScoped<ILearningRecordService, LearningRecordService>();
+builder.Services.AddScoped<IBatchImportService, BatchImportService>();
+builder.Services.AddSingleton<IRecordParser, RecordParser>();
 
 // ===== API 控制器 =====
 builder.Services.AddControllers();
