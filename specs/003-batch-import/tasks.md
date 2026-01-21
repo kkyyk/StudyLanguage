@@ -142,11 +142,11 @@
 
 **目的**：端到端整合測試，驗證完整流程
 
-- [ ] T032 [P] 建立 BatchImportIntegrationTests 於 tests/StudyLanguage.Tests/Integration/BatchImportIntegrationTests.cs
-- [ ] T033 新增英文單字批次匯入整合測試
-- [ ] T034 新增日文單字（含全形空格）整合測試
-- [ ] T035 新增混合內容（單字 + 片語 + 文法）整合測試
-- [ ] T036 新增重複檢測（批次內 + 資料庫）整合測試
+- [x] T032 [P] 建立 BatchImportIntegrationTests 於 tests/StudyLanguage.Tests/Integration/BatchImportIntegrationTests.cs
+- [x] T033 新增英文單字批次匯入整合測試
+- [x] T034 新增日文單字（含全形空格）整合測試
+- [x] T035 新增混合內容（單字 + 片語 + 文法）整合測試
+- [x] T036 新增重複檢測（批次內 + 資料庫）整合測試
 
 ---
 
