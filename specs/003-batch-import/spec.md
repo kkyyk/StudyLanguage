@@ -7,6 +7,16 @@
 
 ---
 
+## Clarifications
+
+### Session 2026-01-21
+
+- Q: 片語/文法/單字的 `entryType` 判斷方式？ → A: 同時支援：有標題就依標題判斷；無標題時使用者指定 `entryType`
+- Q: 重複檢測範圍？ → A: 同時檢查「批次內重複」與「資料庫既有」重複（批次內先去重，再對 DB 檢查）
+- Q: 長度超過限制時如何處理？ → A: 超過長度一律視為失敗並記錄到 failures（不自動截斷）
+- Q: 重複/失敗明細格式？ → A: 回傳原始行文字 + 原因 +（如有）解析後欄位
+- Q: 未提供詞性時如何處理？ → A: 視為 posTag = null（不自動推斷）
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - 批次匯入單字紀錄 (Priority: P1)
@@ -54,6 +64,7 @@
 1. **Given** 片語格式 `break the habit of ~ 戒掉~的習慣`（無詞性標記），**When** 匯入，**Then** 解析出 content=`break the habit of ~`、posTag=`null`、note=`戒掉~的習慣`、entryType=`Phrase`
 2. **Given** 片語格式 `pick up groceries 買菜，買雜貨`，**When** 匯入，**Then** 解析出 content=`pick up groceries`、note=`買菜，買雜貨`
 3. **Given** 片語帶有動詞標記 `max out v. 用盡，耗盡`，**When** 匯入，**Then** 解析出 content=`max out`、posTag=`Verb`、note=`用盡，耗盡`
+4. **Given** 檔案內包含 `## 片語` 標題區塊，**When** 匯入（即使未指定 entryType），**Then** 該區塊下的紀錄皆以 entryType=`Phrase` 解析
 
 ---
 
@@ -91,8 +102,10 @@
 
 - 空檔案：回傳成功但 successCount=0
 - 格式不符的行：跳過並記錄到 failures
-- 內容超過 500 字元：截斷或記錄到 failures
-- 備註超過 2000 字元：截斷或記錄到 failures
+- 批次內重複：僅保留第一筆，其餘標記為 duplicates
+- 無詞性標記：posTag 設為 null
+- 內容超過 500 字元：記錄到 failures
+- 備註超過 2000 字元：記錄到 failures
 - 全形空格與半形空格混用：皆視為分隔符號
 - 日文使用全形空格（　）作為分隔符號
 
@@ -104,15 +117,18 @@
 
 - **FR-001**: 系統 MUST 接受 Markdown 純文字內容作為匯入來源
 - **FR-002**: 系統 MUST 支援指定語言類型（EN/JP）
-- **FR-003**: 系統 MUST 支援指定條目類型區塊（Word/Phrase/Grammar）
+- **FR-003**: 系統 MUST 支援指定條目類型區塊（Word/Phrase/Grammar），且可由 Markdown 標題自動判斷
 - **FR-004**: 系統 MUST 解析格式：`(內容) (詞性)? (中文意思)`
 - **FR-005**: 系統 MUST 支援詞性縮寫格式：`n.`/`v.`/`adj.`/`adv.`（不區分大小寫）
 - **FR-006**: 系統 MUST 支援詞性中文格式：`名詞`/`動詞`/`形容詞`/`副詞`
-- **FR-007**: 系統 MUST 在匯入前檢查重複（同語言、同內容、不區分大小寫）
+- **FR-007**: 系統 MUST 檢查「批次內重複」與「資料庫既有」重複（同語言、同內容、不區分大小寫）
 - **FR-008**: 系統 MUST 回傳匯入結果摘要（成功/重複/失敗數量與明細）
+- **FR-008a**: duplicates/ failures MUST 回傳原始行文字與原因，並可包含解析後欄位
 - **FR-009**: 系統 MUST 支援全形空格（　）與半形空格作為分隔符號
-- **FR-010**: 系統 MUST 跳過空行與以 `##` 開頭的標題行
+- **FR-010**: 系統 MUST 跳過空行與以 `##` 開頭的標題行，並可用標題作為 entryType 判斷依據
 - **FR-011**: 片語類型（Phrase）的 PosTag MUST 為 null（沿用既有規則）
+- **FR-012**: 系統 MUST 將超過長度限制的紀錄標記為失敗（不自動截斷）
+- **FR-013**: 系統 MUST 將未提供詞性的紀錄視為 posTag = null（不自動推斷）
 
 ### Key Entities
 
@@ -135,7 +151,7 @@
 
 ## Assumptions
 
-- 使用者會依照「單字」「片語」「句型文法」區塊分別匯入（由使用者指定 entryType）
+- 若檔案內含「單字」「片語」「句型文法」標題，系統會依標題自動判斷 entryType；若無標題，使用者需指定 entryType
 - 詞性標記出現在內容與中文意思之間
 - 中文意思永遠是最後一個欄位（以中文字元開頭判斷）
 - 日文內容可能包含「／」符號（如 `たべる／食べる`），這是日文的常見標記方式

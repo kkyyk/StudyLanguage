@@ -1,0 +1,274 @@
+openapi: 3.0.3
+info:
+  title: StudyLanguage Batch Import API
+  description: 批次匯入學習紀錄 API 契約
+  version: 1.0.0
+
+servers:
+  - url: /api
+    description: API Base Path
+
+paths:
+  /learningrecords/batch-import:
+    post:
+      summary: 批次匯入學習紀錄
+      description: |
+        接受 Markdown 格式的純文字內容，解析後批次新增學習紀錄。
+        
+        支援格式：
+        - `(內容) (詞性)? (中文意思)`
+        - 詞性縮寫：n./v./adj./adv.（不區分大小寫）
+        - 詞性中文：名詞/動詞/形容詞/副詞
+        - Markdown 標題（## 單字/片語/文法）可自動判斷 entryType
+      operationId: batchImport
+      tags:
+        - LearningRecords
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchImportRequest'
+            examples:
+              english-words:
+                summary: 英文單字匯入
+                value:
+                  content: |
+                    ## 單字
+                    belly n. 肚子
+                    apple n. 蘋果
+                    run v. 跑步
+                  langType: 0
+              japanese-mixed:
+                summary: 日文混合匯入
+                value:
+                  content: |
+                    ## 單字
+                    たべる／食べる　V. 吃
+                    ## 片語
+                    お願いします 拜託了
+                  langType: 1
+              with-default-type:
+                summary: 指定預設類型
+                value:
+                  content: |
+                    belly n. 肚子
+                    apple n. 蘋果
+                  langType: 0
+                  defaultEntryType: 0
+      responses:
+        '200':
+          description: 匯入完成（不論成功或部分失敗皆回傳 200）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchImportResult'
+              examples:
+                success:
+                  summary: 全部成功
+                  value:
+                    successCount: 3
+                    duplicateCount: 0
+                    failedCount: 0
+                    duplicates: []
+                    failures: []
+                    createdRecords:
+                      - id: "550e8400-e29b-41d4-a716-446655440000"
+                        langType: 0
+                        entryType: 0
+                        content: "belly"
+                        posTag: 0
+                        note: "肚子"
+                        createdDate: "2026-01-21T10:30:00"
+                        modifiedDate: "2026-01-21T10:30:00"
+                partial-success:
+                  summary: 部分成功
+                  value:
+                    successCount: 2
+                    duplicateCount: 1
+                    failedCount: 1
+                    duplicates:
+                      - lineNumber: 3
+                        originalLine: "apple n. 蘋果"
+                        reason: "資料庫已存在"
+                        parsedContent: "apple"
+                        parsedNote: "蘋果"
+                    failures:
+                      - lineNumber: 4
+                        originalLine: "invalid format"
+                        reason: "格式無法解析"
+                        parsedContent: null
+                        parsedNote: null
+                    createdRecords: []
+        '400':
+          description: 請求格式錯誤
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                type: "https://tools.ietf.org/html/rfc9110#section-15.5.1"
+                title: "驗證錯誤"
+                status: 400
+                errors:
+                  content:
+                    - "Content 不可為空"
+
+components:
+  schemas:
+    BatchImportRequest:
+      type: object
+      required:
+        - content
+        - langType
+      properties:
+        content:
+          type: string
+          description: Markdown 格式的純文字內容
+          example: |
+            ## 單字
+            belly n. 肚子
+            apple n. 蘋果
+        langType:
+          type: integer
+          enum: [0, 1]
+          description: 語言類型（0=EN, 1=JP）
+          example: 0
+        defaultEntryType:
+          type: integer
+          enum: [0, 1, 2]
+          nullable: true
+          description: 預設條目類型（0=Word, 1=Phrase, 2=Grammar），無標題時使用
+          example: 0
+
+    BatchImportResult:
+      type: object
+      properties:
+        successCount:
+          type: integer
+          description: 成功匯入筆數
+          example: 3
+        duplicateCount:
+          type: integer
+          description: 重複筆數
+          example: 1
+        failedCount:
+          type: integer
+          description: 失敗筆數
+          example: 0
+        duplicates:
+          type: array
+          items:
+            $ref: '#/components/schemas/DuplicateItem'
+        failures:
+          type: array
+          items:
+            $ref: '#/components/schemas/FailureItem'
+        createdRecords:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningRecordDto'
+
+    DuplicateItem:
+      type: object
+      properties:
+        lineNumber:
+          type: integer
+          description: 原始行號（1-based）
+          example: 3
+        originalLine:
+          type: string
+          description: 原始行文字
+          example: "apple n. 蘋果"
+        reason:
+          type: string
+          description: 重複原因
+          example: "資料庫已存在"
+        parsedContent:
+          type: string
+          nullable: true
+          description: 解析後的 Content
+          example: "apple"
+        parsedNote:
+          type: string
+          nullable: true
+          description: 解析後的 Note
+          example: "蘋果"
+
+    FailureItem:
+      type: object
+      properties:
+        lineNumber:
+          type: integer
+          description: 原始行號（1-based）
+          example: 4
+        originalLine:
+          type: string
+          description: 原始行文字
+          example: "invalid format"
+        reason:
+          type: string
+          description: 失敗原因
+          example: "格式無法解析"
+        parsedContent:
+          type: string
+          nullable: true
+          description: 解析後的 Content（如有）
+        parsedNote:
+          type: string
+          nullable: true
+          description: 解析後的 Note（如有）
+
+    LearningRecordDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: 唯一識別碼
+        langType:
+          type: integer
+          enum: [0, 1]
+          description: 語言類型
+        entryType:
+          type: integer
+          enum: [0, 1, 2]
+          description: 紀錄類別
+        content:
+          type: string
+          description: 主體內容
+        posTag:
+          type: integer
+          enum: [0, 1, 2, 3]
+          nullable: true
+          description: 詞性標籤
+        note:
+          type: string
+          nullable: true
+          description: 備註說明
+        createdDate:
+          type: string
+          format: date-time
+          description: 建立日期
+        modifiedDate:
+          type: string
+          format: date-time
+          description: 最後編輯時間
+
+    ProblemDetails:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
