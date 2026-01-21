@@ -20,6 +20,11 @@
 - ⚡ **即時查詢**：每次查詢皆從資料庫即時讀取，確保資料一致性
 - 🚀 **效能優化**：透過資料庫索引優化，10,000 筆資料查詢 <2 秒
 
+### 批次匯入 (Feature 003)
+- 📥 **批次匯入**：支援 Markdown 格式的文字內容批次新增
+- 🔁 **重複檢測**：批次內與資料庫既有紀錄自動去重
+- 🧾 **匯入摘要**：回傳成功/重複/失敗數量與明細
+
 ## 🛠️ 技術架構
 
 - **後端**：ASP.NET Core 8.0
@@ -182,6 +187,7 @@ docker-compose down
 | PUT | `/api/learningrecords/{id}` | 更新紀錄 |
 | DELETE | `/api/learningrecords/{id}` | 刪除紀錄 |
 | POST | `/api/learningrecords/check-duplicate` | 檢查內容是否重複 |
+| POST | `/api/learningrecords/batch-import` | 批次匯入學習紀錄 |
 | GET | `/api/learningrecords/dates` | 取得有紀錄的日期列表 |
 | GET | `/health` | 健康檢查 |
 

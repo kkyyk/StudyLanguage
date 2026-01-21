@@ -27,9 +27,9 @@
 
 **目的**：建立批次匯入功能的基礎結構，不涉及業務邏輯
 
-- [ ] T001 建立 Core Models 資料夾結構於 src/StudyLanguage.Core/Models/
-- [ ] T002 [P] 建立 IRecordParser 介面於 src/StudyLanguage.Core/Interfaces/IRecordParser.cs
-- [ ] T003 [P] 建立 IBatchImportService 介面於 src/StudyLanguage.Core/Interfaces/IBatchImportService.cs
+- [x] T001 建立 Core Models 資料夾結構於 src/StudyLanguage.Core/Models/
+- [x] T002 [P] 建立 IRecordParser 介面於 src/StudyLanguage.Core/Interfaces/IRecordParser.cs
+- [x] T003 [P] 建立 IBatchImportService 介面於 src/StudyLanguage.Core/Interfaces/IBatchImportService.cs
 
 ---
 
