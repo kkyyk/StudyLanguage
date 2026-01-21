@@ -170,4 +170,43 @@ public class BatchImportServiceTests
         result.DuplicateCount.Should().Be(1);
         result.Duplicates.Should().ContainSingle(d => d.Reason == "資料庫已存在");
     }
+
+    [Fact]
+    public async Task Import_ShouldIncludeFailureDetails_WhenParsingInvalid()
+    {
+        // Arrange
+        var request = new BatchImportRequest
+        {
+            Content = "invalid line",
+            LangType = LanguageType.EN
+        };
+
+        var parsed = new List<ParsedRecord>
+        {
+            new()
+            {
+                LineNumber = 1,
+                OriginalLine = "invalid line",
+                Content = string.Empty,
+                Note = null,
+                EntryType = EntryType.Word
+            }
+        };
+
+        _parserMock.Setup(p => p.Parse(request.Content, request.LangType, request.DefaultEntryType))
+            .Returns(parsed);
+
+        _repositoryMock.Setup(r => r.GetAllAsync(null, request.LangType, null))
+            .ReturnsAsync(new List<LearningRecord>());
+
+        // Act
+        var result = await _service.ImportAsync(request);
+
+        // Assert
+        result.FailedCount.Should().Be(1);
+        result.Failures.Should().ContainSingle(f =>
+            f.LineNumber == 1 &&
+            f.OriginalLine == "invalid line" &&
+            f.Reason == "解析結果為空");
+    }
 }

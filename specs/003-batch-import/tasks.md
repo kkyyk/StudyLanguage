@@ -126,13 +126,13 @@
 
 ### User Story 5 測試
 
-- [ ] T028 [P] [US5] 新增結果摘要測試至 BatchImportServiceTests
+- [x] T028 [P] [US5] 新增結果摘要測試至 BatchImportServiceTests
 
 ### User Story 5 實作
 
-- [ ] T029 [US5] 確保 BatchImportResult 包含所有 contracts/batch-import.yaml 定義的欄位
-- [ ] T030 [US5] 確保 failures 包含 originalLine、reason 與解析後欄位（如有）
-- [ ] T031 [US5] 確保 duplicates 包含 originalLine、reason 與解析後欄位
+- [x] T029 [US5] 確保 BatchImportResult 包含所有 contracts/batch-import.yaml 定義的欄位
+- [x] T030 [US5] 確保 failures 包含 originalLine、reason 與解析後欄位（如有）
+- [x] T031 [US5] 確保 duplicates 包含 originalLine、reason 與解析後欄位
 
 **檢查點**：結果摘要功能完成，符合 API 契約
 
