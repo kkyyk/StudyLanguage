@@ -59,9 +59,9 @@
 
 > **注意：先寫測試，確保測試失敗後再實作**
 
-- [ ] T009 [P] [US1] 建立 RecordParserTests 於 tests/StudyLanguage.Tests/Services/RecordParserTests.cs
-- [ ] T010 [P] [US1] 建立 BatchImportServiceTests 於 tests/StudyLanguage.Tests/Services/BatchImportServiceTests.cs
-- [ ] T011 [P] [US1] 建立 BatchImportContractTests 於 tests/StudyLanguage.Tests/Contract/BatchImportContractTests.cs
+- [x] T009 [P] [US1] 建立 RecordParserTests 於 tests/StudyLanguage.Tests/Services/RecordParserTests.cs
+- [x] T010 [P] [US1] 建立 BatchImportServiceTests 於 tests/StudyLanguage.Tests/Services/BatchImportServiceTests.cs
+- [x] T011 [P] [US1] 建立 BatchImportContractTests 於 tests/StudyLanguage.Tests/Contract/BatchImportContractTests.cs
 
 ### User Story 1+2 實作
 

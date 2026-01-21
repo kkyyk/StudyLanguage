@@ -306,6 +306,7 @@ MIT License
 
 - 新增批次匯入核心模型與 DTO（BatchImportRequest/Result/ParsedRecord）
 - 建立解析器與服務介面，準備進入實作階段
+- 新增批次匯入測試骨架（Parser/Service/Contract）
 
 ### 2026-01-14 README 補充專案說明
 
