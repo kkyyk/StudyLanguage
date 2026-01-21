@@ -75,4 +75,21 @@ public class RecordParserTests
         parsed[0].PosTag.Should().Be(PartOfSpeech.Verb);
         parsed[0].Note.Should().Be("吃");
     }
+
+    [Fact]
+    public void Parse_ShouldDetectPhraseHeading_AndSetEntryType()
+    {
+        // Arrange
+        var parser = new RecordParser();
+        var content = "## 片語\nbreak the habit of ~ 戒掉~的習慣";
+
+        // Act
+        var parsed = parser.Parse(content, LanguageType.EN, EntryType.Word).ToList();
+
+        // Assert
+        parsed.Should().HaveCount(1);
+        parsed[0].EntryType.Should().Be(EntryType.Phrase);
+        parsed[0].PosTag.Should().BeNull();
+        parsed[0].Content.Should().Be("break the habit of ~");
+    }
 }

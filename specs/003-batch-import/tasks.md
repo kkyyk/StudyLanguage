@@ -87,13 +87,13 @@
 
 ### User Story 3 測試
 
-- [ ] T021 [P] [US3] 新增片語解析測試至 RecordParserTests（多字內容、無詞性標記）
+- [x] T021 [P] [US3] 新增片語解析測試至 RecordParserTests（多字內容、無詞性標記）
 
 ### User Story 3 實作
 
-- [ ] T022 [US3] 增強 RecordParser 處理片語格式（含空格內容、以首個中文字元分割）
-- [ ] T023 [US3] 新增 Markdown 標題偵測以自動判斷 entryType（## 片語 → Phrase）
-- [ ] T024 [US3] 確保 Phrase 類型的 PosTag 設為 null（依據 FR-011）
+- [x] T022 [US3] 增強 RecordParser 處理片語格式（含空格內容、以首個中文字元分割）
+- [x] T023 [US3] 新增 Markdown 標題偵測以自動判斷 entryType（## 片語 → Phrase）
+- [x] T024 [US3] 確保 Phrase 類型的 PosTag 設為 null（依據 FR-011）
 
 **檢查點**：片語匯入功能完成，可獨立測試
 
