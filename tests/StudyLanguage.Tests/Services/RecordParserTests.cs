@@ -92,4 +92,21 @@ public class RecordParserTests
         parsed[0].PosTag.Should().BeNull();
         parsed[0].Content.Should().Be("break the habit of ~");
     }
+
+    [Fact]
+    public void Parse_ShouldDetectGrammarHeading_AndSetEntryType()
+    {
+        // Arrange
+        var parser = new RecordParser();
+        var content = "## 文法\nused to + V. 以前做某事";
+
+        // Act
+        var parsed = parser.Parse(content, LanguageType.EN, EntryType.Word).ToList();
+
+        // Assert
+        parsed.Should().HaveCount(1);
+        parsed[0].EntryType.Should().Be(EntryType.Grammar);
+        parsed[0].Content.Should().Be("used to + V.");
+        parsed[0].Note.Should().Be("以前做某事");
+    }
 }

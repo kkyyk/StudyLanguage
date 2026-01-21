@@ -107,12 +107,12 @@
 
 ### User Story 4 測試
 
-- [ ] T025 [P] [US4] 新增文法解析測試至 RecordParserTests
+- [x] T025 [P] [US4] 新增文法解析測試至 RecordParserTests
 
 ### User Story 4 實作
 
-- [ ] T026 [US4] 新增 Markdown 標題偵測以識別 Grammar（## 文法/句型 → Grammar）
-- [ ] T027 [US4] 驗證文法解析與現有解析器邏輯正常運作
+- [x] T026 [US4] 新增 Markdown 標題偵測以識別 Grammar（## 文法/句型 → Grammar）
+- [x] T027 [US4] 驗證文法解析與現有解析器邏輯正常運作
 
 **檢查點**：文法匯入功能完成，可獨立測試
 
