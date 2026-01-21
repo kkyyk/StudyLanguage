@@ -2,6 +2,7 @@
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning  
 **Created**: 2026-01-21  
+**Updated**: 2026-01-21 (新增前端頁面規格)  
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -34,3 +35,6 @@
 - 規格已完成，可進入 `/speckit.plan` 階段
 - 主要挑戰在於解析邏輯：區分「內容」「詞性」「中文意思」三個欄位
 - 假設使用者會依區塊分別匯入（Word/Phrase/Grammar），降低自動判斷複雜度
+- **2026-01-21 更新**: 補充前端頁面規格（US6-US8, FR-101~FR-112, SC-101~SC-104）
+- 前端延續既有 Vue.js 3 無 build 架構，新增 BatchImportForm 組件
+- 前端與後端 API 已實作完成，僅需補上 UI 組件
